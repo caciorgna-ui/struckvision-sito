@@ -22,7 +22,7 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
     <div className="dsk" style={{ position: "relative", width: 1440, height: 1106 }}>
       <Enter style={{ position: "absolute", left: 24, top: 94, width: 920 }}><div style={{ fontSize: 24, lineHeight: "28px" }}>{a.statement}</div></Enter>
       <Enter style={{ position: "absolute", left: 24, top: 246, width: 1392, height: 486 }}>
-        <div className="rule" style={{ left: 0, top: 0, width: 1392 }} /><div className="tick" style={{ left: 0, top: 0 }} /><div className="tick" style={{ left: 702, top: 0 }} />
+        <div className="rule" style={{ left: 0, top: 0, width: 1392 }} /><div className="tick" style={{ left: 0, top: 0 }} /><div className="tick" style={{ left: 695.5, top: 0 }} />
         <div className="cell" style={{ left: 0, top: 26, width: 690, height: 460 }}><div className="img" style={{ backgroundImage: "url(/img/051.jpg)" }} /></div>
         <div className="cell" style={{ left: 702, top: 26, width: 690, height: 460 }}><div className="img" style={{ backgroundImage: "url(/img/034.jpg)" }} /></div>
       </Enter>
