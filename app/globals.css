@@ -15,11 +15,11 @@ img { display: block; }
 
 .abs { position: absolute; }
 .m10 { font-family: "Suisse Mono", ui-monospace, monospace; font-size: 10px; line-height: 12.5px; letter-spacing: 0; }
-.m11 { font-family: "Suisse Mono", ui-monospace, monospace; font-size: 11px; line-height: 16px; text-transform: uppercase; }
-.t13m { font-weight: 500; font-size: 13px; line-height: 16px; }
-.t13 { font-size: 13px; line-height: 16px; }
+.m11 { font-family: "Suisse Mono", ui-monospace, monospace; font-size: 10px; line-height: 16px; text-transform: uppercase; }
+.t13m { font-weight: 500; font-size: 14px; line-height: 18px; }
+.t13 { font-size: 14px; line-height: 18px; }
 .t14 { font-size: 14px; line-height: 20px; }
-.t16m { font-weight: 500; font-size: 16px; line-height: 24px; }
+.t16m { font-weight: 500; font-size: 14px; line-height: 20px; }
 .up { text-transform: uppercase; }
 .mute { color: var(--mute); }
 .g9 { color: var(--grey9); }
@@ -94,9 +94,11 @@ img { display: block; }
 .srow:first-child { border-top: 1px solid var(--ln); }
 .srow:hover, .srow.open { background: var(--g2); }
 .srow .hd { position: relative; height: 112px; display: block; }
-.srow .ct { height: 0; overflow: hidden; opacity: 0; transition: height .6s var(--ease), opacity .6s var(--ease); }
-.srow:hover .ct, .srow.open .ct { height: 40px; opacity: 1; }
-.srow .ic { position: absolute; left: 1368px; top: 36px; width: 48px; text-align: center; font-size: 36px; line-height: 40px; }
+.srow .ct { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s var(--ease), opacity .6s var(--ease); }
+.srow .ct > div { overflow: hidden; }
+.srow .ct .t14 { padding-bottom: 24px; }
+.srow:hover .ct, .srow.open .ct { grid-template-rows: 1fr; opacity: 1; }
+.srow .ic { position: absolute; left: 1368px; top: 36px; width: 48px; text-align: center; font-size: 24px; line-height: 40px; }
 
 /* network */
 .net { position: relative; width: 1440px; height: 1100px; overflow: hidden; }
@@ -122,7 +124,7 @@ img { display: block; }
 .hero .diff { position: absolute; inset: 0; mix-blend-mode: difference; color: #fff; }
 .hero .pt { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
 .hero .lab { position: absolute; font-family: "Suisse Mono", monospace; }
-.hero .lab .e { font-size: 12px; line-height: 16px; }
+.hero .lab .e { font-size: 10px; line-height: 16px; }
 .hero .lab .v { font-size: 24px; line-height: 26px; text-transform: uppercase; }
 .scheda { position: sticky; top: -8px; z-index: 20; width: 1440px; height: 251px; background: #fff; margin-top: 932px; }
 .ring { position: absolute; left: 0; width: 1440px; height: 900px; overflow: hidden; background: #fff; }
@@ -137,9 +139,8 @@ img { display: block; }
 .fld input::placeholder, .fld textarea::placeholder { color: #999; }
 .fdot { position: absolute; left: 0; top: 0; border-radius: 50%; background: #999; transition: opacity .6s; }
 .srow .plus::before { content: "+"; }
-.srow .plus { font-size: 0; } .srow .plus::before { font-size: 36px; }
+.srow .plus { font-size: 0; } .srow .plus::before { font-size: 24px; }
 .srow:hover .plus::before { content: "–"; }
-.srow .ct > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ───────── RESPONSIVE: sotto 1024 px layout mobile ─────────
    Sistema di spaziatura unico per telefono e tablet:
@@ -338,7 +339,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .pcard.hv .im { left: -13px; top: -17px; width: 567px; height: 709px; filter: grayscale(0); }
 .pcard.hv .vf, .pcard.hv .svc { opacity: 1; }
 .srow.hv { background: var(--g2); }
-.srow.hv .ct { height: 40px; opacity: 1; }
+.srow.hv .ct { grid-template-rows: 1fr; opacity: 1; }
 .srow.hv .plus::before { content: "–"; }
 .touch .cell > .img { transition: filter 1.2s var(--ease); }
 .touch .pcard .im { transition: all 1s var(--ease-card); }
@@ -382,3 +383,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ph .slim-band { width: 672px !important; }
 .ph .pg-contact, .ph .pg-vid, .ph .pg-cards { overflow: hidden; }
 .ph .pg-srows { margin-top: 103px; }
+
+/* ───────── Testi: solo 4 grandezze in tutto il sito ─────────
+   10 px  etichette e dati (mono)      14 px  testi, nomi, link (regular / medium)
+   24 px  frasi d'apertura e valori    72 px  titoli dei servizi                         */
+
+/* ───────── Ogni blocco si aggancia sotto l'header mentre scorri, così non resta tagliato tra due schermate ───────── */
+html { scroll-snap-type: y proximity; }
+.snap, .rule, .hero, .ring, .net, .pcards, .ftr, .srow:first-child, .scheda { scroll-snap-align: start; scroll-margin-top: 72px; }
+.ftr .rule, .menu .rule, .scheda .rule, .net .rule { scroll-snap-align: none; }
+.snap-0 { position: absolute; left: 0; top: 0; width: 1px; height: 1px; scroll-snap-align: start; }
