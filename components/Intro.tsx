@@ -43,9 +43,9 @@ export default function Intro() {
   return (<div className="i-wrap" style={{ position: "fixed", left: 0, top: 0, width: 1440, height: "var(--vh)", background: "#000", zIndex: 200, transform: t >= T_OUT ? "translateY(-100%)" : "none", transition: `transform .9s ${ease}` }}>
     <div className="i-stage" style={{ position: "absolute", left: 0, top: "calc(var(--vh) / 2 - 450px)", width: 1440, height: 900 }}>
       <div className="abs i-logo" style={{ left: 24, top: 460, fontWeight: 500, fontSize: 14, lineHeight: "20px", color: "#ddff00", opacity: logoOn ? 1 : 0, transform: `translateY(${t < T_LOGO ? 0 : end ? -30 : -20}px)`, transition: tr }}>Struck Vision</div>
-      <div className="abs i-coords" style={{ left: 121, top: 438, fontFamily: "Suisse Mono, monospace", fontSize: 9, lineHeight: "11px", color: "#fff", opacity: coOn ? 1 : 0, transform: `translateY(${coOn ? 0 : -10}px)`, transition: tr, whiteSpace: "pre" }}>
+      <div className="abs i-coords" style={{ left: 121, top: 438, fontFamily: "Suisse Mono, monospace", fontSize: 10, lineHeight: "12.5px", color: "#fff", opacity: coOn ? 1 : 0, transform: `translateY(${coOn ? 0 : -10}px)`, transition: tr, whiteSpace: "pre" }}>
         <div>{a.txt}{cur1 && <span className="tw-cur" />}</div><div style={{ marginTop: 3 }}>{b.txt}{cur2 && <span className="tw-cur" />}</div></div>
-      <div className="abs i-tag" style={{ left: 1186, top: 440, color: "#ddff00", whiteSpace: "pre", opacity: end ? 0 : 1, transform: `translateY(${end ? -10 : 0}px)`, transition: tr }}>
+      <div className="abs i-tag" style={{ left: 1150, top: 440, color: "#ddff00", whiteSpace: "pre", opacity: end ? 0 : 1, transform: `translateY(${end ? -10 : 0}px)`, transition: tr }}>
         {g1.txt}{g1.done ? " " : ""}{g2.txt}{curG && <span className="tw-cur" />}
       </div>
     </div>
