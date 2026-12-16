@@ -21,7 +21,7 @@ export default function Cards({ lang }: { lang: Lang }) {
   return (<div className="pcards" ref={sc}><div className="track" ref={tr} style={{ width: 48 + list.length * 552 }}>
     {list.map(([slug, img, sy, ty, svc], i) => { const p = projects.find((q) => q.slug === slug)!;
       const services = svc || (lang === "it" ? "Servizi da definire" : "Services to be defined");
-      return (<Link key={slug} href={`/${lang}/projects/${slug}`} className="pcard" style={{ left: 24 + i * 552 }}>
+      return (<Link key={slug} href={`/${lang}/projects/${slug}`} className="pcard" style={{ left: 24 + i * 552, ["--i" as string]: i } as React.CSSProperties}>
         <div className="rule" style={{ left: 0, top: 0, width: 540 }} /><div className="tick" style={{ left: 0, top: 0 }} />
         <div className="chip pc-chip" style={{ width: 26, height: 16 }} /><div className="abs m10 pc-num">{p.num}</div>
         <div className="abs m10 svc">{services}</div>
