@@ -20,7 +20,7 @@ export default function Network({ lang }: { lang: Lang }) {
   const [dur, setDur] = useState<[number, string]>([0, EASE_STEP]);
   // schermo verticale (telefono/tablet): stesso schema, sviluppato in altezza
   const [vert, setVert] = useState(false);
-  useEffect(() => { const f = () => setVert(window.innerWidth < 1024 && window.innerHeight > window.innerWidth); f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
+  useEffect(() => { const f = () => setVert(Math.min(screen.width, screen.height) < 1024 && window.innerHeight > window.innerWidth); f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
   const pdata = useMemo(() => Object.fromEntries(projects.map((p) => [p.name, p])), []);
   const links = useMemo(() => PRJ_ORDER.flatMap((pn) => (pdata[pn]?.services || []).filter((s) => SVC_ORDER.includes(s)).map((s) => ({ p: pn, s }))), [pdata]);
   const linked = (pn: string, s: string) => links.some((l) => l.p === pn && l.s === s);
