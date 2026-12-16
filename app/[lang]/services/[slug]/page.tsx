@@ -17,7 +17,7 @@ export default async function ServicePage({ params }: { params: Promise<{ lang: 
     <div style={{ marginLeft: 120, width: 480, height: 480 }}><Dots name={s.title} /></div>
     <Enter style={{ padding: "40px 24px 0" }}>
       <div className="m10 g9">{T[lang].serviceK} {s.num}</div>
-      <div style={{ fontWeight: 500, fontSize: 68, lineHeight: "66px", marginTop: 7, whiteSpace: "nowrap" }}>{s.title}</div>
+      <div style={{ fontWeight: 500, fontSize: 72, lineHeight: "72px", marginTop: 7, whiteSpace: "normal" }}>{s.title}</div>
       <div className="t14" style={{ width: 620, marginTop: 24 }}>{s.desc[lang]}</div>
     </Enter>
     <div style={{ marginTop: 64 }}>
@@ -37,7 +37,7 @@ export default async function ServicePage({ params }: { params: Promise<{ lang: 
     <div className="abs" style={{ left: 120, top: 100 }}><Dots name={s.title} /></div>
     <Enter style={{ position: "absolute", left: 740, top: 200 }}>
       <div className="m10 g9">{T[lang].serviceK} {s.num}</div>
-      <div style={{ fontWeight: 500, fontSize: 68, lineHeight: "66px", marginTop: 7, whiteSpace: "nowrap" }}>{s.title}</div>
+      <div style={{ fontWeight: 500, fontSize: 72, lineHeight: "72px", marginTop: 7, whiteSpace: "nowrap" }}>{s.title}</div>
       <div className="t14" style={{ width: 620, marginTop: 24 }}>{s.desc[lang]}</div>
     </Enter>
     {Array.from({ length: rows }).map((_, r) => <div key={r}><div className="rule" style={{ left: 24, top: 700 + r * 470, width: 1392 }} />{COL.map((x) => <div key={x} className="tick" style={{ left: x, top: 700 + r * 470 }} />)}</div>)}
