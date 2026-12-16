@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import Ring from "@/components/Ring";
 import Footer from "@/components/Footer";
 import { Rule, Cell as PCell, W, FW } from "@/components/Ph";
-import { projects, projectBySlug } from "@/lib/content";
+import { projects } from "@/lib/content";
+import { getSite, findProject } from "@/lib/site";
 import { LANGS, T, type Lang } from "@/lib/i18n";
 export function generateStaticParams() { return LANGS.flatMap((lang) => projects.map((p) => ({ lang, slug: p.slug }))); }
 const COLS = [24, 198, 372, 546, 720, 894, 1068, 1242, 1410], ROWS = [32, 188, 344, 500, 656, 812];
@@ -10,7 +11,7 @@ const Cell = ({ n, x, y, w, h, src, lx }: { n: string; x: number; y: number; w: 
   <div className="abs t13m" style={{ left: lx, top: y - 20 }}>{n}</div>
   <div className="cell" style={{ left: x, top: y, width: w, height: h }}>{src && <div className="img" style={{ backgroundImage: `url(${src})` }} />}</div></>);
 export default async function ProjectPage({ params }: { params: Promise<{ lang: Lang; slug: string }> }) {
-  const { lang, slug } = await params; const p = projectBySlug(slug); if (!p) notFound();
+  const { lang, slug } = await params; const p = findProject(await getSite(), slug); if (!p) notFound();
   const x = p[lang], t = T[lang]; const m = p.main; const ring = p.ring.filter(Boolean) as string[];
   const labels: [number, number, string, string, number][] = [[198, 50, t.client, x.client, 300], [1068, 206, t.services_, x.services, 330], [24, 674, t.year, x.year, 300], [894, 674, t.location, x.location, 300]];
   const FP = 1207;
