@@ -95,8 +95,8 @@ img { display: block; }
 .srow:hover, .srow.open { background: var(--g2); }
 .srow .hd { position: relative; height: 112px; display: block; }
 .srow .ct { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s var(--ease), opacity .6s var(--ease); }
-.srow .ct > div { overflow: hidden; }
-.srow .ct .t14 { padding-bottom: 24px; }
+.srow .ct > div { overflow: hidden; min-height: 0; }
+.srow .ct > div::after { content: ""; display: block; height: 24px; } /* spazio sotto la descrizione, nascosto a riga chiusa */
 .srow:hover .ct, .srow.open .ct { grid-template-rows: 1fr; opacity: 1; }
 .srow .ic { position: absolute; left: 1368px; top: 36px; width: 48px; text-align: center; font-size: 24px; line-height: 40px; }
 
@@ -406,3 +406,12 @@ html { scroll-snap-type: y proximity; }
 .ph .pcards .track { transform: none; opacity: 1; }
 .ph .pcard { opacity: 0; transform: translateX(200px); transition: transform .7s cubic-bezier(0,0,.2,1), opacity .7s cubic-bezier(0,0,.2,1); transition-delay: calc(min(var(--i, 0), 4) * 150ms); }
 .ph .pcards .track.in .pcard { opacity: 1; transform: none; }
+/* smartphone, servizi: righe più grandi, la prima schermata arriva fino a Social Media (5 righe tra header e barra gialla) */
+.ph .pg-srows { zoom: .8; width: 900px; margin-top: 26px; }
+.ph .srow { width: 900px; }
+.ph .srow .hd { height: calc((var(--vh) - 100px) / 5 / .8 - 1px); }
+.ph .srow.hv .ct { grid-template-rows: 0fr; opacity: 0; } /* su telefono la riga al centro si evidenzia senza aprirsi, così le 5 righe restano ferme */
+.ph .srow .hd > span.chip { top: calc(50% - 9.5px) !important; }
+.ph .srow .hd > span.abs.m10 { top: calc(50% - 6.5px) !important; }
+.ph .srow .hd > span.abs:not(.m10) { top: calc(50% - 36px) !important; }
+.ph .srow .ic { top: calc(50% - 20px); }
