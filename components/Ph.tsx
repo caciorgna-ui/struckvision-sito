@@ -7,7 +7,7 @@ export function Rule({ ticks = [0], h, children, mb = 8 }: { ticks?: number[]; h
     {children}</div>);
 }
 // Foto (bianco e nero → colore) con numero sopra, posizioni come nel desktop: numero a 6 px dalla linea, foto a 26 px
-export function Cell({ n, x = 0, w, h, src }: { n?: string; x?: number; w: number; h: number; src?: string | null }) {
-  return (<>{n && <div className="abs t13m" style={{ left: x + 2, top: 6 }}>{n}</div>}
-    <div className="cell" style={{ left: x, top: 26, width: w, height: h }}>{src && <div className="img" style={{ backgroundImage: `url(${src})` }} />}</div></>);
+export function Cell({ n, x = 0, y = 0, w, h, src }: { n?: string; x?: number; y?: number; w: number; h: number; src?: string | null }) {
+  return (<>{n && <div className="abs t13m" style={{ left: x + 2, top: 6 + y }}>{n}</div>}
+    <div className="cell" style={{ left: x, top: 26 + y, width: w, height: h }}>{src && <div className="img" style={{ backgroundImage: `url(${src})` }} />}</div></>);
 }
