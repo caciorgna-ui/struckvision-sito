@@ -21,11 +21,11 @@ export default async function ServicePage({ params }: { params: Promise<{ lang: 
       <div className="t14" style={{ width: 620, marginTop: 24 }}>{s.desc[lang]}</div>
     </Enter>
     <div style={{ marginTop: 64 }}>
-      {Array.from({ length: Math.ceil(s.clients.length / 3) }).map((_, r) => (<Rule key={r} ticks={[0, 228, 456]} h={26 + 247 + 40} mb={0}>
-        {s.clients.slice(r * 3, r * 3 + 3).map((c, k) => { const ps = projectSlugByName(c.name); const x = k * 228;
+      {Array.from({ length: Math.ceil(s.clients.length / 3) }).map((_, r) => (<Rule key={r} ticks={[0, 224, 448]} h={26 + 252 + 40} mb={0}>
+        {s.clients.slice(r * 3, r * 3 + 3).map((c, k) => { const ps = projectSlugByName(c.name); const x = k * 224;
           return (<Link key={c.name} href={ps ? `/${lang}/projects/${ps}` : "#"}>
-            <div className="abs t13m up" style={{ left: x + 2, top: 6 }}>{c.name}:</div>
-            <div className="cell" style={{ left: x + 4, top: 26, width: 212, height: 247 }}>{c.img && <div className="img" style={{ backgroundImage: `url(${c.img})` }} />}</div>
+            <div className="abs t13m up" style={{ left: x + 4, top: 6 }}>{c.name}:</div>
+            <div className="cell" style={{ left: x + 4, top: 26, width: 216, height: 252 }}>{c.img && <div className="img" style={{ backgroundImage: `url(${c.img})` }} />}</div>
           </Link>); })}
       </Rule>))}
       <Rule h={1} mb={0} />
