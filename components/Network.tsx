@@ -1,33 +1,112 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { projects, services, cover } from "@/lib/content";
-import type { Lang } from "@/lib/i18n";
-const W = 1440, H = 1100, CX = 720, CY = 560;
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { projects, services } from "@/lib/content";
+import { SVC_ORDER, SVC_W, IDLE_A, IDLE_B, STEP1, HUB, FOCUS_RING, FOCUS_CENTER, FOCUS_PROJ, NET_IMG } from "@/lib/net";
+import { T, type Lang } from "@/lib/i18n";
+
+type Phase = "step0" | "step1" | "step2" | "idleA" | "idleB";
+const PRJ_ORDER = Object.keys(NET_IMG);
+const EASE_STEP = "cubic-bezier(.25,.46,.45,.94)", EASE_NET = "cubic-bezier(.16,1,.3,1)", EASE_IDLE = "ease-in-out";
+
 export default function Network({ lang }: { lang: Lang }) {
+  const router = useRouter();
+  const ref = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState<Phase>("step0");
   const [hov, setHov] = useState<{ t: "s" | "p"; k: string } | null>(null);
-  const sv = useMemo(() => services.map((s, i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / services.length; return { ...s, x: CX + Math.cos(a) * 260, y: CY + Math.sin(a) * 200 }; }), []);
-  const pr = useMemo(() => projects.map((p, i) => { const a = -Math.PI / 2 - 0.22 + (i * 2 * Math.PI) / projects.length; return { ...p, x: CX + Math.cos(a) * 540, y: CY + Math.sin(a) * 430 }; }), []);
-  const links = useMemo(() => pr.flatMap((p) => p.services.map((st) => ({ p: p.slug, s: sv.find((s) => s.title.toLowerCase() === st.toLowerCase())?.slug })).filter((l) => l.s)) as { p: string; s: string }[], [pr, sv]);
-  const on = (l: { p: string; s: string }) => !!hov && ((hov.t === "s" && hov.k === l.s) || (hov.t === "p" && hov.k === l.p));
-  const activeS = new Set(links.filter(on).map((l) => l.s)), activeP = new Set(links.filter(on).map((l) => l.p));
-  const dim = (isOn: boolean) => (hov && !isOn ? 0.25 : 1);
-  return (
-    <section className="net">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="net-svg">
-        {Array.from({ length: 9 * 7 }).map((_, i) => <circle key={i} cx={24 + (i % 9) * 174} cy={40 + Math.floor(i / 9) * 170} r={2} fill="#bfbfbf" />)}
-        {links.map((l, i) => { const a = pr.find((p) => p.slug === l.p)!, b = sv.find((s) => s.slug === l.s)!; const o = on(l);
-          return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={o ? "#ddff00" : "#000"} strokeOpacity={o ? 1 : 0.1} strokeWidth={o ? 1.5 : 1} style={{ transition: "stroke .3s, stroke-opacity .3s" }} />; })}
-      </svg>
-      <div className="net-hub" style={{ left: `${(CX / W) * 100}%`, top: `${(CY / H) * 100}%`, opacity: hov ? 0 : 1 }}><img src="/smart-logo.svg" alt="" /></div>
-      {sv.map((s) => { const a = hov?.t === "s" ? hov.k === s.slug : activeS.has(s.slug);
-        return <Link key={s.slug} href={`/${lang}/services/${s.slug}`} className={`net-svc mono ${a ? "on" : ""}`} style={{ left: `${(s.x / W) * 100}%`, top: `${(s.y / H) * 100}%`, opacity: dim(a) }}
-          onMouseEnter={() => setHov({ t: "s", k: s.slug })} onMouseLeave={() => setHov(null)}>{s.num}&nbsp;&nbsp;{s.title}</Link>; })}
-      {pr.map((p) => { const a = hov?.t === "p" ? hov.k === p.slug : activeP.has(p.slug); const big = hov?.t === "p" && hov.k === p.slug; const c = cover(p);
-        return <Link key={p.slug} href={`/${lang}/projects/${p.slug}`} className={`net-prj ${big ? "big" : ""} ${p.x > CX + 200 ? "rt" : ""}`} style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%`, opacity: dim(a) }}
-          onMouseEnter={() => setHov({ t: "p", k: p.slug })} onMouseLeave={() => setHov(null)}>
-          <span className="ph">{c ? <img src={c} alt="" /> : null}</span>
-          <span className="tx mono"><span className="chip">{p.num}</span> {p.name}{big && <span className="mute" style={{ display: "block", marginTop: 4 }}>{String(p.services.length).padStart(2, "0")} / 08</span>}</span>
-        </Link>; })}
-    </section>);
+  const [focus, setFocus] = useState<string | null>(null);
+  const [dur, setDur] = useState<[number, string]>([0, EASE_STEP]);
+  const pdata = useMemo(() => Object.fromEntries(projects.map((p) => [p.name, p])), []);
+  const links = useMemo(() => PRJ_ORDER.flatMap((pn) => (pdata[pn]?.services || []).filter((s) => SVC_ORDER.includes(s)).map((s) => ({ p: pn, s }))), [pdata]);
+  const linked = (pn: string, s: string) => links.some((l) => l.p === pn && l.s === s);
+
+  // sequenza di entrata (Step 0 → 1 → 2 → Idle) e loop Idle A ↔ Idle B
+  useEffect(() => {
+    const el = ref.current!; let timers: ReturnType<typeof setTimeout>[] = []; let started = false;
+    const at = (ms: number, f: () => void) => timers.push(setTimeout(f, ms));
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || started) return; started = true;
+      at(600, () => { setDur([900, EASE_STEP]); setPhase("step1"); });
+      at(600 + 900 + 300, () => { setDur([1000, EASE_STEP]); setPhase("step2"); });
+      at(600 + 900 + 300 + 1000 + 300, () => { setDur([900, EASE_STEP]); setPhase("idleA"); });
+    }, { threshold: 0.25 });
+    io.observe(el); return () => { io.disconnect(); timers.forEach(clearTimeout); };
+  }, []);
+  useEffect(() => {
+    if (hov || focus || (phase !== "idleA" && phase !== "idleB")) return;
+    const t = setTimeout(() => { setDur([2400, EASE_IDLE]); setPhase(phase === "idleA" ? "idleB" : "idleA"); }, phase === "idleA" && dur[0] !== 2400 ? 900 : 2400);
+    return () => clearTimeout(t);
+  }, [phase, hov, focus, dur]);
+
+  const interact = hov || focus;
+  const base = phase === "idleB" && !interact ? IDLE_B : IDLE_A;
+  const hubBox = focus ? HUB.step2 : interact ? HUB.step2 : phase === "step0" ? HUB.step0 : phase === "step1" ? HUB.step1 : phase === "step2" ? HUB.step2 : phase === "idleB" ? HUB.idleB : HUB.idleA;
+
+  // stato di ogni servizio
+  const svc = SVC_ORDER.map((name, i) => {
+    let x: number, y: number, w = SVC_W[name], h = 30, op = 1, on = false, dot = false;
+    if (focus) {
+      if (name === focus) { [x, y] = FOCUS_CENTER[name]; h = 34; on = true; } else { [x, y] = FOCUS_RING[name]; op = 0.45; }
+    } else if (phase === "step0") { x = 719; y = 559; w = 2; h = 2; op = 0; dot = true; }
+    else if (phase === "step1") { [x, y] = STEP1[name]; w = 18; h = 18; dot = true; }
+    else {
+      [x, y] = base[name];
+      if (hov?.t === "s") { on = hov.k === name; op = on ? 1 : 0.35; }
+      if (hov?.t === "p") { on = linked(hov.k, name); op = on ? 1 : 0.35; }
+    }
+    const slug = services.find((s) => s.title === name)?.slug;
+    return { name, i, x, y, w, h, op, on, dot, slug };
+  });
+  // stato di ogni progetto
+  const prj = PRJ_ORDER.map((name, i) => {
+    let x: number, y: number, op = 1, mode: "idle" | "hover" | "focus" = "idle";
+    if (focus) { const f = FOCUS_PROJ[focus][name]; x = f[0]; y = f[1]; op = f[2]; mode = op ? "focus" : "idle"; }
+    else if (phase === "step0" || phase === "step1") { x = 708; y = 548; op = 0; }
+    else {
+      [x, y] = base[name];
+      if (hov?.t === "s") op = linked(name, hov.k) ? 1 : 0.15;
+      if (hov?.t === "p") { if (hov.k === name) mode = "hover"; else op = 0.15; }
+    }
+    const p = pdata[name];
+    return { name, i, x, y, op, mode, p };
+  });
+  const center = (n: string) => { const s = svc.find((q) => q.name === n); if (s) return [s.x + s.w / 2, s.y + s.h / 2]; const p = prj.find((q) => q.name === n)!; return [p.x + 12, p.y + 12]; };
+  const linkState = (l: { p: string; s: string }) => {
+    if (phase === "step0" || phase === "step1") return [0, false];
+    if (focus) return l.s === focus ? [1, true] : [0, false];
+    if (hov?.t === "s") return hov.k === l.s ? [1, true] : [0.04, false];
+    if (hov?.t === "p") return hov.k === l.p ? [1, true] : [0.04, false];
+    return [0.1, false];
+  };
+  const vars = { ["--d" as string]: `${dur[0]}ms`, ["--e" as string]: dur[1] } as React.CSSProperties;
+  const enterHover = (t: "s" | "p", k: string) => { if (focus || phase.startsWith("step")) return; setDur([450, EASE_NET]); setHov({ t, k }); };
+  const leave = () => { if (focus) return; setDur([450, EASE_NET]); setHov(null); };
+
+  return (<section className="net" ref={ref} style={vars}>
+    <svg width="1440" height="1100">
+      {Array.from({ length: 63 }).map((_, i) => <circle key={i} cx={24 + (i % 9) * 174} cy={40 + Math.floor(i / 9) * 170} r={2} fill="#bfbfbf" />)}
+      {links.map((l, i) => { const [a, b] = [center(l.p), center(l.s)]; const [o, y] = linkState(l) as [number, boolean];
+        return <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={y ? "#ddff00" : "#000"} strokeWidth={1} strokeOpacity={o} />; })}
+    </svg>
+    <div className="hub" style={{ left: hubBox[0], top: hubBox[1], width: hubBox[2], height: hubBox[3], opacity: focus ? 0 : 1 }}><img src="/smart-logo.svg" alt="" /></div>
+    {focus && <button className="reset" onClick={() => { setDur([1000, EASE_NET]); setFocus(null); setHov(null); }}>{T[lang].reset}</button>}
+    {svc.map((s) => (
+      <button key={s.name} className={`nd svc m11 ${s.on ? "on" : ""} ${s.dot ? "dot" : ""}`} style={{ left: s.x, top: s.y, width: s.w, height: s.h, opacity: s.op }}
+        onMouseEnter={() => enterHover("s", s.name)} onMouseLeave={leave}
+        onClick={() => { if (focus === s.name && s.slug) { router.push(`/${lang}/services/${s.slug}`); return; } setDur([1000, EASE_NET]); setHov(null); setFocus(s.name); }}>
+        <span style={{ opacity: s.dot ? 0 : 1, lineHeight: s.h === 34 ? "20px" : "16px" }}>{String(s.i + 1).padStart(2, "0")}&nbsp;&nbsp;{s.name}</span>
+      </button>))}
+    {prj.map((q) => { const m = q.mode; const img = NET_IMG[q.name];
+      const L = m === "hover" ? { ph: [-43, -43, 110, 8], nc: [73, -8], tt: 103, ty: -6, tg: 11 } : m === "focus" ? { ph: [-24, -24, 72, 5], nc: [54, 2], tt: 84, ty: 4, tg: 21 } : { ph: [0, 0, 24, 2.5], nc: [30, 2], tt: 60, ty: 4, tg: 21 };
+      const tag = m === "hover" ? `${String(q.p?.services.length || 0).padStart(2, "0")} / 08` : (q.p?.services.join(" · ") || (lang === "it" ? "Servizi da definire" : "Services to be defined"));
+      return (<Link key={q.name} href={`/${lang}/projects/${q.p?.slug}`} className="nd prj" style={{ left: q.x, top: q.y, opacity: q.op, zIndex: m === "hover" ? 6 : 4 }}
+        onMouseEnter={() => enterHover("p", q.name)} onMouseLeave={leave}>
+        <span className="ph" style={{ left: L.ph[0], top: L.ph[1], width: L.ph[2], height: L.ph[2], filter: `blur(${L.ph[3]}px)`, backgroundImage: img ? `url(/img/${img}.jpg)` : undefined }} />
+        <span className="nc" style={{ left: L.nc[0], top: L.nc[1] }} />
+        <span className="nm m11" style={{ left: L.nc[0] + 4, top: L.nc[1] + 2 }}>{q.p?.num}</span>
+        <span className="tt m11" style={{ left: L.tt, top: L.ty }}>{q.name}</span>
+        <span className="tg m11" style={{ left: L.tt, top: L.ty + 17, opacity: m === "idle" ? 0 : 1 }}>{tag}</span>
+      </Link>); })}
+  </section>);
 }

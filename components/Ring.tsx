@@ -1,13 +1,18 @@
 "use client";
 import { useEffect, useRef } from "react";
-export default function Ring({ imgs, left, right, center }: { imgs: string[]; left: string; right: string; center: string }) {
+// Componente Figma "V9 / Anello foto random": 11 foto che passano da uno slot al successivo ogni 1.6 s
+const SLOTS = [[694,143,52,35],[850,158,64,96],[955,275,76,110],[988,448,58,87],[912,587,70,105],[779,689,52,78],[603,680,64,96],[455,585,76,110],[394,448,58,87],[412,277,70,105],[532,167,52,78]];
+const C = SLOTS.map(([x, y, w, h]) => [x + w / 2, y + h / 2]);
+export default function Ring({ imgs }: { imgs: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { let raf = 0; const t0 = performance.now(); const items = Array.from(ref.current!.querySelectorAll<HTMLElement>(".ring-it"));
-    const n = items.length; const tick = (now: number) => { const a0 = (now - t0) / 1000 * 0.08; const r = ref.current!; const R = Math.min(r.clientWidth * 0.26, 360);
-      items.forEach((el, i) => { const a = a0 + (i / n) * Math.PI * 2; el.style.transform = `translate(-50%,-50%) translate(${Math.cos(a) * R}px, ${Math.sin(a) * R}px)`; });
-      raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf); }, []);
-  return (<div className="ring" ref={ref}>
-    <div className="ring-l">{left}</div><div className="ring-c mono">{center}</div><div className="ring-r">{right}</div>
-    {imgs.map((src, i) => <div key={i} className="ring-it" style={{ width: [90, 120, 100, 135, 110, 95, 125, 105, 115, 100, 130][i % 11] }}><img src={src} alt="" /></div>)}
-  </div>);
+  useEffect(() => {
+    const els = Array.from(ref.current!.querySelectorAll<HTMLElement>(".ft")); let raf = 0; const t0 = performance.now();
+    const ease = (t: number) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const tick = (now: number) => { const s = (now - t0) / 1600, k = Math.floor(s), f = ease(s - k);
+      els.forEach((el, i) => { const a = C[(i + k) % 11], b = C[(i + k + 1) % 11]; const [, , w, h] = SLOTS[i];
+        el.style.transform = `translate(${a[0] + (b[0] - a[0]) * f - w / 2}px, ${a[1] + (b[1] - a[1]) * f - h / 2}px)`; });
+      raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+  }, []);
+  return (<div ref={ref}>{SLOTS.map(([, , w, h], i) => <div key={i} className="ft" style={{ left: 0, top: 0, width: w, height: h, backgroundImage: imgs[i % imgs.length] ? `url(${imgs[i % imgs.length]})` : undefined }} />)}</div>);
 }
