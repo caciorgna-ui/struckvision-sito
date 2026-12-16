@@ -39,6 +39,6 @@ export function MCards({ lang }: { lang: Lang }) {
     return (<Link key={slug} href={`/${lang}/projects/${slug}`} className="mcard">
       <div className="m-rule" /><div className="mc-top"><span className="m-chip m10">{p.num}</span><span className="m10 up mute mc-svc">{svc || (lang === "it" ? "Servizi da definire" : "Services to be defined")}</span></div>
       <div className="mc-box"><div className="mc-im" style={img ? { backgroundImage: `url(/img/${img}.jpg)`, backgroundSize: `150% ${100 / sy}%`, backgroundPosition: `50% ${sy < 1 ? (ty / (1 - sy)) * 100 : 50}%` } : undefined} /></div>
-      <div className="t13m up" style={{ marginTop: 8 }}>{p.name}</div>
+      <div className="t13m up mc-name">{p.name}</div>
     </Link>); })}</div>);
 }

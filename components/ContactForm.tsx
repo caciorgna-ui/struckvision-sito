@@ -79,19 +79,19 @@ export function MContactForm({ lang }: { lang: Lang }) {
   const submit = () => { if (!priv) return; setSent(true); const body = Object.entries({ ...v, services: svc.join(", "), timing }).map(([k, x]) => `${k}: ${x}`).join("\n");
     window.location.href = `mailto:info@struckvision.com?subject=${encodeURIComponent("New project — " + v.name)}&body=${encodeURIComponent(body)}`; };
   const F = (label: string, key: keyof typeof v, ph: string, area = false) => <label><span className="m-chip m10">{label}</span>{area ? <textarea className="m10" rows={5} value={v[key]} onChange={set(key)} placeholder={ph} /> : <input className="m10" value={v[key]} onChange={set(key)} placeholder={ph} />}</label>;
-  return (<div className="m-wrap m-top">
-    <div ref={panel} style={{ position: "relative", height: 200, border: "1px solid var(--ln)", overflow: "hidden" }}>
+  return (<div className="m-wrap m-top m-page">
+    <div ref={panel} className="m-fpanel">
       <div className="abs m10 g9" style={{ left: 10, top: 10 }}>{sent ? 10 : done} / 10</div>
       {Array.from({ length: 22 }).map((_, i) => { const s = i < 10 ? 10 : [7, 8, 9, 11, 12][i % 5]; return <span key={i} className="fdot" style={{ width: s, height: s }} />; })}
     </div>
-    <div className="mform" style={{ marginTop: 24 }}>
+    <div className="mform">
       <div className="m10 g9">{sent ? SENT[lang] : f.Kicker}</div>
       {F(f["L NOME E COGNOME"], "name", f["Valore NOME"])}{F(f["L SERVIZIO"], "service", f["Valore SERVIZIO"])}
       {F(f["K AZIENDA"], "company", f["Valore AZIENDA"])}{F(f["K EMAIL"], "email", f["Valore EMAIL"])}{F(f["K TELEFONO"], "phone", f["Valore TELEFONO"])}{F(f["K SITO / IG"], "site", f["Valore SITO / IG"])}
-      <span className="m-chip m10" style={{ alignSelf: "flex-start", marginTop: 4 }}>{f["K SERVIZI"]}</span>
-      <div className="m-grid2" style={{ gap: 6 }}>{services.map((s) => { const on = svc.includes(s.title); return <button key={s.slug} className={`mopt m10 ${on ? "sel" : ""}`} onClick={() => setSvc(on ? svc.filter((q) => q !== s.title) : [...svc, s.title])}>[{on ? "■" : " "}] {s.title}</button>; })}</div>
-      <span className="m-chip m10" style={{ alignSelf: "flex-start", marginTop: 4 }}>{f["K TEMPI"]}</span>
-      <div className="m-grid2" style={{ gap: 6 }}>{(f.timing as string[]).map((x) => <button key={x} className={`mopt m10 ${timing === x ? "sel" : ""}`} onClick={() => setTiming(x)}>[{timing === x ? "■" : " "}] {x}</button>)}</div>
+      <span className="m-chip m10 k">{f["K SERVIZI"]}</span>
+      <div className="m-grid2">{services.map((s) => { const on = svc.includes(s.title); return <button key={s.slug} className={`mopt m10 ${on ? "sel" : ""}`} onClick={() => setSvc(on ? svc.filter((q) => q !== s.title) : [...svc, s.title])}>[{on ? "■" : " "}] {s.title}</button>; })}</div>
+      <span className="m-chip m10 k">{f["K TEMPI"]}</span>
+      <div className="m-grid2">{(f.timing as string[]).map((x) => <button key={x} className={`mopt m10 ${timing === x ? "sel" : ""}`} onClick={() => setTiming(x)}>[{timing === x ? "■" : " "}] {x}</button>)}</div>
       {F(f["K MESSAGGIO"], "msg", f["Valore MESSAGGIO"], true)}
       <button className={`mopt m10 ${priv ? "sel" : ""}`} onClick={() => setPriv(!priv)}>[{priv ? "■" : " "}] {f.privacyTxt}</button>
       <button className="msend m10" style={{ background: priv ? "#000" : "var(--ln)" }} onClick={submit}>{sent ? (it ? "INVIATO ✓" : "SENT ✓") : f.send}</button>

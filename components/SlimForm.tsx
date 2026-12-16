@@ -27,7 +27,7 @@ export function MSlimForm({ lang, service }: { lang: Lang; service: string }) {
   const [v, setV] = useState({ name: "", email: "", msg: "" });
   const send = () => { if (!ok) return; window.location.href = `mailto:info@struckvision.com?subject=${encodeURIComponent(service)}&body=${encodeURIComponent(v.msg + "\n\n" + v.name + " — " + v.email)}`; setSent(true); };
   return (<div className="mform">
-    <div className="m10 g9" style={{ marginBottom: 12 }}>{it ? `CONTATTO — PARLIAMO DI ${service.toUpperCase()}` : `CONTACT — LET'S TALK ABOUT ${service.toUpperCase()}`}</div>
+    <div className="m-rule" /><div className="m10 g9">{it ? `CONTATTO — PARLIAMO DI ${service.toUpperCase()}` : `CONTACT — LET'S TALK ABOUT ${service.toUpperCase()}`}</div>
     <label><span className="m-chip m10">{it ? "NOME" : "NAME"}</span><input className="m10" placeholder={it ? "NOME E COGNOME" : "FULL NAME"} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} /></label>
     <label><span className="m-chip m10">EMAIL</span><input className="m10" type="email" placeholder="NAME@COMPANY.COM" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} /></label>
     <label><span className="m-chip m10">{it ? "SERVIZIO" : "SERVICE"}</span><input className="m10" value={service.toUpperCase()} readOnly /></label>
