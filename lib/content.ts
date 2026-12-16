@@ -4,7 +4,11 @@ export type PText = { desc: string; client: string; subtitle: string; services: 
 export type Project = { slug: string; name: string; num: string; services: string[]; hero: string | null; main: (string | null)[]; tex: string | null; ring: (string | null)[]; en: PText; it: PText };
 export type Service = { slug: string; num: string; title: string; desc: Record<Lang, string>; clients: { name: string; img: string | null }[] };
 const C = raw as any;
-export const projects: Project[] = C.projects;
+// Progetti sospesi (senza foto): restano nei dati ma non compaiono nel sito. Per ripubblicarli, toglierli da questa lista.
+export const HIDDEN_PROJECTS = ["impresoft", "fiorin-fiorello-x-sease"];
+const pad = (n: number) => String(n).padStart(2, "0");
+export const projects: Project[] = (C.projects as Project[]).filter((p) => !HIDDEN_PROJECTS.includes(p.slug))
+  .map((p, i) => ({ ...p, num: pad(i + 1), en: { ...p.en, num: pad(i + 1) }, it: { ...p.it, num: pad(i + 1) } }));
 export const services: Service[] = C.services;
 export const about = C.about as Record<Lang, Record<string, string>>;
 export const aboutImgs: string[] = C.aboutImgs;
