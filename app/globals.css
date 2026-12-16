@@ -331,3 +331,19 @@ img { display: block; }
   .net-wrap > .net { zoom: var(--mz, .27); }
 }
 .pcard .pc-name { top: calc(1px + var(--gap8) + 16px + var(--gap8) + 683px); }
+/* testo mai ingrandito automaticamente dal browser del telefono (rompeva gli allineamenti) */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* effetti hover su touch: attivati quando l'elemento è al centro dello schermo (classe .hv) */
+.cell.hv > .img { filter: grayscale(0); }
+.pcard.hv .im { left: -13px; top: -17px; width: 567px; height: 709px; filter: grayscale(0); }
+.pcard.hv .vf, .pcard.hv .svc { opacity: 1; }
+.srow.hv { background: var(--g2); }
+.srow.hv .ct { height: 40px; opacity: 1; }
+.srow.hv .plus::before { content: "–"; }
+.touch .cell > .img { transition: filter 1.2s var(--ease); }
+.touch .pcard .im { transition: all 1s var(--ease-card); }
+/* entrate più fluide */
+.enter { transition: opacity 1.2s cubic-bezier(.16,1,.3,1), transform 1.2s cubic-bezier(.16,1,.3,1); }
+/* cursore macchina da scrivere */
+.tw-cur { display: inline-block; width: .55em; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: currentColor; animation: twb .9s steps(1) infinite; }
+@keyframes twb { 50% { opacity: 0; } }
