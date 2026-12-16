@@ -1,7 +1,7 @@
 // Valori presi dal componente Figma "V7 / Intrecci" (sezione 1440×1100)
 export type P = [number, number];
 export const SVC_ORDER = ["Art Direction", "Production", "Identity", "Website", "Social Media", "Product Development", "Visual Merchandising", "Events"];
-export const SVC_W: Record<string, number> = { "Art Direction": 141, Production: 120, Identity: 106, Website: 99, "Social Media": 134, "Product Development": 184, "Visual Merchandising": 191, Events: 92 };
+export const SVC_W: Record<string, number> = { "Art Direction": 130, Production: 111, Identity: 98, Website: 92, "Social Media": 124, "Product Development": 169, "Visual Merchandising": 175, Events: 85 };
 export const IDLE_A: Record<string, P> = {
   "Art Direction": [661, 325], Production: [841, 389], Identity: [924, 545], Website: [849, 701], "Social Media": [659, 765], "Product Development": [457, 701], "Visual Merchandising": [386, 545], Events: [499, 389],
   "Department 5": [837, 129], "Take It Easy": [1068, 212], "Progetto Auto": [1227, 362], Arca: [1283, 549], Cultura: [1225, 736], "Moku Store": [1065, 885], "Victoria Arduino": [835, 967], "Keen Italia": [579, 967], Stanley: [348, 884], "Fiorin Fiorello × Sease": [189, 734], "Hoka Lift Milano": [133, 547], "Nuova Simonelli": [191, 360], Saucony: [351, 211], Impresoft: [581, 129],
