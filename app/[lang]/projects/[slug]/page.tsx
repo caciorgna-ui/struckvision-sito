@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Ring from "@/components/Ring";
 import Footer from "@/components/Footer";
-import { Rule, Cell as PCell, W } from "@/components/Ph";
+import { Rule, Cell as PCell, W, FW } from "@/components/Ph";
 import { projects, projectBySlug } from "@/lib/content";
 import { LANGS, T, type Lang } from "@/lib/i18n";
 export function generateStaticParams() { return LANGS.flatMap((lang) => projects.map((p) => ({ lang, slug: p.slug }))); }
@@ -43,22 +43,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
       </div>
       {/* Foto: composizione su 4 colonne (0 · 171 · 342 · 513), con vuoti e sfalsamenti come nel desktop */}
       <div style={{ paddingTop: 24 }}>
-        <Rule h={26 + 394}><PCell n="01" w={W} h={394} src={m[0]} /></Rule>
-        <Rule ticks={[0, 171]} h={26 + 294 + 40}><PCell n="02" x={171} w={501} h={294} src={m[1] || m[0]} /></Rule>
+        <Rule h={26 + 390}><PCell n="01" w={FW} h={390} src={m[0]} /></Rule>
+        <Rule ticks={[0, 168]} h={26 + 291 + 40}><PCell n="02" x={168} w={496} h={291} src={m[1] || m[0]} /></Rule>
         <Rule h={8 + 352 + 120}>
-          <div className="abs" style={{ left: 0, top: 8, width: W, height: 352, background: "#333", overflow: "hidden" }}>
+          <div className="abs" style={{ left: 4, top: 8, width: FW, height: 348, background: "#333", overflow: "hidden" }}>
             {p.tex && <div className="abs" style={{ left: -40, top: -40, width: W + 80, height: 432, backgroundImage: `url(${p.tex})`, backgroundSize: "150%", backgroundPosition: "50% 50%", filter: "blur(24px) grayscale(1)" }} />}
             <div className="abs" style={{ inset: 0, background: "rgba(0,0,0,.42)" }} />
             <div className="abs t14" style={{ left: 40, top: 160, width: W - 80, textAlign: "center", color: "#fff", whiteSpace: "pre-line" }}>{x.quote}</div>
           </div>
-          <div className="abs t13m up" style={{ left: 342, top: 368 }}>{x.client}</div>
-          <div className="abs t13" style={{ left: 342, top: 386, width: 330, color: "#737373" }}>{x.sideSub}</div>
+          <div className="abs t13m up" style={{ left: 340, top: 368 }}>{x.client}</div>
+          <div className="abs t13" style={{ left: 340, top: 386, width: 328, color: "#737373" }}>{x.sideSub}</div>
         </Rule>
-        <Rule ticks={[0, 342]} h={26 + 160 + 452 + 40}><PCell n="03" w={330} h={452} src={m[2] || m[0]} /><PCell n="04" x={342} y={160} w={330} h={452} src={m[3] || m[0]} /></Rule>
-        <Rule ticks={[0, 171, 513]} h={26 + 452 + 40}>
-          <div className="abs t13m" style={{ left: 2, top: 6 }}>{t.clientC}</div>
-          <div className="abs t14 mute" style={{ left: 2, top: 24, width: 159 }}>{x.reality}</div>
-          <PCell n="05" x={171} w={330} h={452} src={m[4] || m[0]} /></Rule>
+        <Rule ticks={[0, 336]} h={26 + 160 + 449 + 40}><PCell n="03" w={328} h={449} src={m[2] || m[0]} /><PCell n="04" x={336} y={160} w={328} h={449} src={m[3] || m[0]} /></Rule>
+        <Rule ticks={[0, 168, 504]} h={26 + 449 + 40}>
+          <div className="abs t13m" style={{ left: 4, top: 6 }}>{t.clientC}</div>
+          <div className="abs t14 mute" style={{ left: 4, top: 24, width: 156 }}>{x.reality}</div>
+          <PCell n="05" x={168} w={328} h={449} src={m[4] || m[0]} /></Rule>
       </div>
     </div>
     {/* Anello di foto: stesso blocco del desktop, riproporzionato */}
@@ -90,10 +90,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
     {/* Foto progetto */}
     <div className="abs" style={{ left: 0, top: FP, width: 1440, height: 1501 }}>
       <div className="rule" style={{ left: 24, top: 0, width: 1392 }} /><div className="tick" style={{ left: 720, top: 0 }} />
-      <Cell n="01" lx={26} x={24} y={26} w={692} h={406} src={m[0]} />
-      <Cell n="02" lx={728} x={724} y={26} w={692} h={406} src={m[1] || m[0]} />
+      <Cell n="01" lx={28} x={28} y={26} w={688} h={406} src={m[0]} />
+      <Cell n="02" lx={724} x={724} y={26} w={688} h={406} src={m[1] || m[0]} />
       <div className="rule" style={{ left: 24, top: 440, width: 1392 }} /><div className="tick" style={{ left: 1068, top: 440 }} />
-      <div className="abs" style={{ left: 24, top: 448, width: 1038, height: 544, background: "#333", overflow: "hidden" }}>
+      <div className="abs" style={{ left: 28, top: 448, width: 1036, height: 544, background: "#333", overflow: "hidden" }}>
         {p.tex && <div className="abs" style={{ left: -40, top: -40, width: 1118, height: 624, backgroundImage: `url(${p.tex})`, backgroundSize: "150%", backgroundPosition: "50% 50%", filter: "blur(24px) grayscale(1)" }} />}
         <div className="abs" style={{ inset: 0, background: "rgba(0,0,0,.42)" }} />
         <div className="abs t14" style={{ left: 60, top: 262, width: 918, textAlign: "center", color: "#fff", whiteSpace: "pre-line" }}>{x.quote}</div>
@@ -101,9 +101,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
       <div className="abs t13m up" style={{ left: 1076, top: 446 }}>{x.client}</div>
       <div className="abs t13" style={{ left: 1076, top: 464, width: 332, color: "#737373" }}>{x.sideSub}</div>
       <div className="rule" style={{ left: 24, top: 1000, width: 1392 }} />{[372, 720, 1068].map((tx) => <div key={tx} className="tick" style={{ left: tx, top: 1000 }} />)}
-      <Cell n="03" lx={26} x={28} y={1026} w={340} h={466} src={m[2] || m[0]} />
-      <Cell n="04" lx={380} x={376} y={1026} w={340} h={466} src={m[3] || m[0]} />
-      <Cell n="05" lx={728} x={724} y={1026} w={340} h={466} src={m[4] || m[0]} />
+      <Cell n="03" lx={28} x={28} y={1026} w={340} h={466} src={m[2] || m[0]} />
+      <Cell n="04" lx={376} x={376} y={1026} w={340} h={466} src={m[3] || m[0]} />
+      <Cell n="05" lx={724} x={724} y={1026} w={340} h={466} src={m[4] || m[0]} />
       <div className="abs t13m" style={{ left: 1076, top: 1006 }}>{t.clientC}</div>
       <div className="abs t14 mute" style={{ left: 1076, top: 1024, width: 310 }}>{x.reality}</div>
       <div className="rule" style={{ left: 24, top: 1500, width: 1392 }} />
