@@ -13,7 +13,37 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
   const x = p[lang], t = T[lang]; const m = p.main; const ring = p.ring.filter(Boolean) as string[];
   const labels: [number, number, string, string, number][] = [[198, 50, t.client, x.client, 300], [1068, 206, t.services_, x.services, 330], [24, 674, t.year, x.year, 300], [894, 674, t.location, x.location, 300]];
   const FP = 1207;
-  return (<div style={{ position: "relative", width: 1440, height: 4307 }}>
+  const mrows = [[t.kClient, x.client], [t.kSub, x.subtitle], [t.kSvc, x.services], [t.kDesc, x.desc.toUpperCase()], [t.kLoc, x.location]];
+  return (<>
+  <div className="mob-only">
+    <section className="m-hero">
+      {p.hero && <div className="foto" style={{ backgroundImage: `url(${p.hero})` }} />}
+      <div className="diff">
+        {Array.from({ length: 30 }).map((_, i) => <span key={i} className="pt" style={{ left: `${4 + (i % 5) * 23}%`, top: `${8 + Math.floor(i / 5) * 17}%` }} />)}
+        <div className="lab" style={{ left: 16, top: 88 }}><div className="e">{t.client}</div><div className="v">{x.client}</div></div>
+        <div className="lab" style={{ left: 16, bottom: 24, right: 16 }}><div className="e">{t.services_}</div><div className="v" style={{ fontSize: 16, lineHeight: "18px" }}>{x.services}</div></div>
+      </div>
+    </section>
+    <div className="m-wrap" style={{ padding: "20px 16px" }}><span className="m10" style={{ marginRight: 16 }}>N°{x.num}</span><span className="t14">{x.desc}</span></div>
+    <div className="m-scheda">
+      <div className="ms-row">{[[t.n, x.num], [t.title, x.client], [t.yr, x.year]].map(([k, v]) => <div key={k}><span className="m-chip m10">{k}</span><div className="m10 ms-v">{v}</div></div>)}</div>
+      <div className="m10 g9" style={{ margin: "12px 0 6px" }}>{t.details}</div>
+      {mrows.map(([k, v]) => <div key={k} className="ms-kv m10"><span>{k}</span><span>{v}</span></div>)}
+    </div>
+    <div className="m-wrap">
+      {[0, 1].map((i) => <div key={i}><div className="m-rule" /><div className="t13m m-label">{String(i + 1).padStart(2, "0")}</div><div className="m-cell" style={{ aspectRatio: "692 / 406" }}>{(m[i] || m[0]) && <div className="img" style={{ backgroundImage: `url(${m[i] || m[0]})` }} />}</div></div>)}
+      <div className="m-rule" style={{ marginTop: 16 }} />
+      <div className="m-tex">{p.tex && <div className="tx" style={{ backgroundImage: `url(${p.tex})` }} />}<div className="vl" /><p className="t14">{x.quote}</p></div>
+      <div className="t13m up" style={{ marginTop: 8 }}>{x.client}</div><div className="t13" style={{ color: "#737373" }}>{x.sideSub}</div>
+      <div className="m-grid2" style={{ marginTop: 24 }}>{[2, 3, 4].map((i) => <div key={i}><div className="m-rule" /><div className="t13m m-label">{String(i + 1).padStart(2, "0")}</div><div className="m-cell" style={{ aspectRatio: "340 / 466" }}>{(m[i] || m[0]) && <div className="img" style={{ backgroundImage: `url(${m[i] || m[0]})` }} />}</div></div>)}
+        <div><div className="m-rule" /><div className="t13m m-label">{t.clientC}</div><div className="t14 mute">{x.reality}</div></div></div>
+    </div>
+    {ring.length > 0 && <section className="m-ring"><div className="m-wrap m-ring-t"><span className="t14 up">{x.client}</span><span className="t14">{x.year === "—" ? "" : x.year}</span></div>
+      <div className="m-strip"><div>{[...ring, ...ring].map((src, i) => <span key={i} style={{ backgroundImage: `url(${src})`, width: [52, 64, 76, 58, 70][i % 5] * 1.4, height: [78, 96, 110, 87, 105][i % 5] * 1.4 }} />)}</div></div>
+      <div className="m-wrap t14" style={{ textAlign: "right" }}>{p.services.join(", ")}</div></section>}
+    <Footer lang={lang} />
+  </div>
+  <div className="dsk" style={{ position: "relative", width: 1440, height: 4307 }}>
     {/* Hero: foto a colori velata + griglia di pallini e testi in sottrazione (Differenza) */}
     <section className="hero">
       {p.hero && <div className="foto" style={{ backgroundImage: `url(${p.hero})` }} />}
@@ -67,5 +97,5 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
     </section>
     <div className="rule" style={{ left: 24, top: 2827, width: 1392, zIndex: 2 }} />
     <div className="abs" style={{ left: 0, top: 3847 }}><Footer lang={lang} /></div>
-  </div>);
+  </div></>);
 }
