@@ -9,7 +9,7 @@ export async function generateViewport(): Promise<Viewport> {
   const phone = /iPhone|iPod|Android.+Mobile|Windows Phone|Mobile Safari(?!.*iPad)/i.test(ua) && !/iPad|Tablet/i.test(ua);
   return { width: phone ? 720 : 1440, initialScale: undefined };
 }
-const ZOOM = `(function(){var d=document.documentElement,m=document.querySelector('meta[name=viewport]'),ph=!!(m&&/width=720/.test(m.getAttribute('content')||''));
+const ZOOM = `(function(){var d=document.documentElement;if(location.pathname.indexOf('/admin')===0){d.classList.add('studio');return;}var m=document.querySelector('meta[name=viewport]'),ph=!!(m&&/width=720/.test(m.getAttribute('content')||''));
 if(ph)d.classList.add('ph');
 function z(){var w=window.innerWidth,s=ph?1:w/1440;document.body.style.zoom=s;d.style.setProperty('--vh',(window.innerHeight/s)+'px');d.style.setProperty('--z',s);}
 z();window.addEventListener('resize',z);})();`;
