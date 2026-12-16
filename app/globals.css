@@ -395,3 +395,9 @@ html { scroll-snap-type: y proximity; }
 .snap-0 { position: absolute; left: 0; top: 0; width: 1px; height: 1px; scroll-snap-align: start; }
 /* servizi: la riga di Events chiude sulla stessa linea del footer */
 .srow:last-child { border-bottom: none; }
+/* smartphone, home: prima schermata solo la GIF, seconda schermata lo schema centrato */
+.ph .pg-vid { height: var(--vh) !important; }
+.ph .pg-vid video { top: calc(var(--vh) / 2 - 219px) !important; }
+.ph .net-wrap { height: var(--vh); display: flex; align-items: center; justify-content: center; padding: 72px 0 28px; box-sizing: border-box; overflow: hidden; scroll-snap-align: start; }
+.ph .net-wrap .net { scroll-snap-align: none; }
+.ph .pg-vid { scroll-snap-align: start; }
