@@ -11,7 +11,7 @@ export default function SlimForm({ lang, service }: { lang: Lang; service: strin
     <div className="chip" style={{ left: 24, top: 22, width: 70, height: 16 }} /><div className="abs m10" style={{ left: 28, top: 25 }}>{it ? "NOME" : "NAME"}</div>
     <div className="chip" style={{ left: 114, top: 22, width: 140, height: 16 }} /><div className="abs m10" style={{ left: 118, top: 25 }}>EMAIL</div>
     <div className="chip" style={{ left: 584, top: 22, width: 100, height: 16 }} /><div className="abs m10" style={{ left: 588, top: 25 }}>{it ? "SERVIZIO" : "SERVICE"}</div>
-    <div className="abs" style={{ left: 24, top: 44, width: 1076, height: 16, background: "var(--g2)" }} />
+    <div className="abs slim-band" style={{ left: 24, top: 44, width: 1076, height: 16, background: "var(--g2)" }} />
     <div className="fld" style={{ left: 24, top: 44, width: 80, height: 16 }}><input style={{ padding: "2px 4px" }} placeholder={it ? "NOME" : "NAME"} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} /></div>
     <div className="fld" style={{ left: 114, top: 44, width: 440, height: 16 }}><input style={{ padding: "2px 4px" }} type="email" placeholder="NAME@COMPANY.COM" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} /></div>
     <div className="abs m10" style={{ left: 588, top: 47 }}>{service.toUpperCase()}</div>

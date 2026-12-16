@@ -30,6 +30,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   const rows: [string, keyof typeof v, string, number][] = [[f["K AZIENDA"], "company", f["Valore AZIENDA"], 172], [f["K EMAIL"], "email", f["Valore EMAIL"], 208], [f["K TELEFONO"], "phone", f["Valore TELEFONO"], 244], [f["K SITO / IG"], "site", f["Valore SITO / IG"], 280]];
   const K = (label: string, y: number) => (<><div className="chip" style={{ left: 24, top: y, width: 144, height: 28 }} /><div className="abs m10" style={{ left: 32, top: y + 8 }}>{label}</div></>);
   return (<div className="abs" style={{ left: 0, top: 40, width: 1440, height: 860 }}>
+    <div className="abs cf-form" style={{ left: 0, top: 0, width: 940, height: 700 }}>
     <div className="abs m10 g9" style={{ left: 24, top: 40 }}>{sent ? (it ? "INVIO…" : "SENDING…") : f.Kicker}</div>
     {[f["L N°"], f["L NOME E COGNOME"], f["L SERVIZIO"], f["L DATA"]].map((k: string, i: number) => <div key={k}><div className="chip" style={{ left: 24 + i * 234, top: 72, width: 210, height: 20 }} /><div className="abs m10" style={{ left: 32 + i * 234, top: 76 }}>{k}</div></div>)}
     <div className="abs" style={{ left: 24, top: 96, width: 912, height: 28, background: sent ? "#000" : "var(--g2)" }} />
@@ -50,7 +51,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     <button className={`opt m10 ${priv ? "sel" : ""}`} style={{ left: 192, top: 592 }} onClick={() => setPriv(!priv)}><span>[{priv ? "■" : " "}]</span><span>{f.privacyTxt}</span></button>
     <button className="abs m10" style={{ left: 192, top: 636, height: 28, padding: "8px 16px 7px", background: priv ? "#000" : "var(--ln)", color: "#fff" }} onClick={submit}>{sent ? (it ? "INVIATO ✓" : "SENT ✓") : f.send}</button>
     <a className="abs m10 g9" style={{ left: 343, top: 644 }} href="mailto:info@struckvision.com">{f.Alt}</a>
-    <div ref={panel} className="abs" style={{ left: 960, top: 72, width: 456, height: 608, border: "1px solid var(--ln)", overflow: "hidden" }}>
+    </div>
+    <div ref={panel} className="abs cf-panel" style={{ left: 960, top: 72, width: 456, height: 608, border: "1px solid var(--ln)", overflow: "hidden" }}>
       <div className="abs m10 g9" style={{ left: 12, top: 12 }}>{sent ? 10 : done} / 10</div>
       {Array.from({ length: 22 }).map((_, i) => { const s = i < 10 ? 12 : [9, 10, 11, 13, 14, 15][i % 6]; return <span key={i} className="fdot" style={{ width: s, height: s }} />; })}
     </div>
