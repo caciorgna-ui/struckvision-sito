@@ -6,13 +6,13 @@ import type { Lang } from "@/lib/i18n";
 export default async function About({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params; const a = about[lang];
   return (<>
-    <div className="mob-only m-top m-wrap" style={{ paddingBottom: 56 }}>
+    <div className="mob-only m-top m-wrap m-page">
       <Enter><p className="m-stmt">{a.statement}</p></Enter>
-      <Enter delay={0.1}><div className="m-rule" /><div className="m-cell" style={{ aspectRatio: "3 / 2", marginTop: 12 }}><div className="img" style={{ backgroundImage: "url(/img/051.jpg)" }} /></div>
-        <div className="m-cell" style={{ aspectRatio: "3 / 2", marginTop: 8 }}><div className="img" style={{ backgroundImage: "url(/img/034.jpg)" }} /></div></Enter>
-      <Enter onView><div className="m10 mute" style={{ marginTop: 32 }}>{a.lStudio}</div><p className="t14" style={{ margin: "6px 0 24px" }}>{a.studio}</p>
-        <div className="m10 mute">{a.lMethod}</div><p className="t14" style={{ margin: "6px 0 24px" }}>{a.method}</p>
-        <div className="m10 mute">{a.lLoc}</div><p className="t14" style={{ margin: "6px 0 0" }}>{a.locations}</p></Enter>
+      <Enter delay={0.1}><div className="m-rule" /><div className="m-pair"><div className="m-cell" style={{ aspectRatio: "3 / 2" }}><div className="img" style={{ backgroundImage: "url(/img/051.jpg)" }} /></div>
+        <div className="m-cell" style={{ aspectRatio: "3 / 2" }}><div className="img" style={{ backgroundImage: "url(/img/034.jpg)" }} /></div></div></Enter>
+      <Enter onView><div className="m-txt m-sec"><div className="m10 mute">{a.lStudio}</div><p className="t14">{a.studio}</p>
+        <div className="m10 mute">{a.lMethod}</div><p className="t14">{a.method}</p>
+        <div className="m10 mute">{a.lLoc}</div><p className="t14">{a.locations}</p></div></Enter>
     </div>
     <div className="dsk" style={{ position: "relative", width: 1440, height: 1106 }}>
       <Enter style={{ position: "absolute", left: 24, top: 94, width: 920 }}><div style={{ fontSize: 32, lineHeight: "36px", letterSpacing: "-0.32px" }}>{a.statement}</div></Enter>
