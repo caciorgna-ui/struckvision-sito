@@ -5,7 +5,7 @@ import { projects } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 // Card del componente Figma "Project card" (Default / Hover), immagini CROP al 150%
 export const CARDS: [string, string | null, number, number, string][] = [
-  ["impresoft", null, 1, 0, ""], ["saucony", "024", .469, .265, "Production // Social Media // Events"], ["nuova-simonelli", "110", .556, .222, "Production // Events"],
+  ["impresoft", null, 1, 0, ""], ["saucony", "069", .469, .265, "Production // Social Media // Events"], ["nuova-simonelli", "110", .556, .222, "Production // Events"],
   ["hoka-lift-milano", "083", .556, .222, "Production // Identity // Social Media // Product Development // and more"], ["fiorin-fiorello-x-sease", null, 1, 0, "Art Direction // Identity // Events"],
   ["stanley", "181", .555, .222, "Production // Product Development // Events"], ["keen-italia", "062", .556, .222, "Art Direction // Production // Visual Merchandising"],
   ["victoria-arduino", "094", .556, .444, ""], ["moku-store", "153", .556, .222, "Art Direction // Production // Social Media // and more"],
@@ -17,8 +17,9 @@ export default function Cards({ lang }: { lang: Lang }) {
   useEffect(() => { const t = setTimeout(() => tr.current?.classList.add("in"), 800);
     const el = sc.current!; const w = (e: WheelEvent) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { const max = el.scrollWidth - el.clientWidth; const n = el.scrollLeft + e.deltaY; if ((n > 0 && n < max) || (el.scrollLeft > 0 && e.deltaY < 0) || (el.scrollLeft < max && e.deltaY > 0)) { el.scrollLeft = n; e.preventDefault(); } } };
     el.addEventListener("wheel", w, { passive: false }); return () => { clearTimeout(t); el.removeEventListener("wheel", w); }; }, []);
-  return (<div className="pcards" ref={sc}><div className="track" ref={tr}>
-    {CARDS.map(([slug, img, sy, ty, svc], i) => { const p = projects.find((q) => q.slug === slug)!;
+  const list = CARDS.filter(([slug]) => projects.some((q) => q.slug === slug)); // solo i progetti pubblicati
+  return (<div className="pcards" ref={sc}><div className="track" ref={tr} style={{ width: 48 + list.length * 552 }}>
+    {list.map(([slug, img, sy, ty, svc], i) => { const p = projects.find((q) => q.slug === slug)!;
       const services = svc || (lang === "it" ? "Servizi da definire" : "Services to be defined");
       return (<Link key={slug} href={`/${lang}/projects/${slug}`} className="pcard" style={{ left: 24 + i * 552 }}>
         <div className="rule" style={{ left: 0, top: 0, width: 540 }} /><div className="tick" style={{ left: 0, top: 0 }} />
@@ -35,7 +36,7 @@ export default function Cards({ lang }: { lang: Lang }) {
 
 // Versione mobile: card a scorrimento orizzontale con aggancio
 export function MCards({ lang }: { lang: Lang }) {
-  return (<div className="mcards">{CARDS.map(([slug, img, sy, ty, svc]) => { const p = projects.find((q) => q.slug === slug)!;
+  return (<div className="mcards">{CARDS.filter(([slug]) => projects.some((q) => q.slug === slug)).map(([slug, img, sy, ty, svc]) => { const p = projects.find((q) => q.slug === slug)!;
     return (<Link key={slug} href={`/${lang}/projects/${slug}`} className="mcard">
       <div className="m-rule" /><div className="mc-top"><span className="m-chip m10">{p.num}</span><span className="m10 up mute mc-svc">{svc || (lang === "it" ? "Servizi da definire" : "Services to be defined")}</span></div>
       <div className="mc-box"><div className="mc-im" style={img ? { backgroundImage: `url(/img/${img}.jpg)`, backgroundSize: `150% ${100 / sy}%`, backgroundPosition: `50% ${sy < 1 ? (ty / (1 - sy)) * 100 : 50}%` } : undefined} /></div>

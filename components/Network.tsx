@@ -7,7 +7,7 @@ import { SVC_ORDER, SVC_W, IDLE_A, IDLE_B, STEP1, HUB, FOCUS_RING, FOCUS_CENTER,
 import { T, type Lang } from "@/lib/i18n";
 
 type Phase = "step0" | "step1" | "step2" | "idleA" | "idleB";
-const PRJ_ORDER = Object.keys(NET_IMG);
+const PRJ_ORDER = Object.keys(NET_IMG).filter((n) => projects.some((p) => p.name === n)); // senza i progetti sospesi
 const VW = 840, VH = 1500, VKX = 0.72, VKY = 1.15;
 const EASE_STEP = "cubic-bezier(.25,.46,.45,.94)", EASE_NET = "cubic-bezier(.16,1,.3,1)", EASE_IDLE = "ease-in-out";
 
