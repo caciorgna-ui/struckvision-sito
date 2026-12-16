@@ -8,7 +8,7 @@ export default function Ring({ imgs }: { imgs: string[] }) {
   useEffect(() => {
     const els = Array.from(ref.current!.querySelectorAll<HTMLElement>(".ft")); let raf = 0; const t0 = performance.now();
     const ease = (t: number) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-    const tick = (now: number) => { const s = (now - t0) / 1600, k = Math.floor(s), f = ease(s - k);
+    const tick = (now: number) => { const s = Math.max(0, now - t0) / 1600, k = Math.floor(s), f = ease(s - k);
       els.forEach((el, i) => { const a = C[(i + k) % 11], b = C[(i + k + 1) % 11]; const [, , w, h] = SLOTS[i];
         el.style.transform = `translate(${a[0] + (b[0] - a[0]) * f - w / 2}px, ${a[1] + (b[1] - a[1]) * f - h / 2}px)`; });
       raf = requestAnimationFrame(tick); };
