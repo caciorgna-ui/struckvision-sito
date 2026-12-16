@@ -1,46 +1,71 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import Reveal from "@/components/Reveal";
 import Ring from "@/components/Ring";
-import { projects, projectBySlug, serviceSlugByTitle } from "@/lib/content";
+import Footer from "@/components/Footer";
+import { projects, projectBySlug } from "@/lib/content";
 import { LANGS, T, type Lang } from "@/lib/i18n";
 export function generateStaticParams() { return LANGS.flatMap((lang) => projects.map((p) => ({ lang, slug: p.slug }))); }
 const COLS = [24, 198, 372, 546, 720, 894, 1068, 1242, 1410], ROWS = [32, 188, 344, 500, 656, 812];
+const Cell = ({ n, x, y, w, h, src, lx }: { n: string; x: number; y: number; w: number; h: number; src?: string | null; lx: number }) => (<>
+  <div className="abs t13m" style={{ left: lx, top: y - 20 }}>{n}</div>
+  <div className="cell" style={{ left: x, top: y, width: w, height: h }}>{src && <div className="img" style={{ backgroundImage: `url(${src})` }} />}</div></>);
 export default async function ProjectPage({ params }: { params: Promise<{ lang: Lang; slug: string }> }) {
   const { lang, slug } = await params; const p = projectBySlug(slug); if (!p) notFound();
-  const x = p[lang], t = T[lang]; const main = p.main.filter(Boolean) as string[]; const ring = (p.ring.filter(Boolean) as string[]);
-  const svcLinks = p.services.map((s) => ({ s, slug: serviceSlugByTitle(s) }));
-  const labels: [number, number, string, string][] = [[1, 0, t.client, x.client], [6, 1, t.services_, x.services], [0, 4, t.year, x.year], [5, 4, t.location, x.location]];
-  const cell = (k: number, src?: string) => (<div className="pg-cell"><div className="mono pg-n">{String(k).padStart(2, "0")}</div><div className="bw imgbox">{src && <img src={src} alt="" />}</div></div>);
-  return (<>
-    <section className="ph-hero">
-      {p.hero && <img className="ph-photo" src={p.hero} alt="" />}
-      <div className="ph-diff">
-        {COLS.flatMap((cx) => ROWS.map((cy) => <span key={cx + "-" + cy} className="ph-dot" style={{ left: `${cx / 14.4}%`, top: `${cy / 8.6}%` }} />))}
-        {labels.map(([c, r, l, v]) => <div key={l} className="ph-lab" style={{ left: `${COLS[c] / 14.4}%`, top: `calc(${ROWS[r] / 8.6}% + 18px)` }}><div className="mono">{l}</div><div className="ph-val">{v}</div></div>)}
-        <div className="ph-right"><span className="mono">N°{x.num}</span><p>{x.desc}</p></div>
+  const x = p[lang], t = T[lang]; const m = p.main; const ring = p.ring.filter(Boolean) as string[];
+  const labels: [number, number, string, string, number][] = [[198, 50, t.client, x.client, 300], [1068, 206, t.services_, x.services, 330], [24, 674, t.year, x.year, 300], [894, 674, t.location, x.location, 300]];
+  const FP = 1207;
+  return (<div style={{ position: "relative", width: 1440, height: 4307 }}>
+    {/* Hero: foto a colori velata + griglia di pallini e testi in sottrazione (Differenza) */}
+    <section className="hero">
+      {p.hero && <div className="foto" style={{ backgroundImage: `url(${p.hero})` }} />}
+      <div className="diff">
+        {COLS.flatMap((cx) => ROWS.map((cy) => <span key={cx + "-" + cy} className="pt" style={{ left: cx + 1.5, top: cy + 1.5 }} />))}
+        {labels.map(([lx, ly, l, v, w]) => <div key={l} className="lab" style={{ left: lx, top: ly, width: w }}><div className="e">{l}</div><div className="v">{v}</div></div>)}
+        <div className="abs" style={{ left: 1156, top: 368, width: 300 }}><span className="abs m10" style={{ left: 0, top: 2 }}>N°{x.num}</span><div className="abs t13" style={{ left: 44, top: 0, width: 216 }}>{x.desc}</div></div>
       </div>
     </section>
-    <section className="sheet">
-      <div className="sheet-top">{[[t.n, x.num], [t.title, x.client], [t.service, p.services[0] || "—"], [t.yr, x.year]].map(([k, v]) => <div key={k}><span className="chip">{k}</span><div className="sheet-v mono">{v}</div></div>)}</div>
-      <div className="sheet-d mono"><div className="mute">{t.details}</div>
-        {[[lang === "it" ? "Cliente" : "Client", x.client], [t.subtitle, x.subtitle], [t.services_.replace(":", ""), x.services], [t.description, x.desc], [t.location.replace(":", ""), x.location]].map(([k, v]) => <div key={k} className="sheet-row"><span>{k}</span><span>{v}</span></div>)}
+    {/* Scheda progetto: sotto la foto, poi resta fissa in alto */}
+    <div className="abs" style={{ left: 0, top: 932, width: 1440, height: 1895 }}>
+      <div className="scheda" style={{ marginTop: 0 }}>
+        {[[24, 70, t.n, x.num], [114, 140, t.title, x.client], [584, 120, t.service, (x.services.split(",")[0] || "—").trim()], [884, 90, t.yr, x.year]].map(([lx, w, k, v]) => (<div key={k as string}>
+          <div className="chip" style={{ left: lx as number, top: 80, width: w as number, height: 16 }} /><div className="abs m10" style={{ left: (lx as number) + 4, top: 83 }}>{k}</div>
+          <div className="abs m10" style={{ left: (lx as number) + 4, top: 105, zIndex: 1 }}>{v}</div></div>))}
+        <div className="abs" style={{ left: 24, top: 102, width: 1076, height: 16, background: "var(--g2)" }} />
+        <div className="abs m10 g9" style={{ left: 24, top: 132 }}>{t.details}</div>
+        {[[150, t.kClient, x.client], [165, t.kSub, x.subtitle], [180, t.kSvc, x.services], [195, t.kDesc, x.desc.toUpperCase()]].map(([y, k, v]) => (<div key={k as string}>
+          <div className="abs m10" style={{ left: 24, top: y as number }}>{k}</div><div className="abs m10" style={{ left: 114, top: y as number, width: 560 }}>{v}</div></div>))}
+        <div className="abs m10" style={{ left: 24, top: 222 + Math.max(0, Math.ceil(x.desc.length / 95) - 2) * 13 }}>{t.kLoc}</div>
+        <div className="abs m10" style={{ left: 114, top: 222 + Math.max(0, Math.ceil(x.desc.length / 95) - 2) * 13 }}>{x.location}</div>
       </div>
+    </div>
+    {/* Foto progetto */}
+    <div className="abs" style={{ left: 0, top: FP, width: 1440, height: 1501 }}>
+      <div className="rule" style={{ left: 24, top: 0, width: 1392 }} /><div className="tick" style={{ left: 720, top: 0 }} />
+      <Cell n="01" lx={26} x={24} y={26} w={692} h={406} src={m[0]} />
+      <Cell n="02" lx={728} x={724} y={26} w={692} h={406} src={m[1] || m[0]} />
+      <div className="rule" style={{ left: 24, top: 440, width: 1392 }} /><div className="tick" style={{ left: 1068, top: 440 }} />
+      <div className="abs" style={{ left: 24, top: 448, width: 1038, height: 544, background: "#333", overflow: "hidden" }}>
+        {p.tex && <div className="abs" style={{ left: -40, top: -40, width: 1118, height: 624, backgroundImage: `url(${p.tex})`, backgroundSize: "150%", backgroundPosition: "50% 50%", filter: "blur(24px) grayscale(1)" }} />}
+        <div className="abs" style={{ inset: 0, background: "rgba(0,0,0,.42)" }} />
+        <div className="abs t14" style={{ left: 60, top: 262, width: 918, textAlign: "center", color: "#fff", whiteSpace: "pre-line" }}>{x.quote}</div>
+      </div>
+      <div className="abs t13m up" style={{ left: 1076, top: 446 }}>{x.client}</div>
+      <div className="abs t13" style={{ left: 1076, top: 464, width: 332, color: "#737373" }}>{x.sideSub}</div>
+      <div className="rule" style={{ left: 24, top: 1000, width: 1392 }} />{[372, 720, 1068].map((tx) => <div key={tx} className="tick" style={{ left: tx, top: 1000 }} />)}
+      <Cell n="03" lx={26} x={28} y={1026} w={340} h={466} src={m[2] || m[0]} />
+      <Cell n="04" lx={380} x={376} y={1026} w={340} h={466} src={m[3] || m[0]} />
+      <Cell n="05" lx={728} x={724} y={1026} w={340} h={466} src={m[4] || m[0]} />
+      <div className="abs t13m" style={{ left: 1076, top: 1006 }}>{t.clientC}</div>
+      <div className="abs t14 mute" style={{ left: 1076, top: 1024, width: 310 }}>{x.reality}</div>
+      <div className="rule" style={{ left: 24, top: 1500, width: 1392 }} />
+    </div>
+    {/* Anello di foto */}
+    <section className="ring" style={{ top: 2827 }}>
+      <div className="abs t14 up" style={{ left: 24, top: 441 }}>{x.client}</div>
+      <div className="abs t14" style={{ left: 0, top: 441, width: 1440, textAlign: "center" }}>{x.year === "—" ? "" : x.year}</div>
+      <div className="abs t14" style={{ left: 1156, top: 430, width: 260, textAlign: "right" }}>{p.services.join(", ")}</div>
+      {ring.length > 0 && <Ring imgs={ring} />}
     </section>
-    {main.length > 0 && <section className="wrap pg">
-      <div className="rule" />
-      <div className="pg-2">{cell(1, main[0])}{cell(2, main[1] || main[0])}</div>
-      <div className="pg-tex">
-        <Reveal className="tex">{p.tex && <img src={p.tex} alt="" />}<div className="tex-veil" /><p>{x.quote}</p></Reveal>
-        <div className="pg-side"><div className="mono">{x.client}</div><div className="mute">{x.sideSub}</div></div>
-      </div>
-      <div className="rule" />
-      <div className="pg-3">{cell(3, main[2] || main[0])}{cell(4, main[3] || main[0])}{cell(5, main[4] || main[0])}
-        <div className="pg-side"><div className="mono">{t.client}</div><p className="mute">{x.reality}</p>
-          <div className="mono" style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: 6 }}>{svcLinks.map(({ s, slug }) => slug ? <Link key={s} className="chip" href={`/${lang}/services/${slug}`}>{s}</Link> : null)}</div></div>
-      </div>
-    </section>}
-    {ring.length > 0 && <Ring imgs={ring} left={x.client} right={p.services.join(", ")} center={x.year} />}
-    <div className="wrap" style={{ padding: "40px 24px 80px" }}><Link className="mono" href={`/${lang}/projects`}>{t.back}</Link></div>
-  </>);
+    <div className="rule" style={{ left: 24, top: 2827, width: 1392, zIndex: 2 }} />
+    <div className="abs" style={{ left: 0, top: 3847 }}><Footer lang={lang} /></div>
+  </div>);
 }
