@@ -401,3 +401,8 @@ html { scroll-snap-type: y proximity; }
 .ph .net-wrap { height: var(--vh); display: flex; align-items: center; justify-content: center; padding: 72px 0 28px; box-sizing: border-box; overflow: hidden; scroll-snap-align: start; }
 .ph .net-wrap .net { scroll-snap-align: none; }
 .ph .pg-vid { scroll-snap-align: start; }
+/* smartphone, progetti: le card entrano una dopo l'altra da destra, come su struckvision.com
+   (+200 px → 0, opacità 0 → 1, 0.7 s, 0.15 s tra una card e la successiva) */
+.ph .pcards .track { transform: none; opacity: 1; }
+.ph .pcard { opacity: 0; transform: translateX(200px); transition: transform .7s cubic-bezier(0,0,.2,1), opacity .7s cubic-bezier(0,0,.2,1); transition-delay: calc(min(var(--i, 0), 4) * 150ms); }
+.ph .pcards .track.in .pcard { opacity: 1; transform: none; }
