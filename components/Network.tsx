@@ -8,6 +8,7 @@ import { T, type Lang } from "@/lib/i18n";
 
 type Phase = "step0" | "step1" | "step2" | "idleA" | "idleB";
 const PRJ_ORDER = Object.keys(NET_IMG);
+const VW = 840, VH = 1500, VKX = 0.72, VKY = 1.15;
 const EASE_STEP = "cubic-bezier(.25,.46,.45,.94)", EASE_NET = "cubic-bezier(.16,1,.3,1)", EASE_IDLE = "ease-in-out";
 
 export default function Network({ lang }: { lang: Lang }) {
@@ -17,6 +18,9 @@ export default function Network({ lang }: { lang: Lang }) {
   const [hov, setHov] = useState<{ t: "s" | "p"; k: string } | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [dur, setDur] = useState<[number, string]>([0, EASE_STEP]);
+  // schermo verticale (telefono/tablet): stesso schema, sviluppato in altezza
+  const [vert, setVert] = useState(false);
+  useEffect(() => { const f = () => setVert(window.innerWidth < 1024 && window.innerHeight > window.innerWidth); f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
   const pdata = useMemo(() => Object.fromEntries(projects.map((p) => [p.name, p])), []);
   const links = useMemo(() => PRJ_ORDER.flatMap((pn) => (pdata[pn]?.services || []).filter((s) => SVC_ORDER.includes(s)).map((s) => ({ p: pn, s }))), [pdata]);
   const linked = (pn: string, s: string) => links.some((l) => l.p === pn && l.s === s);
@@ -39,9 +43,16 @@ export default function Network({ lang }: { lang: Lang }) {
     return () => clearTimeout(t);
   }, [phase, hov, focus, dur]);
 
+  // trasformazione orizzontale → verticale: stretto in larghezza, allungato in altezza, centrato
+  const CW = vert ? VW : 1440, CH = vert ? VH : 1100;
+  // schema ruotato di 90°: ciò che su desktop è orizzontale qui si sviluppa in altezza
+  const R = (cx: number, cy: number): [number, number] => [CW / 2 + (cy - 550) * VKX, CH / 2 + (cx - 720) * VKY];
+  const clampX = (l: number, w: number) => Math.max(12, Math.min(CW - w - 12, l));
+  const S = (x: number, y: number, w: number, h: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + w / 2, y + h / 2); return [clampX(X - w / 2, w), Y - h / 2]; };
+  const Pp = (name: string, x: number, y: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + 12, y + 12); return [clampX(X - 12, 66 + name.length * 7.4), Y - 12]; };
   const interact = hov || focus;
   const base = phase === "idleB" && !interact ? IDLE_B : IDLE_A;
-  const hubBox = focus ? HUB.step2 : interact ? HUB.step2 : phase === "step0" ? HUB.step0 : phase === "step1" ? HUB.step1 : phase === "step2" ? HUB.step2 : phase === "idleB" ? HUB.idleB : HUB.idleA;
+  const hubBox0 = focus ? HUB.step2 : interact ? HUB.step2 : phase === "step0" ? HUB.step0 : phase === "step1" ? HUB.step1 : phase === "step2" ? HUB.step2 : phase === "idleB" ? HUB.idleB : HUB.idleA;
 
   // stato di ogni servizio
   const svc = SVC_ORDER.map((name, i) => {
@@ -56,6 +67,7 @@ export default function Network({ lang }: { lang: Lang }) {
       if (hov?.t === "p") { on = linked(hov.k, name); op = on ? 1 : 0.35; }
     }
     const slug = services.find((s) => s.title === name)?.slug;
+    [x, y] = S(x, y, w, h);
     return { name, i, x, y, w, h, op, on, dot, slug };
   });
   // stato di ogni progetto
@@ -68,9 +80,12 @@ export default function Network({ lang }: { lang: Lang }) {
       if (hov?.t === "s") op = linked(name, hov.k) ? 1 : 0.15;
       if (hov?.t === "p") { if (hov.k === name) mode = "hover"; else op = 0.15; }
     }
+    [x, y] = Pp(name, x, y);
     const p = pdata[name];
     return { name, i, x, y, op, mode, p };
   });
+  const hubC = R(hubBox0[0] + hubBox0[2] / 2, hubBox0[1] + hubBox0[3] / 2);
+  const hubBox = vert ? [hubC[0] - hubBox0[2] / 2, hubC[1] - hubBox0[3] / 2, hubBox0[2], hubBox0[3]] : hubBox0;
   const center = (n: string) => { const s = svc.find((q) => q.name === n); if (s) return [s.x + s.w / 2, s.y + s.h / 2]; const p = prj.find((q) => q.name === n)!; return [p.x + 12, p.y + 12]; };
   const linkState = (l: { p: string; s: string }) => {
     if (phase === "step0" || phase === "step1") return [0, false];
@@ -84,9 +99,10 @@ export default function Network({ lang }: { lang: Lang }) {
   const leave = () => { if (focus) return; setDur([450, EASE_NET]); setHov(null); };
 
   const bgReset = (e: React.MouseEvent) => { const t = e.target as Element; if (focus && (t === e.currentTarget || t.tagName === "svg" || t.tagName === "circle" || t.tagName === "line")) { setDur([1000, EASE_NET]); setFocus(null); setHov(null); } };
-  return (<section className="net" ref={ref} style={vars} onClick={bgReset}>
-    <svg width="1440" height="1100">
-      {Array.from({ length: 63 }).map((_, i) => <circle key={i} cx={24 + (i % 9) * 174} cy={40 + Math.floor(i / 9) * 170} r={2} fill="#bfbfbf" />)}
+  return (<section className="net" ref={ref} style={{ ...vars, ...(vert ? { width: CW, height: CH, zoom: 1440 / CW } : {}) }} onClick={bgReset}>
+    <svg width={CW} height={CH}>
+      {vert ? Array.from({ length: 5 * 10 }).map((_, i) => <circle key={i} cx={24 + (i % 5) * ((CW - 48) / 4)} cy={40 + Math.floor(i / 5) * ((CH - 80) / 9)} r={2} fill="#bfbfbf" />)
+        : Array.from({ length: 63 }).map((_, i) => <circle key={i} cx={24 + (i % 9) * 174} cy={40 + Math.floor(i / 9) * 170} r={2} fill="#bfbfbf" />)}
       {links.map((l, i) => { const [a, b] = [center(l.p), center(l.s)]; const [o, y] = linkState(l) as [number, boolean];
         return <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={y ? "#ddff00" : "#000"} strokeWidth={1} strokeOpacity={o} />; })}
     </svg>

@@ -28,7 +28,7 @@ export default function Cards({ lang }: { lang: Lang }) {
           <div className="im" style={img ? { backgroundImage: `url(/img/${img}.jpg)`, backgroundSize: `150% ${100 / sy}%`, backgroundPosition: `50% ${sy < 1 ? (ty / (1 - sy)) * 100 : 50}%` } : undefined} />
           <div className="vf"><i style={{ left: 13, top: 13, width: 515, height: 650 }} /><i style={{ left: 11, top: 11, width: 12, height: 12 }} /><i style={{ left: 518, top: 11, width: 12, height: 12 }} /><i style={{ left: 11, top: 653, width: 12, height: 12 }} /><i style={{ left: 518, top: 653, width: 12, height: 12 }} /><i style={{ left: 262, top: 330, width: 16, height: 16 }} /></div>
         </div>
-        <div className="abs t13m up" style={{ left: 2, top: 715 }}>{p.name}</div>
+        <div className="abs t13m up pc-name" style={{ left: 2 }}>{p.name}</div>
       </Link>); })}
   </div></div>);
 }
