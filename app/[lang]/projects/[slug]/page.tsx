@@ -41,23 +41,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
         <div className="abs m10" style={{ left: 24, top: 222 + Math.max(0, Math.ceil(x.desc.length / 95) - 2) * 13 }}>{t.kLoc}</div>
         <div className="abs m10" style={{ left: 114, top: 222 + Math.max(0, Math.ceil(x.desc.length / 95) - 2) * 13 }}>{x.location}</div>
       </div>
-      {/* Foto: stessi blocchi del desktop, uno sotto l'altro */}
+      {/* Foto: composizione su 4 colonne (0 · 171 · 342 · 513), con vuoti e sfalsamenti come nel desktop */}
       <div style={{ paddingTop: 24 }}>
         <Rule h={26 + 394}><PCell n="01" w={W} h={394} src={m[0]} /></Rule>
-        <Rule h={26 + 394}><PCell n="02" w={W} h={394} src={m[1] || m[0]} /></Rule>
-        <Rule h={8 + 352 + 52}>
+        <Rule ticks={[0, 171]} h={26 + 294 + 40}><PCell n="02" x={171} w={501} h={294} src={m[1] || m[0]} /></Rule>
+        <Rule h={8 + 352 + 120}>
           <div className="abs" style={{ left: 0, top: 8, width: W, height: 352, background: "#333", overflow: "hidden" }}>
             {p.tex && <div className="abs" style={{ left: -40, top: -40, width: W + 80, height: 432, backgroundImage: `url(${p.tex})`, backgroundSize: "150%", backgroundPosition: "50% 50%", filter: "blur(24px) grayscale(1)" }} />}
             <div className="abs" style={{ inset: 0, background: "rgba(0,0,0,.42)" }} />
             <div className="abs t14" style={{ left: 40, top: 160, width: W - 80, textAlign: "center", color: "#fff", whiteSpace: "pre-line" }}>{x.quote}</div>
           </div>
-          <div className="abs t13m up" style={{ left: 0, top: 368 }}>{x.client}</div>
-          <div className="abs t13" style={{ left: 0, top: 386, width: W, color: "#737373" }}>{x.sideSub}</div>
+          <div className="abs t13m up" style={{ left: 342, top: 368 }}>{x.client}</div>
+          <div className="abs t13" style={{ left: 342, top: 386, width: 330, color: "#737373" }}>{x.sideSub}</div>
         </Rule>
-        <Rule ticks={[0, 342]} h={26 + 452}><PCell n="03" w={330} h={452} src={m[2] || m[0]} /><PCell n="04" x={342} w={330} h={452} src={m[3] || m[0]} /></Rule>
-        <Rule ticks={[0, 342]} h={26 + 452}><PCell n="05" w={330} h={452} src={m[4] || m[0]} />
-          <div className="abs t13m" style={{ left: 344, top: 6 }}>{t.clientC}</div>
-          <div className="abs t14 mute" style={{ left: 344, top: 24, width: 310 }}>{x.reality}</div></Rule>
+        <Rule ticks={[0, 342]} h={26 + 160 + 452 + 40}><PCell n="03" w={330} h={452} src={m[2] || m[0]} /><PCell n="04" x={342} y={160} w={330} h={452} src={m[3] || m[0]} /></Rule>
+        <Rule ticks={[0, 171, 513]} h={26 + 452 + 40}>
+          <div className="abs t13m" style={{ left: 2, top: 6 }}>{t.clientC}</div>
+          <div className="abs t14 mute" style={{ left: 2, top: 24, width: 159 }}>{x.reality}</div>
+          <PCell n="05" x={171} w={330} h={452} src={m[4] || m[0]} /></Rule>
       </div>
     </div>
     {/* Anello di foto: stesso blocco del desktop, riproporzionato */}
