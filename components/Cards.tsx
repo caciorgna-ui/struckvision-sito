@@ -22,7 +22,7 @@ export default function Cards({ lang }: { lang: Lang }) {
       const services = svc || (lang === "it" ? "Servizi da definire" : "Services to be defined");
       return (<Link key={slug} href={`/${lang}/projects/${slug}`} className="pcard" style={{ left: 24 + i * 552 }}>
         <div className="rule" style={{ left: 0, top: 0, width: 540 }} /><div className="tick" style={{ left: 0, top: 0 }} />
-        <div className="chip" style={{ left: 6, top: 8, width: 26, height: 16 }} /><div className="abs m10" style={{ left: 10, top: 11 }}>{p.num}</div>
+        <div className="chip pc-chip" style={{ width: 26, height: 16 }} /><div className="abs m10 pc-num">{p.num}</div>
         <div className="abs m10 svc">{services}</div>
         <div className="box">
           <div className="im" style={img ? { backgroundImage: `url(/img/${img}.jpg)`, backgroundSize: `150% ${100 / sy}%`, backgroundPosition: `50% ${sy < 1 ? (ty / (1 - sy)) * 100 : 50}%` } : undefined} />
