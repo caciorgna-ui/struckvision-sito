@@ -311,3 +311,17 @@ img { display: block; }
 }
 @media (max-width: 1023px) { .mform > .m-rule { margin-bottom: 0; } }
 @media (min-width: 640px) and (max-width: 1023px) { .m-tex { aspect-ratio: 16 / 9; } .m-intro-p .t14 { max-width: 620px; } }
+/* numero sotto la linea delle card progetto: 8 px reali dalla linea e 8 px dalla foto, su ogni schermo (compensa lo zoom) */
+:root { --z: 1; --gap8: calc(8px / var(--z)); }
+.pcard .pc-chip { top: calc(1px + var(--gap8)); }
+.pcard .pc-num { top: calc(1px + var(--gap8) + 3px); }
+.pcard .box { top: calc(1px + var(--gap8) + 16px + var(--gap8)); }
+.pcard .svc { top: calc(1px + var(--gap8) + 3px); }
+@media (max-width: 1023px) {
+  .m-rule::before { height: 16px; }
+  .mc-top { align-items: flex-start; }
+  .mc-top .m-chip { margin-left: 6px; height: 16px; line-height: 12px; padding: 2px 4px; }
+  .mc-top .mc-svc { line-height: 16px; }
+}
+.pcard .pc-chip { left: calc(6px / var(--z)); }
+.pcard .pc-num { left: calc(6px / var(--z) + 4px); }
