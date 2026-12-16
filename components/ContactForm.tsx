@@ -12,12 +12,14 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   const date = useMemo(() => new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" }).replace(/\//g, "."), []);
   const panel = useRef<HTMLDivElement>(null); const prog = useRef(0); prog.current = sent ? -1 : done;
   useEffect(() => {
-    const dots = Array.from(panel.current!.querySelectorAll<HTMLElement>(".fdot"));
-    const st = dots.map(() => ({ x: 24 + Math.random() * 408, y: 90 + Math.random() * 500, vx: (Math.random() - .5) * .6, vy: (Math.random() - .5) * .6, cx: 228, cy: 304 }));
-    let raf = 0; const tick = () => { const p = prog.current;
-      dots.forEach((d, i) => { const s = st[i]; s.x += s.vx; s.y += s.vy; if (s.x < 24 || s.x > 432) s.vx *= -1; if (s.y < 90 || s.y > 584) s.vy *= -1;
+    // il pannello può essere verticale (desktop) o orizzontale (smartphone): tutto si calcola dalle sue misure
+    const el = panel.current!; const dots = Array.from(el.querySelectorAll<HTMLElement>(".fdot"));
+    const W = () => el.clientWidth, H = () => el.clientHeight, rowY = () => (H() > 400 ? 52 : 44), top = () => rowY() + 38;
+    const st = dots.map(() => ({ x: 24 + Math.random() * (W() - 48), y: top() + Math.random() * (H() - top() - 24), vx: (Math.random() - .5) * .6, vy: (Math.random() - .5) * .6, cx: W() / 2, cy: H() / 2 }));
+    let raf = 0; const tick = () => { const p = prog.current, w = W(), h = H();
+      dots.forEach((d, i) => { const s = st[i]; s.x += s.vx; s.y += s.vy; if (s.x < 24 || s.x > w - 24) s.vx *= -1; if (s.y < top() || s.y > h - 24) s.vy *= -1;
         let tx = s.x, ty = s.y, op = 1; const sz = d.offsetWidth;
-        if (i < 10 && p > i) { tx = 24 + i * (408 / 9); ty = 52; }
+        if (i < 10 && p > i) { tx = 24 + i * ((w - 48) / 9); ty = rowY(); }
         if (i >= 10 && p >= Math.ceil((i - 9) * 10 / 12)) op = 0; if (p < 0) op = 0;
         s.cx += (tx - s.cx) * .08; s.cy += (ty - s.cy) * .08; d.style.transform = `translate(${s.cx - sz / 2}px, ${s.cy - sz / 2}px)`; d.style.opacity = String(op); });
       raf = requestAnimationFrame(tick); };
