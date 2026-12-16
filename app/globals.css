@@ -325,3 +325,8 @@ img { display: block; }
 }
 .pcard .pc-chip { left: calc(6px / var(--z)); }
 .pcard .pc-num { left: calc(6px / var(--z) + 4px); }
+/* schema homepage: sempre lo stesso blocco 1440×1100, riproporzionato alla larghezza dello schermo */
+@media (max-width: 1023px) {
+  .net-wrap { width: 100%; overflow: hidden; }
+  .net-wrap > .net { zoom: var(--mz, .27); }
+}
