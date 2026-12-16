@@ -415,3 +415,9 @@ html { scroll-snap-type: y proximity; }
 .ph .srow .hd > span.abs.m10 { top: calc(50% - 6.5px) !important; }
 .ph .srow .hd > span.abs:not(.m10) { top: calc(50% - 36px) !important; }
 .ph .srow .ic { top: calc(50% - 20px); }
+/* card progetti: la foto è un offset della linea, non parte dalla stanghetta */
+.pcard .box { left: 4px; width: 532px; }
+/* smartphone, contatti: box orizzontale dei pallini largo quanto il modulo, modulo subito sotto */
+.ph .pg-contact { height: 1000px !important; }
+.ph .cf-panel { left: 18px !important; top: 72px !important; width: 675px !important; height: 260px !important; }
+.ph .cf-form { top: 436px !important; zoom: .74; }
