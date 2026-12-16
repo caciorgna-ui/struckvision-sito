@@ -393,3 +393,5 @@ html { scroll-snap-type: y proximity; }
 .snap, .rule, .hero, .ring, .net, .pcards, .ftr, .srow:first-child, .scheda { scroll-snap-align: start; scroll-margin-top: 72px; }
 .ftr .rule, .menu .rule, .scheda .rule, .net .rule { scroll-snap-align: none; }
 .snap-0 { position: absolute; left: 0; top: 0; width: 1px; height: 1px; scroll-snap-align: start; }
+/* servizi: la riga di Events chiude sulla stessa linea del footer */
+.srow:last-child { border-bottom: none; }
