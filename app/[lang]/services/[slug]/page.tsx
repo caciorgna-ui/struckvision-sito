@@ -5,12 +5,14 @@ import SlimForm, { MSlimForm } from "@/components/SlimForm";
 import Footer from "@/components/Footer";
 import { Rule } from "@/components/Ph";
 import Enter from "@/components/Enter";
-import { services, serviceBySlug, projectSlugByName } from "@/lib/content";
+import { services } from "@/lib/content";
+import { getSite, findService, projectSlug } from "@/lib/site";
 import { LANGS, T, type Lang } from "@/lib/i18n";
 export function generateStaticParams() { return LANGS.flatMap((lang) => services.map((s) => ({ lang, slug: s.slug }))); }
 const COL = [24, 372, 720, 1068];
 export default async function ServicePage({ params }: { params: Promise<{ lang: Lang; slug: string }> }) {
-  const { lang, slug } = await params; const s = serviceBySlug(slug); if (!s) notFound();
+  const { lang, slug } = await params; const site = await getSite(); const s = findService(site, slug); if (!s) notFound();
+  const projectSlugByName = (n: string) => projectSlug(site, n);
   const rows = Math.ceil(s.clients.length / 4); const ruleEnd = 700 + rows * 470; const formY = ruleEnd + 120; const footY = formY + 290;
   return (<>
   <div className="ph-only" style={{ width: 720, paddingTop: 100 }}>
