@@ -7,8 +7,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
   const { lang } = await params;
   return (<>
     <Intro />
-    <div className="mob-only"><div className="m-intro"><video src="/anim.mp4" autoPlay loop muted playsInline /></div></div>
-    <div className="dsk" style={{ position: "relative", width: 1440, height: 900 }}>
+    <div className="pg-vid" style={{ position: "relative", width: 1440, height: 900 }}>
       <video src="/anim.mp4" autoPlay loop muted playsInline className="abs" style={{ left: 545, top: 231, width: 350, height: 438, objectFit: "contain" }} />
     </div>
     <div className="net-wrap"><Network lang={lang} /></div>
