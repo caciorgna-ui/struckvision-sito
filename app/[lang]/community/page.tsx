@@ -8,7 +8,7 @@ export default async function Community({ params }: { params: Promise<{ lang: La
   const { lang } = await params; const c = community[lang];
   return (<>
     <div className="ph-only" style={{ width: 720, padding: "94px 0 80px" }}>
-      <Enter style={{ padding: "0 24px" }}><div style={{ fontSize: 32, lineHeight: "36px" }}>{c.p1}</div></Enter>
+      <Enter style={{ padding: "0 24px" }}><div style={{ fontSize: 24, lineHeight: "28px" }}>{c.p1}</div></Enter>
       <Enter delay={0.1} style={{ marginTop: 56 }}><Rule h={26 + 839}><Cell w={W} h={839} src="/img/146.jpg" /></Rule></Enter>
       <Enter onView style={{ padding: "44px 24px 0", width: 584 }}>
         <div className="m10 mute">(COMMUNITY)</div><div style={{ fontSize: 14, lineHeight: "18px", marginTop: 5 }}>{c.p2}</div>
@@ -16,7 +16,7 @@ export default async function Community({ params }: { params: Promise<{ lang: La
       </Enter>
     </div>
     <div className="dsk" style={{ position: "relative", width: 1440, height: 1254 }}>
-      <Enter style={{ position: "absolute", left: 24, top: 94, width: 920 }}><div style={{ fontSize: 32, lineHeight: "36px" }}>{c.p1}</div></Enter>
+      <Enter style={{ position: "absolute", left: 24, top: 94, width: 920 }}><div style={{ fontSize: 24, lineHeight: "28px" }}>{c.p1}</div></Enter>
       <Enter style={{ position: "absolute", left: 24, top: 246, width: 1392, height: 888 }}>
         <div className="rule" style={{ left: 0, top: 0, width: 1392 }} /><div className="tick" style={{ left: 0, top: 0 }} /><div className="tick" style={{ left: 702, top: 0 }} />
         <div className="cell" style={{ left: 0, top: 26, width: 690, height: 862 }}><div className="img" style={{ backgroundImage: "url(/img/146.jpg)" }} /></div>
