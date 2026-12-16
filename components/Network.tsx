@@ -46,7 +46,13 @@ export default function Network({ lang }: { lang: Lang }) {
   // trasformazione orizzontale → verticale: stretto in larghezza, allungato in altezza, centrato
   const CW = vert ? VW : 1440, CH = vert ? VH : 1100;
   // schema ruotato di 90°: ciò che su desktop è orizzontale qui si sviluppa in altezza
-  const R = (cx: number, cy: number): [number, number] => [CW / 2 + (cy - 550) * VKX, CH / 2 + (cx - 720) * VKY];
+  const R0 = (cx: number, cy: number): [number, number] => [CW / 2 + (cy - 550) * VKX, CH / 2 + (cx - 720) * VKY];
+  // centra lo schema verticale: ingombro di servizi + progetti (con le etichette) nello stato di riposo
+  const [ox, oy] = useMemo(() => { if (!vert) return [0, 0]; let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    SVC_ORDER.forEach((n) => { const [x, y] = IDLE_A[n]; const [X, Y] = R0(x + SVC_W[n] / 2, y + 15); a = Math.min(a, X - SVC_W[n] / 2); b = Math.max(b, X + SVC_W[n] / 2); c = Math.min(c, Y - 15); d = Math.max(d, Y + 15); });
+    PRJ_ORDER.forEach((n) => { const [x, y] = IDLE_A[n]; const [X, Y] = R0(x + 12, y + 12); a = Math.min(a, X - 12); b = Math.max(b, X - 12 + 66 + n.length * 7.4); c = Math.min(c, Y - 12); d = Math.max(d, Y + 12); });
+    return [CW / 2 - (a + b) / 2, CH / 2 - (c + d) / 2]; }, [vert, CW, CH]); // eslint-disable-line react-hooks/exhaustive-deps
+  const R = (cx: number, cy: number): [number, number] => { const [X, Y] = R0(cx, cy); return [X + ox, Y + oy]; };
   const clampX = (l: number, w: number) => Math.max(12, Math.min(CW - w - 12, l));
   const S = (x: number, y: number, w: number, h: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + w / 2, y + h / 2); return [clampX(X - w / 2, w), Y - h / 2]; };
   const Pp = (name: string, x: number, y: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + 12, y + 12); return [clampX(X - 12, 66 + name.length * 7.4), Y - 12]; };
@@ -99,7 +105,7 @@ export default function Network({ lang }: { lang: Lang }) {
   const leave = () => { if (focus) return; setDur([450, EASE_NET]); setHov(null); };
 
   const bgReset = (e: React.MouseEvent) => { const t = e.target as Element; if (focus && (t === e.currentTarget || t.tagName === "svg" || t.tagName === "circle" || t.tagName === "line")) { setDur([1000, EASE_NET]); setFocus(null); setHov(null); } };
-  return (<section className="net" ref={ref} style={{ ...vars, ...(vert ? { width: CW, height: CH, zoom: (document.documentElement.classList.contains("ph") ? 720 : 1440) / CW } : {}) }} onClick={bgReset}>
+  return (<section className="net" ref={ref} style={{ ...vars, ...(vert ? { width: CW, height: CH, zoom: Math.min((document.documentElement.classList.contains("ph") ? 720 : 1440) / CW, (window.innerHeight / (parseFloat(document.body.style.zoom) || 1) - 120) / CH) } : {}) }} onClick={bgReset}>
     <svg width={CW} height={CH}>
       {vert ? Array.from({ length: 5 * 10 }).map((_, i) => <circle key={i} cx={24 + (i % 5) * ((CW - 48) / 4)} cy={40 + Math.floor(i / 5) * ((CH - 80) / 9)} r={2} fill="#bfbfbf" />)
         : Array.from({ length: 63 }).map((_, i) => <circle key={i} cx={24 + (i % 9) * 174} cy={40 + Math.floor(i / 9) * 170} r={2} fill="#bfbfbf" />)}
