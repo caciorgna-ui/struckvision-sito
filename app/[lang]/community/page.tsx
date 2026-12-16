@@ -1,4 +1,5 @@
 import Enter from "@/components/Enter";
+import { Rule, Cell, W } from "@/components/Ph";
 import Footer from "@/components/Footer";
 import Marquee from "@/components/Marquee";
 import { community } from "@/lib/content";
@@ -6,11 +7,13 @@ import type { Lang } from "@/lib/i18n";
 export default async function Community({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params; const c = community[lang];
   return (<>
-    <div className="mob-only m-top m-wrap m-page">
-      <Enter><p className="m-stmt">{c.p1}</p></Enter>
-      <Enter delay={0.1}><div className="m-rule" /><div className="m-pair"><div className="m-cell" style={{ aspectRatio: "690 / 862" }}><div className="img" style={{ backgroundImage: "url(/img/146.jpg)" }} /></div>
-        <div className="m-txt m-side"><div className="m10 mute">(COMMUNITY)</div><p className="t14">{c.p2}</p>
-        <div className="m10 mute">(STEAM)</div><p className="t14">{c.p3}</p></div></div></Enter>
+    <div className="ph-only" style={{ width: 720, padding: "94px 0 80px" }}>
+      <Enter style={{ padding: "0 24px" }}><div style={{ fontSize: 32, lineHeight: "36px" }}>{c.p1}</div></Enter>
+      <Enter delay={0.1} style={{ marginTop: 56 }}><Rule h={26 + 839}><Cell w={W} h={839} src="/img/146.jpg" /></Rule></Enter>
+      <Enter onView style={{ padding: "44px 24px 0", width: 584 }}>
+        <div className="m10 mute">(COMMUNITY)</div><div style={{ fontSize: 14, lineHeight: "18px", marginTop: 5 }}>{c.p2}</div>
+        <div className="m10 mute" style={{ marginTop: 40 }}>(STEAM)</div><div style={{ fontSize: 14, lineHeight: "18px", marginTop: 5 }}>{c.p3}</div>
+      </Enter>
     </div>
     <div className="dsk" style={{ position: "relative", width: 1440, height: 1254 }}>
       <Enter style={{ position: "absolute", left: 24, top: 94, width: 920 }}><div style={{ fontSize: 32, lineHeight: "36px" }}>{c.p1}</div></Enter>
