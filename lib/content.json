@@ -1,0 +1,1144 @@
+{
+ "services": [
+  {
+   "slug": "art-direction",
+   "num": "01",
+   "title": "Art Direction",
+   "desc": {
+    "en": "Art Direction is the blueprint that defines and oversees the entire visual aesthetic of your project. Our service ensures your brand speaks with a coherent, strategic, and impactful visual voice. We establish and manage a consistent, high-impact aesthetic across all channels, ensuring every visual element - from mood and photography to graphic systems - is intentionally designed to amplify your brand message and resonate directly with your target audience.",
+    "it": "L'Art Direction è il progetto che definisce e guida l'intera estetica visiva del tuo lavoro. Il nostro servizio fa sì che il tuo brand parli con una voce visiva coerente, strategica e d'impatto. Costruiamo e gestiamo un'estetica riconoscibile su tutti i canali, perché ogni elemento visivo - dal mood alla fotografia fino ai sistemi grafici - sia pensato per amplificare il messaggio del brand e arrivare dritto al tuo pubblico."
+   },
+   "clients": [
+    {
+     "name": "Moku Store",
+     "img": "/img/036.jpg"
+    },
+    {
+     "name": "Keen Italia",
+     "img": "/img/154.jpg"
+    },
+    {
+     "name": "Take It Easy",
+     "img": "/img/013.jpg"
+    },
+    {
+     "name": "Progetto Auto",
+     "img": "/img/133.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "production",
+   "num": "02",
+   "title": "Production",
+   "desc": {
+    "en": "Our Production service is the complete creative direction that guarantees the practical, flawless, and strategic realization of your visual content (photo and video shootings). This covers all organizational, executive, and creative obligations, including the targeted selection of the finest professionals. We ensure every piece of content is not only of the highest quality but achieves its maximum communicative potential for your brand.",
+    "it": "Il nostro servizio di Production è la direzione creativa completa che garantisce la realizzazione concreta, impeccabile e strategica dei tuoi contenuti visivi (shooting foto e video). Comprende tutti gli aspetti organizzativi, esecutivi e creativi, compresa la selezione mirata dei migliori professionisti. Ogni contenuto non è solo di altissima qualità, ma esprime tutto il suo potenziale comunicativo per il tuo brand."
+   },
+   "clients": [
+    {
+     "name": "Moku Store",
+     "img": "/img/093.jpg"
+    },
+    {
+     "name": "Keen Italia",
+     "img": "/img/132.jpg"
+    },
+    {
+     "name": "Hoka Lift Milano",
+     "img": "/img/004.jpg"
+    },
+    {
+     "name": "Nuova Simonelli",
+     "img": "/img/075.jpg"
+    },
+    {
+     "name": "Saucony",
+     "img": "/img/077.jpg"
+    },
+    {
+     "name": "Department 5",
+     "img": "/img/130.jpg"
+    },
+    {
+     "name": "Progetto Auto",
+     "img": "/img/133.jpg"
+    },
+    {
+     "name": "Stanley",
+     "img": "/img/079.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "identity",
+   "num": "03",
+   "title": "Identity",
+   "desc": {
+    "en": "Identity covers all phases of branding and re-branding, alongside comprehensive graphic design for both digital and physical applications. We build the fundamental visual language of your business - the logo, typography, and foundational elements - ensuring a consistent, compelling, and instantly recognizable presence wherever your brand appears.",
+    "it": "Identity copre tutte le fasi di branding e re-branding, insieme alla progettazione grafica completa per applicazioni digitali e fisiche. Costruiamo il linguaggio visivo di base della tua attività - logo, tipografia ed elementi fondamentali - per una presenza coerente, forte e subito riconoscibile ovunque appaia il tuo brand."
+   },
+   "clients": [
+    {
+     "name": "Hoka Lift Milano",
+     "img": "/img/171.jpg"
+    },
+    {
+     "name": "Take It Easy",
+     "img": "/img/013.jpg"
+    },
+    {
+     "name": "Progetto Auto",
+     "img": "/img/133.jpg"
+    },
+    {
+     "name": "Cultura",
+     "img": "/img/135.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "website",
+   "num": "04",
+   "title": "Website",
+   "desc": {
+    "en": "We engineer custom websites designed to function as powerful, performance-driven business tools. Our expertise spans the entire development cycle, from strategic UI/UX design (focusing on superior user experience) to meticulous technical coding and launch. The result is a unique, fully optimized platform, optimized for users and perfectly synchronized with your overall communication strategy.",
+    "it": "Progettiamo siti web su misura pensati come strumenti di business efficaci e orientati ai risultati. Seguiamo l'intero ciclo di sviluppo, dal design UI/UX strategico (con attenzione a un'esperienza utente superiore) allo sviluppo tecnico accurato fino al lancio. Il risultato è una piattaforma unica, ottimizzata per gli utenti e perfettamente allineata alla tua strategia di comunicazione."
+   },
+   "clients": [
+    {
+     "name": "Department 5",
+     "img": "/img/026.jpg"
+    },
+    {
+     "name": "Arca",
+     "img": "/img/025.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "social-media",
+   "num": "05",
+   "title": "Social Media",
+   "desc": {
+    "en": "Our Social Media Management offers a complete approach that integrates strategy, editorial planning, compelling copywriting, seamless posting, and performance-driven advertising. We run the entire operation in a unified flow, ensuring creative assets are immediately leveraged through optimized advertising. This provides a coherent, reliable, and high-performing social ecosystem designed for measurable growth.",
+    "it": "La nostra gestione Social Media è un approccio completo che unisce strategia, piano editoriale, copywriting efficace, pubblicazione continua e advertising orientato ai risultati. Gestiamo tutto in un unico flusso, così i contenuti creativi vengono subito valorizzati da campagne ottimizzate. Ne nasce un ecosistema social coerente, affidabile e performante, pensato per una crescita misurabile."
+   },
+   "clients": [
+    {
+     "name": "Moku Store",
+     "img": "/img/044.jpg"
+    },
+    {
+     "name": "Hoka Lift Milano",
+     "img": "/img/174.jpg"
+    },
+    {
+     "name": "Saucony",
+     "img": "/img/029.jpg"
+    },
+    {
+     "name": "Department 5",
+     "img": "/img/136.jpg"
+    },
+    {
+     "name": "Take It Easy",
+     "img": "/img/013.jpg"
+    },
+    {
+     "name": "Progetto Auto",
+     "img": "/img/133.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "product-development",
+   "num": "06",
+   "title": "Product Development",
+   "desc": {
+    "en": "Product Development translates concepts into market-ready physical goods. We oversee the full process - from initial design feasibility, material selection, and prototyping to final manufacturing guidance. Our focus is on translating your vision into a tangible, high-quality offering that is both aesthetically exceptional and strategically positioned for market success.",
+    "it": "Product Development trasforma le idee in prodotti fisici pronti per il mercato. Seguiamo l'intero processo - dalla fattibilità del design alla scelta dei materiali e alla prototipazione, fino all'accompagnamento in produzione. Il nostro obiettivo è tradurre la tua visione in un prodotto concreto e di qualità, eccellente nell'estetica e posizionato in modo strategico sul mercato."
+   },
+   "clients": [
+    {
+     "name": "Hoka Lift Milano",
+     "img": "/img/159.jpg"
+    },
+    {
+     "name": "Cultura",
+     "img": "/img/135.jpg"
+    },
+    {
+     "name": "Stanley",
+     "img": "/img/148.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "visual-merchandising",
+   "num": "07",
+   "title": "Visual Merchandising",
+   "desc": {
+    "en": "Our Visual Merchandising service translates your brand identity into a dynamic, engaging physical experience. We design and execute display strategies for retail spaces and showrooms that are focused on three core objectives: enhancing product visibility, guiding customer flow, and reinforcing perceived value. We achieve this through powerful, immersive presentations that convert environments into narrative stages.",
+    "it": "Il nostro servizio di Visual Merchandising traduce l'identità del tuo brand in un'esperienza fisica dinamica e coinvolgente. Progettiamo e realizziamo allestimenti per negozi e showroom con tre obiettivi: valorizzare la visibilità del prodotto, guidare il percorso dei clienti e rafforzare il valore percepito. Lo facciamo con presentazioni forti e immersive che trasformano gli spazi in palcoscenici narrativi."
+   },
+   "clients": [
+    {
+     "name": "Moku Store",
+     "img": "/img/156.jpg"
+    },
+    {
+     "name": "Keen Italia",
+     "img": "/img/020.jpg"
+    },
+    {
+     "name": "Hoka Lift Milano",
+     "img": "/img/108.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "events",
+   "num": "08",
+   "title": "Events",
+   "desc": {
+    "en": "Our Events service manages the creation of focused, impactful brand experiences. We handle the entire creative direction and logistical execution, ensuring your launch, presentation, or activation is a flawless extension of your identity. We deliver impactful experiences designed to captivate guests and generate memorable, resonant media coverage.",
+    "it": "Il nostro servizio Events crea esperienze di brand mirate e d'impatto. Curiamo l'intera direzione creativa e la gestione logistica, perché il tuo lancio, la tua presentazione o la tua attivazione siano un'estensione impeccabile della tua identità. Realizziamo esperienze pensate per coinvolgere gli ospiti e generare una copertura mediatica memorabile."
+   },
+   "clients": [
+    {
+     "name": "Moku Store",
+     "img": "/img/182.jpg"
+    },
+    {
+     "name": "Hoka Lift Milano",
+     "img": "/img/066.jpg"
+    },
+    {
+     "name": "Nuova Simonelli",
+     "img": "/img/168.jpg"
+    },
+    {
+     "name": "Saucony",
+     "img": "/img/191.jpg"
+    },
+    {
+     "name": "Stanley",
+     "img": "/img/085.jpg"
+    }
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "slug": "impresoft",
+   "name": "Impresoft",
+   "num": "01",
+   "services": [],
+   "hero": null,
+   "main": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tex": null,
+   "ring": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "en": {
+    "desc": "Project details coming soon.",
+    "client": "IMPRESOFT",
+    "subtitle": "—",
+    "services": "TO BE DEFINED",
+    "location": "—",
+    "year": "—",
+    "num": "01",
+    "quote": "Project details coming soon.",
+    "reality": "Italian group offering business software and digital transformation services for companies.",
+    "sideSub": " "
+   },
+   "it": {
+    "desc": "Dettagli del progetto in arrivo.",
+    "client": "IMPRESOFT",
+    "subtitle": "—",
+    "services": "DA DEFINIRE",
+    "location": "—",
+    "year": "—",
+    "num": "01",
+    "quote": "Dettagli del progetto in arrivo.",
+    "reality": "Gruppo italiano che offre software gestionali e servizi di trasformazione digitale per le aziende.",
+    "sideSub": " "
+   }
+  },
+  {
+   "slug": "saucony",
+   "name": "Saucony",
+   "num": "02",
+   "services": [
+    "Production",
+    "Social Media",
+    "Events"
+   ],
+   "hero": "/img/072.jpg",
+   "main": [
+    "/img/082.jpg",
+    "/img/104.jpg",
+    "/img/107.jpg",
+    "/img/096.jpg",
+    "/img/099.jpg"
+   ],
+   "tex": "/img/120.jpg",
+   "ring": [
+    "/img/143.jpg",
+    "/img/050.jpg",
+    "/img/162.jpg",
+    "/img/089.jpg",
+    "/img/164.jpg",
+    "/img/059.jpg",
+    "/img/060.jpg",
+    "/img/151.jpg",
+    "/img/178.jpg",
+    "/img/192.jpg",
+    "/img/105.jpg"
+   ],
+   "en": {
+    "desc": "Together with Moku Store we organised a Saucony workshop and handled its shoot and social communication. The event brought the brand closer to the store's community.",
+    "client": "SAUCONY",
+    "subtitle": "WORKSHOP × MOKU STORE",
+    "services": "PRODUCTION, SOCIAL MEDIA, EVENTS",
+    "location": "—",
+    "year": "—",
+    "num": "02",
+    "quote": "Together with Moku Store we organised a Saucony workshop and handled its shoot and social communication.",
+    "reality": "American running brand with a long heritage in performance and lifestyle footwear.",
+    "sideSub": "Workshop × Moku Store"
+   },
+   "it": {
+    "desc": "Insieme a Moku Store abbiamo organizzato un workshop Saucony e ne abbiamo curato shooting e comunicazione social. L'evento ha avvicinato il brand alla community del negozio.",
+    "client": "SAUCONY",
+    "subtitle": "WORKSHOP × MOKU STORE",
+    "services": "PRODUCTION, SOCIAL MEDIA, EVENTS",
+    "location": "—",
+    "year": "—",
+    "num": "02",
+    "quote": "Insieme a Moku Store abbiamo organizzato un workshop Saucony e ne abbiamo curato shooting e comunicazione social.",
+    "reality": "Brand americano del running, con una lunga storia nelle calzature performance e lifestyle.",
+    "sideSub": "Workshop × Moku Store"
+   }
+  },
+  {
+   "slug": "nuova-simonelli",
+   "name": "Nuova Simonelli",
+   "num": "03",
+   "services": [
+    "Production",
+    "Events"
+   ],
+   "hero": "/img/126.jpg",
+   "main": [
+    "/img/123.jpg",
+    "/img/007.jpg",
+    "/img/163.jpg",
+    "/img/102.jpg",
+    "/img/117.jpg"
+   ],
+   "tex": "/img/056.jpg",
+   "ring": [
+    "/img/014.jpg",
+    "/img/140.jpg",
+    "/img/040.jpg",
+    "/img/183.jpg",
+    "/img/054.jpg",
+    "/img/138.jpg",
+    "/img/129.jpg",
+    "/img/027.jpg",
+    "/img/109.jpg",
+    "/img/186.jpg",
+    "/img/019.jpg"
+   ],
+   "en": {
+    "desc": "We tell the story of Nuova Simonelli's coffee machines through shoots, events and product communication, highlighting the design and engineering behind every extraction.",
+    "client": "NUOVA SIMONELLI",
+    "subtitle": "PRODUCT COMMUNICATION",
+    "services": "PRODUCTION, EVENTS",
+    "location": "—",
+    "year": "—",
+    "num": "03",
+    "quote": "We tell the story of Nuova Simonelli's coffee machines through shoots,\nevents and product communication, highlighting the design and engineering behind every extraction.",
+    "reality": "Italian manufacturer of professional espresso machines for cafés and baristas worldwide.",
+    "sideSub": "Product communication"
+   },
+   "it": {
+    "desc": "Raccontiamo le macchine da caffè Nuova Simonelli con shooting, eventi e comunicazione di prodotto, mettendo in luce il design e la tecnica che stanno dietro ogni estrazione.",
+    "client": "NUOVA SIMONELLI",
+    "subtitle": "PRODUCT COMMUNICATION",
+    "services": "PRODUCTION, EVENTS",
+    "location": "—",
+    "year": "—",
+    "num": "03",
+    "quote": "Raccontiamo le macchine da caffè Nuova Simonelli con shooting,\neventi e comunicazione di prodotto, mettendo in luce il design e la tecnica che stanno dietro ogni estrazione.",
+    "reality": "Azienda italiana che produce macchine espresso professionali per bar e baristi in tutto il mondo.",
+    "sideSub": "Product communication"
+   }
+  },
+  {
+   "slug": "hoka-lift-milano",
+   "name": "Hoka Lift Milano",
+   "num": "04",
+   "services": [
+    "Production",
+    "Identity",
+    "Social Media",
+    "Product Development",
+    "Visual Merchandising",
+    "Events"
+   ],
+   "hero": "/img/106.jpg",
+   "main": [
+    "/img/005.jpg",
+    "/img/067.jpg",
+    "/img/039.jpg",
+    "/img/001.jpg",
+    "/img/131.jpg"
+   ],
+   "tex": "/img/084.jpg",
+   "ring": [
+    "/img/058.jpg",
+    "/img/015.jpg",
+    "/img/091.jpg",
+    "/img/100.jpg",
+    "/img/169.jpg",
+    "/img/086.jpg",
+    "/img/081.jpg",
+    "/img/022.jpg",
+    "/img/149.jpg",
+    "/img/112.jpg",
+    "/img/076.jpg"
+   ],
+   "en": {
+    "desc": "For HOKA Lift Milano we designed the space and keep it alive with events, runs, shoots and social content. Graphics and custom products complete the project, growing a community of runners around the place.",
+    "client": "HOKA",
+    "subtitle": "SPACE, COMMUNITY & RUN",
+    "services": "PRODUCTION, IDENTITY, SOCIAL MEDIA, PRODUCT DEVELOPMENT, VISUAL MERCHANDISING, EVENTS",
+    "location": "MILAN",
+    "year": "2026",
+    "num": "04",
+    "quote": "For HOKA Lift Milano we designed the space and keep it alive with events,\nruns, shoots and social content.",
+    "reality": "HOKA's space in Milan dedicated to runners, with events, group runs and community.",
+    "sideSub": "Space, community & run"
+   },
+   "it": {
+    "desc": "Per HOKA Lift Milano abbiamo progettato lo spazio e lo teniamo vivo con eventi, run, shooting e contenuti social. Grafiche e prodotti customizzati completano il progetto, che fa crescere una community di runner intorno al luogo.",
+    "client": "HOKA",
+    "subtitle": "SPACE, COMMUNITY & RUN",
+    "services": "PRODUCTION, IDENTITY, SOCIAL MEDIA, PRODUCT DEVELOPMENT, VISUAL MERCHANDISING, EVENTS",
+    "location": "MILANO",
+    "year": "2026",
+    "num": "04",
+    "quote": "Per HOKA Lift Milano abbiamo progettato lo spazio e lo teniamo vivo con eventi,\nrun, shooting e contenuti social.",
+    "reality": "Lo spazio HOKA a Milano dedicato ai runner, con eventi, corse di gruppo e community.",
+    "sideSub": "Space, community & run"
+   }
+  },
+  {
+   "slug": "fiorin-fiorello-x-sease",
+   "name": "Fiorin Fiorello × Sease",
+   "num": "05",
+   "services": [
+    "Art Direction",
+    "Identity",
+    "Events"
+   ],
+   "hero": null,
+   "main": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tex": null,
+   "ring": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "en": {
+    "desc": "During Milano Design Week we gave shape to the meeting between Fiorin Fiorello and Sease. We curated an event in Milan and designed its graphics.",
+    "client": "FIORIN FIORELLO × SEASE",
+    "subtitle": "MILANO DESIGN WEEK",
+    "services": "ART DIRECTION, IDENTITY, EVENTS",
+    "location": "—",
+    "year": "2026",
+    "num": "05",
+    "quote": "During Milano Design Week we gave shape to the meeting between Fiorin Fiorello and Sease.",
+    "reality": "A collaboration between Fiorin Fiorello and Sease presented during Milano Design Week.",
+    "sideSub": "Milano Design Week"
+   },
+   "it": {
+    "desc": "Durante la Milano Design Week abbiamo dato forma all'incontro tra Fiorin Fiorello e Sease. Abbiamo curato un evento a Milano e ne abbiamo realizzato le grafiche.",
+    "client": "FIORIN FIORELLO × SEASE",
+    "subtitle": "MILANO DESIGN WEEK",
+    "services": "ART DIRECTION, IDENTITY, EVENTS",
+    "location": "—",
+    "year": "2026",
+    "num": "05",
+    "quote": "Durante la Milano Design Week abbiamo dato forma all'incontro tra Fiorin Fiorello e Sease.",
+    "reality": "Una collaborazione tra Fiorin Fiorello e Sease presentata durante la Milano Design Week.",
+    "sideSub": "Milano Design Week"
+   }
+  },
+  {
+   "slug": "stanley",
+   "name": "Stanley",
+   "num": "06",
+   "services": [
+    "Production",
+    "Product Development",
+    "Events"
+   ],
+   "hero": "/img/046.jpg",
+   "main": [
+    "/img/185.jpg",
+    "/img/047.jpg",
+    "/img/155.jpg",
+    "/img/187.jpg",
+    "/img/165.jpg"
+   ],
+   "tex": "/img/090.jpg",
+   "ring": [
+    "/img/175.jpg",
+    "/img/042.jpg",
+    "/img/121.jpg",
+    "/img/021.jpg",
+    "/img/031.jpg",
+    "/img/097.jpg",
+    "/img/045.jpg",
+    "/img/184.jpg",
+    "/img/043.jpg",
+    "/img/030.jpg",
+    "/img/124.jpg"
+   ],
+   "en": {
+    "desc": "With Stanley we bring the product into events and choose where and how to show it. We create dedicated shoots and customisations that turn an iconic object into a one-of-a-kind piece.",
+    "client": "STANLEY",
+    "subtitle": "EVENTS & PRODUCT CUSTOMIZATION",
+    "services": "PRODUCTION, PRODUCT DEVELOPMENT, EVENTS",
+    "location": "—",
+    "year": "—",
+    "num": "06",
+    "quote": "With Stanley we bring the product into events and choose where and how to show it.",
+    "reality": "Historic American brand of durable bottles, mugs and drinkware for outdoor and everyday life.",
+    "sideSub": "Events & product customization"
+   },
+   "it": {
+    "desc": "Con Stanley portiamo il prodotto dentro gli eventi e scegliamo dove e come farlo vedere. Realizziamo shooting dedicati e customizzazioni che fanno di un oggetto iconico un pezzo unico.",
+    "client": "STANLEY",
+    "subtitle": "EVENTS & PRODUCT CUSTOMIZATION",
+    "services": "PRODUCTION, PRODUCT DEVELOPMENT, EVENTS",
+    "location": "—",
+    "year": "—",
+    "num": "06",
+    "quote": "Con Stanley portiamo il prodotto dentro gli eventi e scegliamo dove e come farlo vedere.",
+    "reality": "Storico brand americano di borracce, tazze e contenitori resistenti per l'outdoor e la vita di tutti i giorni.",
+    "sideSub": "Events & product customization"
+   }
+  },
+  {
+   "slug": "keen-italia",
+   "name": "Keen Italia",
+   "num": "07",
+   "services": [
+    "Art Direction",
+    "Production",
+    "Visual Merchandising"
+   ],
+   "hero": "/img/166.jpg",
+   "main": [
+    "/img/137.jpg",
+    "/img/145.jpg",
+    "/img/012.jpg",
+    "/img/141.jpg",
+    "/img/114.jpg"
+   ],
+   "tex": "/img/179.jpg",
+   "ring": [
+    "/img/127.jpg",
+    "/img/173.jpg",
+    "/img/172.jpg",
+    "/img/052.jpg",
+    "/img/161.jpg",
+    "/img/037.jpg",
+    "/img/035.jpg",
+    "/img/147.jpg",
+    "/img/055.jpg",
+    "/img/073.jpg",
+    "/img/063.jpg"
+   ],
+   "en": {
+    "desc": "We produced and shot KEEN's campaigns for its trail shoes and lifestyle line. For the brand we also design showrooms and exhibition pavilions—spaces that let people experience its outdoor spirit first-hand.",
+    "client": "KEEN",
+    "subtitle": "CAMPAIGNS & EXHIBITION SPACES",
+    "services": "ART DIRECTION, PRODUCTION, VISUAL MERCHANDISING",
+    "location": "—",
+    "year": "—",
+    "num": "07",
+    "quote": "We produced and shot KEEN's campaigns for its trail shoes and lifestyle line.",
+    "reality": "Outdoor footwear brand known for trail and hiking shoes built for life outside.",
+    "sideSub": "Campaigns & exhibition spaces"
+   },
+   "it": {
+    "desc": "Abbiamo prodotto e scattato le campagne KEEN per le scarpe da trail e per la linea lifestyle. Per il brand progettiamo anche showroom e padiglioni espositivi, cioè spazi che fanno vivere di persona il suo spirito outdoor.",
+    "client": "KEEN",
+    "subtitle": "CAMPAIGNS & EXHIBITION SPACES",
+    "services": "ART DIRECTION, PRODUCTION, VISUAL MERCHANDISING",
+    "location": "—",
+    "year": "—",
+    "num": "07",
+    "quote": "Abbiamo prodotto e scattato le campagne KEEN per le scarpe da trail e per la linea lifestyle.",
+    "reality": "Brand di calzature outdoor noto per le scarpe da trail e hiking pensate per la vita all'aperto.",
+    "sideSub": "Campaigns & exhibition spaces"
+   }
+  },
+  {
+   "slug": "victoria-arduino",
+   "name": "Victoria Arduino",
+   "num": "08",
+   "services": [],
+   "hero": "/img/061.jpg",
+   "main": [
+    "/img/125.jpg",
+    "/img/002.jpg",
+    "/img/070.jpg",
+    "/img/088.jpg",
+    "/img/095.jpg"
+   ],
+   "tex": "/img/009.jpg",
+   "ring": [
+    "/img/150.jpg",
+    "/img/087.jpg",
+    "/img/098.jpg",
+    "/img/016.jpg",
+    "/img/023.jpg",
+    "/img/128.jpg",
+    "/img/080.jpg",
+    "/img/142.jpg",
+    "/img/041.jpg",
+    "/img/177.jpg",
+    "/img/113.jpg"
+   ],
+   "en": {
+    "desc": "Project details coming soon.",
+    "client": "VICTORIA ARDUINO",
+    "subtitle": "—",
+    "services": "TO BE DEFINED",
+    "location": "—",
+    "year": "—",
+    "num": "08",
+    "quote": "Project details coming soon.",
+    "reality": "Italian brand of premium espresso machines, with a heritage that dates back to 1905.",
+    "sideSub": " "
+   },
+   "it": {
+    "desc": "Dettagli del progetto in arrivo.",
+    "client": "VICTORIA ARDUINO",
+    "subtitle": "—",
+    "services": "DA DEFINIRE",
+    "location": "—",
+    "year": "—",
+    "num": "08",
+    "quote": "Dettagli del progetto in arrivo.",
+    "reality": "Marchio italiano di macchine espresso premium, con una storia che risale al 1905.",
+    "sideSub": " "
+   }
+  },
+  {
+   "slug": "moku-store",
+   "name": "Moku Store",
+   "num": "09",
+   "services": [
+    "Art Direction",
+    "Production",
+    "Social Media",
+    "Visual Merchandising",
+    "Events"
+   ],
+   "hero": "/img/189.jpg",
+   "main": [
+    "/img/068.jpg",
+    "/img/101.jpg",
+    "/img/017.jpg",
+    "/img/180.jpg",
+    "/img/157.jpg"
+   ],
+   "tex": "/img/115.jpg",
+   "ring": [
+    "/img/152.jpg",
+    "/img/010.jpg",
+    "/img/078.jpg",
+    "/img/134.jpg",
+    "/img/092.jpg",
+    "/img/176.jpg",
+    "/img/071.jpg",
+    "/img/038.jpg",
+    "/img/033.jpg",
+    "/img/160.jpg",
+    "/img/057.jpg"
+   ],
+   "en": {
+    "desc": "For Moku we handle the full creative direction: social, shoots, campaigns and in-store events. We also help select the brands and build a community around the store that goes beyond its windows.",
+    "client": "MOKU",
+    "subtitle": "CREATIVE DIRECTION & COMMUNITY",
+    "services": "ART DIRECTION, PRODUCTION, SOCIAL MEDIA, VISUAL MERCHANDISING, EVENTS",
+    "location": "PORTO POTENZA PICENA (MC)",
+    "year": "2026 - NOW",
+    "num": "09",
+    "quote": "For Moku we handle the full creative direction:\nsocial, shoots, campaigns and in-store events.",
+    "reality": "A concept store in Porto Potenza Picena that brings together selected brands and community.",
+    "sideSub": "Creative direction & community"
+   },
+   "it": {
+    "desc": "Per Moku curiamo la direzione creativa a 360°: social, shooting, campagne ed eventi in store. Aiutiamo anche a scegliere i brand e costruiamo intorno al negozio una community che va oltre le sue vetrine.",
+    "client": "MOKU",
+    "subtitle": "CREATIVE DIRECTION & COMMUNITY",
+    "services": "ART DIRECTION, PRODUCTION, SOCIAL MEDIA, VISUAL MERCHANDISING, EVENTS",
+    "location": "PORTO POTENZA PICENA (MC)",
+    "year": "2026 - NOW",
+    "num": "09",
+    "quote": "Per Moku curiamo la direzione creativa a 360°:\nsocial, shooting, campagne ed eventi in store.",
+    "reality": "Un concept store a Porto Potenza Picena che unisce brand selezionati e community.",
+    "sideSub": "Creative direction & community"
+   }
+  },
+  {
+   "slug": "cultura",
+   "name": "Cultura",
+   "num": "10",
+   "services": [
+    "Identity",
+    "Product Development"
+   ],
+   "hero": "/img/135.jpg",
+   "main": [
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg"
+   ],
+   "tex": "/img/135.jpg",
+   "ring": [
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg",
+    "/img/135.jpg"
+   ],
+   "en": {
+    "desc": "For Cultura we created a fashion collection that brings the project's identity onto wearable garments.",
+    "client": "CULTURA",
+    "subtitle": "FASHION COLLECTION",
+    "services": "IDENTITY, PRODUCT DEVELOPMENT",
+    "location": "—",
+    "year": "—",
+    "num": "10",
+    "quote": "For Cultura we created a fashion collection that brings the project's identity onto wearable garments.",
+    "reality": "A project that brings its identity into fashion through a dedicated collection.",
+    "sideSub": "Fashion collection"
+   },
+   "it": {
+    "desc": "Per Cultura abbiamo creato una collezione fashion che porta l'identità del progetto su capi da indossare.",
+    "client": "CULTURA",
+    "subtitle": "FASHION COLLECTION",
+    "services": "IDENTITY, PRODUCT DEVELOPMENT",
+    "location": "—",
+    "year": "—",
+    "num": "10",
+    "quote": "Per Cultura abbiamo creato una collezione fashion che porta l'identità del progetto su capi da indossare.",
+    "reality": "Un progetto che porta la propria identità nella moda attraverso una collezione dedicata.",
+    "sideSub": "Fashion collection"
+   }
+  },
+  {
+   "slug": "arca",
+   "name": "Arca",
+   "num": "11",
+   "services": [
+    "Website"
+   ],
+   "hero": "/img/025.jpg",
+   "main": [
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg"
+   ],
+   "tex": "/img/025.jpg",
+   "ring": [
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg",
+    "/img/025.jpg"
+   ],
+   "en": {
+    "desc": "We built Arca's website: a clear, tailor-made digital experience that tells the brand's story and guides users at every step.",
+    "client": "ARCA",
+    "subtitle": "WEBSITE",
+    "services": "WEBSITE",
+    "location": "—",
+    "year": "—",
+    "num": "11",
+    "quote": "We built Arca's website:\na clear, tailor-made digital experience that tells the brand's story and guides users at every step.",
+    "reality": "Description coming soon.",
+    "sideSub": "Website"
+   },
+   "it": {
+    "desc": "Abbiamo realizzato il sito web di Arca: un'esperienza digitale chiara e su misura, che racconta il brand e accompagna l'utente in ogni passaggio.",
+    "client": "ARCA",
+    "subtitle": "WEBSITE",
+    "services": "WEBSITE",
+    "location": "—",
+    "year": "—",
+    "num": "11",
+    "quote": "Abbiamo realizzato il sito web di Arca:\nun'esperienza digitale chiara e su misura, che racconta il brand e accompagna l'utente in ogni passaggio.",
+    "reality": "Descrizione in arrivo.",
+    "sideSub": "Website"
+   }
+  },
+  {
+   "slug": "progetto-auto",
+   "name": "Progetto Auto",
+   "num": "12",
+   "services": [
+    "Art Direction",
+    "Production",
+    "Identity",
+    "Social Media"
+   ],
+   "hero": "/img/133.jpg",
+   "main": [
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg"
+   ],
+   "tex": "/img/133.jpg",
+   "ring": [
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg",
+    "/img/133.jpg"
+   ],
+   "en": {
+    "desc": "We handle all of the brand's communication: shoots, editorial plan, newsletters and billboards. Every channel speaks the same visual language, from the feed to the street.",
+    "client": "PROGETTO AUTO",
+    "subtitle": "BRAND COMMUNICATION",
+    "services": "ART DIRECTION, PRODUCTION, IDENTITY, SOCIAL MEDIA",
+    "location": "—",
+    "year": "—",
+    "num": "12",
+    "quote": "We handle all of the brand's communication:\nshoots, editorial plan, newsletters and billboards.",
+    "reality": "Automotive group that speaks with one visual language across every communication channel.",
+    "sideSub": "Brand communication"
+   },
+   "it": {
+    "desc": "Seguiamo tutta la comunicazione del brand: shooting, piano editoriale, newsletter e cartellonistica. Ogni canale parla con lo stesso linguaggio visivo, dal feed fino alla strada.",
+    "client": "PROGETTO AUTO",
+    "subtitle": "BRAND COMMUNICATION",
+    "services": "ART DIRECTION, PRODUCTION, IDENTITY, SOCIAL MEDIA",
+    "location": "—",
+    "year": "—",
+    "num": "12",
+    "quote": "Seguiamo tutta la comunicazione del brand:\nshooting, piano editoriale, newsletter e cartellonistica.",
+    "reality": "Gruppo automotive che parla con un unico linguaggio visivo su tutti i canali di comunicazione.",
+    "sideSub": "Brand communication"
+   }
+  },
+  {
+   "slug": "take-it-easy",
+   "name": "Take It Easy",
+   "num": "13",
+   "services": [
+    "Art Direction",
+    "Identity",
+    "Social Media"
+   ],
+   "hero": "/img/013.jpg",
+   "main": [
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg"
+   ],
+   "tex": "/img/013.jpg",
+   "ring": [
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg",
+    "/img/013.jpg"
+   ],
+   "en": {
+    "desc": "Project details coming soon.",
+    "client": "TAKE IT EASY",
+    "subtitle": "—",
+    "services": "ART DIRECTION, IDENTITY, SOCIAL MEDIA",
+    "location": "—",
+    "year": "—",
+    "num": "13",
+    "quote": "Project details coming soon.",
+    "reality": "Description coming soon.",
+    "sideSub": " "
+   },
+   "it": {
+    "desc": "Dettagli del progetto in arrivo.",
+    "client": "TAKE IT EASY",
+    "subtitle": "—",
+    "services": "ART DIRECTION, IDENTITY, SOCIAL MEDIA",
+    "location": "—",
+    "year": "—",
+    "num": "13",
+    "quote": "Dettagli del progetto in arrivo.",
+    "reality": "Descrizione in arrivo.",
+    "sideSub": " "
+   }
+  },
+  {
+   "slug": "department-5",
+   "name": "Department 5",
+   "num": "14",
+   "services": [
+    "Production",
+    "Website",
+    "Social Media"
+   ],
+   "hero": "/img/006.jpg",
+   "main": [
+    "/img/018.jpg",
+    "/img/190.jpg",
+    "/img/119.jpg",
+    "/img/167.jpg",
+    "/img/003.jpg"
+   ],
+   "tex": "/img/011.jpg",
+   "ring": [
+    "/img/103.jpg",
+    "/img/028.jpg",
+    "/img/074.jpg",
+    "/img/118.jpg",
+    "/img/064.jpg",
+    "/img/111.jpg",
+    "/img/116.jpg",
+    "/img/008.jpg",
+    "/img/158.jpg",
+    "/img/065.jpg",
+    "/img/049.jpg"
+   ],
+   "en": {
+    "desc": "For Department 5 we produce the shoots, manage social communication and the editorial plan, and built the website. The result is a coherent content system, from set to screen.",
+    "client": "DEPARTMENT 5",
+    "subtitle": "CONTENT PRODUCTION & DIGITAL",
+    "services": "PRODUCTION, WEBSITE, SOCIAL MEDIA",
+    "location": "—",
+    "year": "—",
+    "num": "14",
+    "quote": "For Department 5 we produce the shoots,\nmanage social communication and the editorial plan, and built the website.",
+    "reality": "Italian fashion brand known for its contemporary take on denim and outerwear.",
+    "sideSub": "Content production & digital"
+   },
+   "it": {
+    "desc": "Per Department 5 produciamo gli shooting, gestiamo la comunicazione social e il piano editoriale e abbiamo realizzato il sito web. Il risultato è un sistema di contenuti coerente, dal set allo schermo.",
+    "client": "DEPARTMENT 5",
+    "subtitle": "CONTENT PRODUCTION & DIGITAL",
+    "services": "PRODUCTION, WEBSITE, SOCIAL MEDIA",
+    "location": "—",
+    "year": "—",
+    "num": "14",
+    "quote": "Per Department 5 produciamo gli shooting, gestiamo la comunicazione social e il piano editoriale e abbiamo realizzato il sito web.",
+    "reality": "Brand di moda italiano noto per la sua visione contemporanea di denim e capispalla.",
+    "sideSub": "Content production & digital"
+   }
+  }
+ ],
+ "about": {
+  "en": {
+   "statement": "Struck is a two-minded creative studio born out of Giacomo Fiorani and Marco Caciorgna's need to cross borders between different spheres of creative thought.",
+   "studio": "Spanning disciplines—from fashion and art direction to digital media and experiential design—the studio aims to provide a solid alternative when it comes to materializing your vision. We achieve this with an eclectic yet profoundly contemporary approach, rooted in the principle of personalized excellence, just as a fine tailor would approach a bespoke garment.",
+   "method": "We don't merely execute; we meticulously design and deliver customized solutions that move beyond standard outputs, ensuring your unique character is translated into cohesive, impactful, and unforgettable media.",
+   "locations": "Struck is strategically based between Milano and Le Marche, where we maintain a physical space for meetings, collaborative creativity, and specialized photo sessions.",
+   "lStudio": "(STUDIO)",
+   "lMethod": "(METHOD)",
+   "lLoc": "(LOCATIONS)"
+  },
+  "it": {
+   "statement": "Struck è uno studio creativo a due teste, nato dal bisogno di Giacomo Fiorani e Marco Caciorgna di attraversare i confini tra mondi diversi del pensiero creativo.",
+   "studio": "Spaziando tra discipline diverse—dalla moda all'art direction, dai media digitali all'experiential design—lo studio vuole essere un'alternativa solida quando si tratta di dare forma alla tua visione. Lo facciamo con un approccio eclettico ma profondamente contemporaneo, fondato sull'eccellenza su misura, come un sarto davanti a un abito da realizzare.",
+   "method": "Non ci limitiamo a eseguire: progettiamo e realizziamo con cura soluzioni su misura che vanno oltre lo standard, perché il tuo carattere unico diventi una comunicazione coerente, d'impatto e indimenticabile.",
+   "locations": "Struck ha sede tra Milano e le Marche, dove abbiamo uno spazio fisico per incontri, creatività condivisa e sessioni fotografiche dedicate.",
+   "lStudio": "(STUDIO)",
+   "lMethod": "(METODO)",
+   "lLoc": "(SEDI)"
+  }
+ },
+ "aboutImgs": [
+  "/img/051.jpg",
+  "/img/034.jpg"
+ ],
+ "community": {
+  "en": {
+   "p1": "Beyond the studio, Struck cultivates an active, specialized community called STEAM.",
+   "p2": "This initiative acts as a crucible for shared experience and passion, bridging our creative approach with the real-world dynamics of outdoor experiences, specialized fashion, and sport.",
+   "p3": "STEAM is more than an external project; it is a vital laboratory that fuels our internal creative thought. By engaging directly with athletes and enthusiasts across these dynamic fields, we gain immediate insight into emerging subcultures, material innovation, and authentic storytelling. This constant, active feedback loop ensures that the expertise we bring to your brand is not only strategically sound but is continually informed by genuine connection and forward-thinking cultural resonance."
+  },
+  "it": {
+   "p1": "Oltre lo studio, Struck coltiva una community attiva e specializzata chiamata STEAM.",
+   "p2": "È un luogo di esperienze e passioni condivise, che unisce il nostro approccio creativo alle dinamiche reali dell'outdoor, della moda specializzata e dello sport.",
+   "p3": "STEAM è più di un progetto esterno: è un laboratorio vitale che alimenta il nostro pensiero creativo. Il contatto diretto con atleti e appassionati di questi mondi ci dà una lettura immediata di sottoculture emergenti, innovazione dei materiali e racconti autentici. Questo scambio continuo fa sì che l'esperienza che portiamo al tuo brand sia solida dal punto di vista strategico e sempre nutrita da relazioni vere e da una visione culturale proiettata in avanti."
+  }
+ },
+ "communityImg": "/img/146.jpg",
+ "menuImg": "/img/032.jpg",
+ "svcForm": {
+  "en": {
+   "kicker": "CONTACT — LET'S TALK ABOUT ART DIRECTION",
+   "name": "NAME",
+   "email": "EMAIL",
+   "service": "SERVICE",
+   "msg": "MESSAGE",
+   "phName": "WRITE HERE",
+   "phEmail": "NAME@COMPANY.COM",
+   "phMsg": "TELL US ABOUT THE PROJECT",
+   "privacy": "I ACCEPT THE PRIVACY POLICY",
+   "send": "SEND →",
+   "kick": "SERVICE 01"
+  },
+  "it": {
+   "kicker": "CONTATTO — PARLIAMO DI ART DIRECTION",
+   "name": "NOME",
+   "email": "EMAIL",
+   "service": "SERVIZIO",
+   "msg": "MESSAGGIO",
+   "phName": "SCRIVI QUI",
+   "phEmail": "NOME@AZIENDA.COM",
+   "phMsg": "RACCONTACI IL PROGETTO",
+   "privacy": "ACCETTO IL TRATTAMENTO DEI DATI",
+   "send": "INVIA →",
+   "kick": "SERVIZIO 01"
+  }
+ },
+ "form": {
+  "en": {
+   "Kicker": "FORM — NEW PROJECT",
+   "L N°": "N°",
+   "L NOME E COGNOME": "FULL NAME",
+   "L SERVIZIO": "SERVICE",
+   "L DATA": "DATE",
+   "L dettagli": "DETAILS",
+   "Valore NOME": "WRITE HERE",
+   "Valore SERVIZIO": "E.G. ART DIRECTION",
+   "K AZIENDA": "COMPANY",
+   "Valore AZIENDA": "COMPANY NAME",
+   "K EMAIL": "EMAIL",
+   "Valore EMAIL": "NAME@COMPANY.COM",
+   "K TELEFONO": "PHONE",
+   "Valore TELEFONO": "+39",
+   "K SITO / IG": "WEBSITE / IG",
+   "Valore SITO / IG": "@",
+   "K SERVIZI": "SERVICES",
+   "K TEMPI": "TIMING",
+   "K MESSAGGIO": "MESSAGE",
+   "Valore MESSAGGIO": "TELL US ABOUT THE PROJECT",
+   "K PRIVACY": "PRIVACY",
+   "Alt": "OR WRITE TO INFO@STRUCKVISION.COM",
+   "timing": [
+    "ASAP",
+    "1—3 MONTHS",
+    "> 3 MONTHS"
+   ],
+   "privacyTxt": "I ACCEPT THE PRIVACY POLICY",
+   "send": "SEND REQUEST →",
+   "sentMsg": ""
+  },
+  "it": {
+   "Kicker": "FORM — NUOVO PROGETTO",
+   "L N°": "N°",
+   "L NOME E COGNOME": "NOME E COGNOME",
+   "L SERVIZIO": "SERVIZIO",
+   "L DATA": "DATA",
+   "L dettagli": "DETTAGLI",
+   "Valore NOME": "SCRIVI QUI",
+   "Valore SERVIZIO": "ES. ART DIRECTION",
+   "K AZIENDA": "AZIENDA",
+   "Valore AZIENDA": "NOME AZIENDA",
+   "K EMAIL": "EMAIL",
+   "Valore EMAIL": "NOME@AZIENDA.COM",
+   "K TELEFONO": "TELEFONO",
+   "Valore TELEFONO": "+39",
+   "K SITO / IG": "SITO / IG",
+   "Valore SITO / IG": "@",
+   "K SERVIZI": "SERVIZI",
+   "K TEMPI": "TEMPI",
+   "K MESSAGGIO": "MESSAGGIO",
+   "Valore MESSAGGIO": "RACCONTACI IL PROGETTO",
+   "K PRIVACY": "PRIVACY",
+   "Alt": "OPPURE SCRIVICI A INFO@STRUCKVISION.COM",
+   "timing": [
+    "SUBITO",
+    "1—3 MESI",
+    "> 3 MESI"
+   ],
+   "privacyTxt": "ACCETTO IL TRATTAMENTO DEI DATI",
+   "send": "INVIA RICHIESTA →",
+   "sentMsg": ""
+  }
+ }
+}
