@@ -83,7 +83,8 @@ export default function Network({ lang }: { lang: Lang }) {
   const enterHover = (t: "s" | "p", k: string) => { if (focus || phase.startsWith("step")) return; setDur([450, EASE_NET]); setHov({ t, k }); };
   const leave = () => { if (focus) return; setDur([450, EASE_NET]); setHov(null); };
 
-  return (<section className="net" ref={ref} style={vars}>
+  const bgReset = (e: React.MouseEvent) => { const t = e.target as Element; if (focus && (t === e.currentTarget || t.tagName === "svg" || t.tagName === "circle" || t.tagName === "line")) { setDur([1000, EASE_NET]); setFocus(null); setHov(null); } };
+  return (<section className="net" ref={ref} style={vars} onClick={bgReset}>
     <svg width="1440" height="1100">
       {Array.from({ length: 63 }).map((_, i) => <circle key={i} cx={24 + (i % 9) * 174} cy={40 + Math.floor(i / 9) * 170} r={2} fill="#bfbfbf" />)}
       {links.map((l, i) => { const [a, b] = [center(l.p), center(l.s)]; const [o, y] = linkState(l) as [number, boolean];
