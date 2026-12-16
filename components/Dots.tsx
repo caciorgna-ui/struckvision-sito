@@ -14,7 +14,7 @@ export default function Dots({ name }: { name: string }) {
       const el = Math.max(0, now - t0), k = Math.floor(el / seg) % 3, u = (el % seg) - 350; const f = u <= 0 ? 0 : ease(Math.min(1, u / 1500));
       const A = ph[k], B = ph[(k + 1) % 3];
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, S, S); ctx.fillStyle = "#999999";
-      for (let i = 0; i < A.length; i++) { const a = A[i], b = B[i] || a; const x = (a[0] + (b[0] - a[0]) * f) * K, y = (a[1] + (b[1] - a[1]) * f) * K, r = (a[2] + (b[2] - a[2]) * f) * K / 2;
+      for (let i = 0; i < A.length; i++) { const a = A[i], b = B[i] || a; const x = (a[0] + (b[0] - a[0]) * f) * K, y = (a[1] + (b[1] - a[1]) * f) * K, r = 5 * K / 2; // tutti i puntini della stessa dimensione
         ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
       raf = requestAnimationFrame(draw);
     };
