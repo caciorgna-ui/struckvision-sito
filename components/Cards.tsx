@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { projects } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 // Card del componente Figma "Project card" (Default / Hover), immagini CROP al 150%
-const CARDS: [string, string | null, number, number, string][] = [
+export const CARDS: [string, string | null, number, number, string][] = [
   ["impresoft", null, 1, 0, ""], ["saucony", "024", .469, .265, "Production // Social Media // Events"], ["nuova-simonelli", "110", .556, .222, "Production // Events"],
   ["hoka-lift-milano", "083", .556, .222, "Production // Identity // Social Media // Product Development // and more"], ["fiorin-fiorello-x-sease", null, 1, 0, "Art Direction // Identity // Events"],
   ["stanley", "181", .555, .222, "Production // Product Development // Events"], ["keen-italia", "062", .556, .222, "Art Direction // Production // Visual Merchandising"],
@@ -31,4 +31,14 @@ export default function Cards({ lang }: { lang: Lang }) {
         <div className="abs t13m up" style={{ left: 2, top: 715 }}>{p.name}</div>
       </Link>); })}
   </div></div>);
+}
+
+// Versione mobile: card a scorrimento orizzontale con aggancio
+export function MCards({ lang }: { lang: Lang }) {
+  return (<div className="mcards">{CARDS.map(([slug, img, sy, ty, svc]) => { const p = projects.find((q) => q.slug === slug)!;
+    return (<Link key={slug} href={`/${lang}/projects/${slug}`} className="mcard">
+      <div className="m-rule" /><div className="mc-top"><span className="m-chip m10">{p.num}</span><span className="m10 up mute mc-svc">{svc || (lang === "it" ? "Servizi da definire" : "Services to be defined")}</span></div>
+      <div className="mc-box"><div className="mc-im" style={img ? { backgroundImage: `url(/img/${img}.jpg)`, backgroundSize: `150% ${100 / sy}%`, backgroundPosition: `50% ${sy < 1 ? (ty / (1 - sy)) * 100 : 50}%` } : undefined} /></div>
+      <div className="t13m up" style={{ marginTop: 8 }}>{p.name}</div>
+    </Link>); })}</div>);
 }

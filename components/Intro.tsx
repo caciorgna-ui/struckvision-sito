@@ -22,12 +22,12 @@ export default function Intro() {
   }, []);
   if (!show) return null;
   const tr = "opacity .6s cubic-bezier(.25,.46,.45,.94), transform .6s cubic-bezier(.25,.46,.45,.94)";
-  return (<div style={{ position: "fixed", left: 0, top: 0, width: 1440, height: "var(--vh)", background: "#000", zIndex: 200, transform: out ? "translateY(-100%)" : "none", transition: "transform .8s cubic-bezier(.25,.46,.45,.94)" }}>
-    <div style={{ position: "absolute", left: 0, top: "calc(var(--vh) / 2 - 450px)", width: 1440, height: 900 }}>
-      <div className="abs" style={{ left: 24, top: 460, fontWeight: 500, fontSize: 14, lineHeight: "20px", color: "#ddff00", opacity: step >= 1 && step < 8 ? 1 : 0, transform: `translateY(${step === 0 ? 0 : step >= 8 ? -30 : -20}px)`, transition: tr }}>Struck Vision</div>
-      <div className="abs" style={{ left: 121, top: 448, fontFamily: "Suisse Mono, monospace", fontSize: 9, lineHeight: "11px", color: "#fff", opacity: step >= 1 && step < 5 ? 1 : 0, transform: `translateY(${step >= 1 ? -10 : 0}px)`, transition: tr, whiteSpace: "pre" }}>
+  return (<div className="i-wrap" style={{ position: "fixed", left: 0, top: 0, width: 1440, height: "var(--vh)", background: "#000", zIndex: 200, transform: out ? "translateY(-100%)" : "none", transition: "transform .8s cubic-bezier(.25,.46,.45,.94)" }}>
+    <div className="i-stage" style={{ position: "absolute", left: 0, top: "calc(var(--vh) / 2 - 450px)", width: 1440, height: 900 }}>
+      <div className="abs i-logo" style={{ left: 24, top: 460, fontWeight: 500, fontSize: 14, lineHeight: "20px", color: "#ddff00", opacity: step >= 1 && step < 8 ? 1 : 0, transform: `translateY(${step === 0 ? 0 : step >= 8 ? -30 : -20}px)`, transition: tr }}>Struck Vision</div>
+      <div className="abs i-coords" style={{ left: 121, top: 448, fontFamily: "Suisse Mono, monospace", fontSize: 9, lineHeight: "11px", color: "#fff", opacity: step >= 1 && step < 5 ? 1 : 0, transform: `translateY(${step >= 1 ? -10 : 0}px)`, transition: tr, whiteSpace: "pre" }}>
         <div>{lines[0]}</div><div style={{ marginTop: 3 }}>{lines[1]}</div></div>
-      <div className="abs" style={{ left: 1186, top: 440, display: "flex", gap: 4, color: "#ddff00", transform: `translateY(${step >= 8 ? -10 : 0}px)`, transition: tr }}>
+      <div className="abs i-tag" style={{ left: 1186, top: 440, display: "flex", gap: 4, color: "#ddff00", transform: `translateY(${step >= 8 ? -10 : 0}px)`, transition: tr }}>
         <span style={{ opacity: step >= 6 && step < 8 ? 1 : 0, transition: tr }}>Some people like it,</span>
         <span style={{ opacity: step >= 7 && step < 8 ? 1 : 0, transition: tr }}>others feels Struck</span>
       </div>

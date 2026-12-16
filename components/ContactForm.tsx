@@ -56,3 +56,46 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     </div>
   </div>);
 }
+// Versione mobile: pannello dei pallini in alto, campi in colonna
+export function MContactForm({ lang }: { lang: Lang }) {
+  const f = form[lang]; const it = lang === "it";
+  const [v, setV] = useState({ name: "", service: "", company: "", email: "", phone: "", site: "", msg: "" });
+  const [svc, setSvc] = useState<string[]>([]); const [timing, setTiming] = useState(""); const [priv, setPriv] = useState(false); const [sent, setSent] = useState(false);
+  const done = [v.name, v.service, v.company, /\S+@\S+\.\S+/.test(v.email) ? "x" : "", v.phone.length > 4 ? "x" : "", v.site.length > 1 ? "x" : "", svc.length ? "x" : "", timing, v.msg.length > 3 ? "x" : "", priv ? "x" : ""].filter(Boolean).length;
+  const panel = useRef<HTMLDivElement>(null); const prog = useRef(0); prog.current = sent ? -1 : done;
+  useEffect(() => {
+    const el = panel.current!; const dots = Array.from(el.querySelectorAll<HTMLElement>(".fdot"));
+    const st = dots.map(() => ({ x: Math.random(), y: .3 + Math.random() * .65, vx: (Math.random() - .5) * .002, vy: (Math.random() - .5) * .003, cx: 0, cy: 0 }));
+    let raf = 0; const tick = () => { const W = el.clientWidth, H = el.clientHeight, p = prog.current;
+      dots.forEach((d, i) => { const s = st[i]; s.x += s.vx; s.y += s.vy; if (s.x < .05 || s.x > .95) s.vx *= -1; if (s.y < .3 || s.y > .95) s.vy *= -1;
+        let tx = s.x * W, ty = s.y * H, op = 1; const sz = d.offsetWidth;
+        if (i < 10 && p > i) { tx = 16 + i * ((W - 32) / 9); ty = 40; }
+        if (i >= 10 && p >= Math.ceil((i - 9) * 10 / 12)) op = 0; if (p < 0) op = 0;
+        s.cx += (tx - s.cx) * .08; s.cy += (ty - s.cy) * .08; d.style.transform = `translate(${s.cx - sz / 2}px, ${s.cy - sz / 2}px)`; d.style.opacity = String(op); });
+      raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+  }, []);
+  const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setV({ ...v, [k]: e.target.value });
+  const submit = () => { if (!priv) return; setSent(true); const body = Object.entries({ ...v, services: svc.join(", "), timing }).map(([k, x]) => `${k}: ${x}`).join("\n");
+    window.location.href = `mailto:info@struckvision.com?subject=${encodeURIComponent("New project — " + v.name)}&body=${encodeURIComponent(body)}`; };
+  const F = (label: string, key: keyof typeof v, ph: string, area = false) => <label><span className="m-chip m10">{label}</span>{area ? <textarea className="m10" rows={5} value={v[key]} onChange={set(key)} placeholder={ph} /> : <input className="m10" value={v[key]} onChange={set(key)} placeholder={ph} />}</label>;
+  return (<div className="m-wrap m-top">
+    <div ref={panel} style={{ position: "relative", height: 200, border: "1px solid var(--ln)", overflow: "hidden" }}>
+      <div className="abs m10 g9" style={{ left: 10, top: 10 }}>{sent ? 10 : done} / 10</div>
+      {Array.from({ length: 22 }).map((_, i) => { const s = i < 10 ? 10 : [7, 8, 9, 11, 12][i % 5]; return <span key={i} className="fdot" style={{ width: s, height: s }} />; })}
+    </div>
+    <div className="mform" style={{ marginTop: 24 }}>
+      <div className="m10 g9">{sent ? SENT[lang] : f.Kicker}</div>
+      {F(f["L NOME E COGNOME"], "name", f["Valore NOME"])}{F(f["L SERVIZIO"], "service", f["Valore SERVIZIO"])}
+      {F(f["K AZIENDA"], "company", f["Valore AZIENDA"])}{F(f["K EMAIL"], "email", f["Valore EMAIL"])}{F(f["K TELEFONO"], "phone", f["Valore TELEFONO"])}{F(f["K SITO / IG"], "site", f["Valore SITO / IG"])}
+      <span className="m-chip m10" style={{ alignSelf: "flex-start", marginTop: 4 }}>{f["K SERVIZI"]}</span>
+      <div className="m-grid2" style={{ gap: 6 }}>{services.map((s) => { const on = svc.includes(s.title); return <button key={s.slug} className={`mopt m10 ${on ? "sel" : ""}`} onClick={() => setSvc(on ? svc.filter((q) => q !== s.title) : [...svc, s.title])}>[{on ? "■" : " "}] {s.title}</button>; })}</div>
+      <span className="m-chip m10" style={{ alignSelf: "flex-start", marginTop: 4 }}>{f["K TEMPI"]}</span>
+      <div className="m-grid2" style={{ gap: 6 }}>{(f.timing as string[]).map((x) => <button key={x} className={`mopt m10 ${timing === x ? "sel" : ""}`} onClick={() => setTiming(x)}>[{timing === x ? "■" : " "}] {x}</button>)}</div>
+      {F(f["K MESSAGGIO"], "msg", f["Valore MESSAGGIO"], true)}
+      <button className={`mopt m10 ${priv ? "sel" : ""}`} onClick={() => setPriv(!priv)}>[{priv ? "■" : " "}] {f.privacyTxt}</button>
+      <button className="msend m10" style={{ background: priv ? "#000" : "var(--ln)" }} onClick={submit}>{sent ? (it ? "INVIATO ✓" : "SENT ✓") : f.send}</button>
+      <a className="m10 g9" href="mailto:info@struckvision.com">{f.Alt}</a>
+    </div>
+  </div>);
+}

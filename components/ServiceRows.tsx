@@ -19,3 +19,12 @@ export default function ServiceRows({ lang }: { lang: Lang }) {
     </div>))}
   </div>);
 }
+// Versione mobile: tocca la riga per aprire la descrizione
+export function MRows({ lang }: { lang: Lang }) {
+  const [open, setOpen] = useState<string | null>(null);
+  return (<div className="m-top mrows">{services.map((s) => { const o = open === s.slug;
+    return (<div key={s.slug} className={`mrow ${o ? "open" : ""}`}>
+      <button className="mrow-hd" onClick={() => setOpen(o ? null : s.slug)}><span className="m-chip m10">{s.num}</span><span className="mrow-t">{s.title}</span><span className="mrow-i">{o ? "–" : "+"}</span></button>
+      <div className="mrow-ct"><div><p className="t14" style={{ margin: "0 0 12px" }}>{s.desc[lang]}</p><Link className="m10" href={`/${lang}/services/${s.slug}`}>{lang === "it" ? "SCOPRI IL SERVIZIO →" : "DISCOVER THE SERVICE →"}</Link></div></div>
+    </div>); })}</div>);
+}

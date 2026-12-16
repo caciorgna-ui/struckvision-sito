@@ -21,3 +21,18 @@ export default function SlimForm({ lang, service }: { lang: Lang; service: strin
     <button className="abs m10" style={{ left: 114, top: 162, height: 23, padding: "5px 10px", background: ok ? "#000" : "var(--ln)", color: "#fff" }} onClick={send}>{sent ? (it ? "INVIATO ✓" : "SENT ✓") : it ? "INVIA →" : "SEND →"}</button>
   </div>);
 }
+// Versione mobile del form snello
+export function MSlimForm({ lang, service }: { lang: Lang; service: string }) {
+  const it = lang === "it"; const [ok, setOk] = useState(false); const [sent, setSent] = useState(false);
+  const [v, setV] = useState({ name: "", email: "", msg: "" });
+  const send = () => { if (!ok) return; window.location.href = `mailto:info@struckvision.com?subject=${encodeURIComponent(service)}&body=${encodeURIComponent(v.msg + "\n\n" + v.name + " — " + v.email)}`; setSent(true); };
+  return (<div className="mform">
+    <div className="m10 g9" style={{ marginBottom: 12 }}>{it ? `CONTATTO — PARLIAMO DI ${service.toUpperCase()}` : `CONTACT — LET'S TALK ABOUT ${service.toUpperCase()}`}</div>
+    <label><span className="m-chip m10">{it ? "NOME" : "NAME"}</span><input className="m10" placeholder={it ? "NOME E COGNOME" : "FULL NAME"} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} /></label>
+    <label><span className="m-chip m10">EMAIL</span><input className="m10" type="email" placeholder="NAME@COMPANY.COM" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} /></label>
+    <label><span className="m-chip m10">{it ? "SERVIZIO" : "SERVICE"}</span><input className="m10" value={service.toUpperCase()} readOnly /></label>
+    <label><span className="m-chip m10">{it ? "MESSAGGIO" : "MESSAGE"}</span><textarea className="m10" rows={4} placeholder={it ? "RACCONTACI IL PROGETTO" : "TELL US ABOUT THE PROJECT"} value={v.msg} onChange={(e) => setV({ ...v, msg: e.target.value })} /></label>
+    <button className={`mopt m10 ${ok ? "sel" : ""}`} onClick={() => setOk(!ok)}>[{ok ? "■" : " "}] {it ? "ACCETTO IL TRATTAMENTO DEI DATI" : "I ACCEPT THE PRIVACY POLICY"}</button>
+    <button className="msend m10" style={{ background: ok ? "#000" : "var(--ln)" }} onClick={send}>{sent ? (it ? "INVIATO ✓" : "SENT ✓") : it ? "INVIA →" : "SEND →"}</button>
+  </div>);
+}
