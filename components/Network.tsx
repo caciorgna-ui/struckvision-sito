@@ -2,12 +2,23 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { projects, services } from "@/lib/content";
-import { SVC_ORDER, SVC_W, IDLE_A, IDLE_B, STEP1, HUB, FOCUS_RING, FOCUS_CENTER, FOCUS_PROJ, NET_IMG } from "@/lib/net";
+import { useSite } from "./SiteData";
+import { SVC_ORDER, SVC_W, IDLE_A, IDLE_B, STEP1, HUB, FOCUS_RING, FOCUS_CENTER, FOCUS_PROJ } from "@/lib/net";
 import { T, type Lang } from "@/lib/i18n";
 
 type Phase = "step0" | "step1" | "step2" | "idleA" | "idleB";
-const PRJ_ORDER = Object.keys(NET_IMG).filter((n) => projects.some((p) => p.name === n)); // senza i progetti sospesi
+type P2 = [number, number];
+// posizioni dei progetti: quelle di Figma per i progetti esistenti, per i nuovi (aggiunti dal pannello) un posto libero sull'anello esterno
+function placeAll(names: string[]) {
+  const A: Record<string, P2> = {}, B: Record<string, P2> = {}; const ang: number[] = [];
+  const toAng = ([x, y]: P2) => Math.atan2((y + 12 - 550) / 430, (x + 12 - 720) / 590);
+  names.forEach((n) => { if (IDLE_A[n]) { A[n] = IDLE_A[n]; B[n] = IDLE_B[n] || IDLE_A[n]; ang.push(toAng(IDLE_A[n])); } });
+  names.forEach((n, k) => { if (A[n]) return;
+    const s = [...ang].sort((a, b) => a - b); let best = 0, gap = -1;
+    if (!s.length) best = -Math.PI / 2; else s.forEach((a, i) => { const b = i + 1 < s.length ? s[i + 1] : s[0] + Math.PI * 2; if (b - a > gap) { gap = b - a; best = (a + b) / 2; } });
+    const p: P2 = [720 + 590 * Math.cos(best) - 12, 550 + 430 * Math.sin(best) - 12]; A[n] = p; B[n] = [p[0] + (k % 2 ? 14 : -14), p[1] + 12]; ang.push(best); });
+  return { A, B };
+}
 const VW = 840, VH = 1950, VKX = 0.72, VKY = 1.5; // verticale: +30% in altezza rispetto alla prima versione
 const EASE_STEP = "cubic-bezier(.25,.46,.45,.94)", EASE_NET = "cubic-bezier(.16,1,.3,1)", EASE_IDLE = "ease-in-out";
 
@@ -21,8 +32,11 @@ export default function Network({ lang }: { lang: Lang }) {
   // schermo verticale (telefono/tablet): stesso schema, sviluppato in altezza
   const [vert, setVert] = useState(false);
   useEffect(() => { const f = () => setVert(Math.min(screen.width, screen.height) < 1024 && window.innerHeight > window.innerWidth); f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
-  const pdata = useMemo(() => Object.fromEntries(projects.map((p) => [p.name, p])), []);
-  const links = useMemo(() => PRJ_ORDER.flatMap((pn) => (pdata[pn]?.services || []).filter((s) => SVC_ORDER.includes(s)).map((s) => ({ p: pn, s }))), [pdata]);
+  const { projects, services } = useSite();
+  const PRJ_ORDER = useMemo(() => projects.map((p) => p.name), [projects]);
+  const { A: POS_A, B: POS_B } = useMemo(() => placeAll(PRJ_ORDER), [PRJ_ORDER]);
+  const pdata = useMemo(() => Object.fromEntries(projects.map((p) => [p.name, p])), [projects]);
+  const links = useMemo(() => PRJ_ORDER.flatMap((pn) => (pdata[pn]?.services || []).filter((s) => SVC_ORDER.includes(s)).map((s) => ({ p: pn, s }))), [pdata, PRJ_ORDER]);
   const linked = (pn: string, s: string) => links.some((l) => l.p === pn && l.s === s);
 
   // sequenza di entrata (Step 0 → 1 → 2 → Idle) e loop Idle A ↔ Idle B
@@ -54,7 +68,7 @@ export default function Network({ lang }: { lang: Lang }) {
   const S = (x: number, y: number, w: number, h: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + w / 2, y + h / 2); return [clampX(X - w / 2, w), Y - h / 2]; };
   const Pp = (name: string, x: number, y: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + 12, y + 12); return [clampX(X - 12, 66 + name.length * 7.4), Y - 12]; };
   const interact = hov || focus;
-  const base = phase === "idleB" && !interact ? IDLE_B : IDLE_A;
+  const base = phase === "idleB" && !interact ? { ...IDLE_B, ...POS_B } : { ...IDLE_A, ...POS_A };
   const hubBox0 = focus ? HUB.step2 : interact ? HUB.step2 : phase === "step0" ? HUB.step0 : phase === "step1" ? HUB.step1 : phase === "step2" ? HUB.step2 : phase === "idleB" ? HUB.idleB : HUB.idleA;
 
   // stato di ogni servizio
@@ -76,7 +90,7 @@ export default function Network({ lang }: { lang: Lang }) {
   // stato di ogni progetto
   const prj = PRJ_ORDER.map((name, i) => {
     let x: number, y: number, op = 1, mode: "idle" | "hover" | "focus" = "idle";
-    if (focus) { const f = FOCUS_PROJ[focus][name]; x = f[0]; y = f[1]; op = f[2]; mode = op ? "focus" : "idle"; }
+    if (focus) { const f = FOCUS_PROJ[focus][name] || [...POS_A[name], linked(name, focus) ? 1 : 0]; x = f[0]; y = f[1]; op = f[2]; mode = op ? "focus" : "idle"; }
     else if (phase === "step0" || phase === "step1") { x = 708; y = 548; op = 0; }
     else {
       [x, y] = base[name];
@@ -117,12 +131,12 @@ export default function Network({ lang }: { lang: Lang }) {
         onClick={() => { if (focus === s.name && s.slug) { router.push(`/${lang}/services/${s.slug}`); return; } setDur([1000, EASE_NET]); setHov(null); setFocus(s.name); }}>
         <span style={{ opacity: s.dot ? 0 : 1, lineHeight: s.h === 34 ? "20px" : "16px" }}>{String(s.i + 1).padStart(2, "0")}&nbsp;&nbsp;{s.name}</span>
       </button>))}
-    {prj.map((q) => { const m = q.mode; const img = NET_IMG[q.name];
+    {prj.map((q) => { const m = q.mode; const img = q.p?.net;
       const L = m === "hover" ? { ph: [-43, -43, 110, 8], nc: [73, -8], tt: 103, ty: -6, tg: 11 } : m === "focus" ? { ph: [-24, -24, 72, 5], nc: [54, 2], tt: 84, ty: 4, tg: 21 } : { ph: [0, 0, 24, 2.5], nc: [30, 2], tt: 60, ty: 4, tg: 21 };
       const tag = m === "hover" ? `${String(q.p?.services.length || 0).padStart(2, "0")} / 08` : (q.p?.services.join(" · ") || (lang === "it" ? "Servizi da definire" : "Services to be defined"));
       return (<Link key={q.name} href={`/${lang}/projects/${q.p?.slug}`} className="nd prj" style={{ left: q.x, top: q.y, opacity: q.op, zIndex: m === "hover" ? 6 : 4 }}
         onMouseEnter={() => enterHover("p", q.name)} onMouseLeave={leave}>
-        <span className="ph" style={{ left: L.ph[0], top: L.ph[1], width: L.ph[2], height: L.ph[2], filter: `blur(${L.ph[3]}px)`, backgroundImage: img ? `url(/img/${img}.jpg)` : undefined }} />
+        <span className="ph" style={{ left: L.ph[0], top: L.ph[1], width: L.ph[2], height: L.ph[2], filter: `blur(${L.ph[3]}px)`, backgroundImage: img ? `url(${img})` : undefined }} />
         <span className="nc" style={{ left: L.nc[0], top: L.nc[1] }} />
         <span className="nm m11" style={{ left: L.nc[0] + 4, top: L.nc[1] + 2 }}>{q.p?.num}</span>
         <span className="tt m11" style={{ left: L.tt, top: L.ty }}>{q.name}</span>

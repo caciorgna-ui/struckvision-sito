@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { form, services } from "@/lib/content";
+import { form } from "@/lib/content";
+import { useSite } from "./SiteData";
 import type { Lang } from "@/lib/i18n";
 // Componente Figma "V10 form": posizioni assolute, pallini che si mettono in fila a ogni campo compilato e spariscono all'invio
 const SENT = { en: "REQUEST SENT — THANK YOU, WE'LL REPLY WITHIN 48 HOURS", it: "RICHIESTA INVIATA — GRAZIE, TI RISPONDIAMO ENTRO 48 ORE" };
 export default function ContactForm({ lang }: { lang: Lang }) {
+  const { services } = useSite();
   const f = form[lang]; const it = lang === "it";
   const [v, setV] = useState({ name: "", service: "", company: "", email: "", phone: "", site: "", msg: "" });
   const [svc, setSvc] = useState<string[]>([]); const [timing, setTiming] = useState(""); const [priv, setPriv] = useState(false); const [sent, setSent] = useState(false);
@@ -62,6 +64,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
 }
 // Versione mobile: pannello dei pallini in alto, campi in colonna
 export function MContactForm({ lang }: { lang: Lang }) {
+  const { services } = useSite();
   const f = form[lang]; const it = lang === "it";
   const [v, setV] = useState({ name: "", service: "", company: "", email: "", phone: "", site: "", msg: "" });
   const [svc, setSvc] = useState<string[]>([]); const [timing, setTiming] = useState(""); const [priv, setPriv] = useState(false); const [sent, setSent] = useState(false);

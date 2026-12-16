@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { services } from "@/lib/content";
+import { useSite } from "./SiteData";
 import type { Lang } from "@/lib/i18n";
 // Componente Figma "Service row" (Default / Hover: sfondo grigio, descrizione che si apre, icona – )
 export default function ServiceRows({ lang }: { lang: Lang }) {
+  const { services } = useSite();
   const [vis, setVis] = useState(false);
   useEffect(() => { const t = setTimeout(() => setVis(true), 10); return () => clearTimeout(t); }, []);
   return (<div style={{ paddingTop: 64, opacity: vis ? 1 : 0, transition: "opacity .8s cubic-bezier(.25,.46,.45,.94)" }}>
@@ -21,6 +22,7 @@ export default function ServiceRows({ lang }: { lang: Lang }) {
 }
 // Versione mobile: tocca la riga per aprire la descrizione
 export function MRows({ lang }: { lang: Lang }) {
+  const { services } = useSite();
   const [open, setOpen] = useState<string | null>(null);
   return (<div className="m-top mrows">{services.map((s) => { const o = open === s.slug;
     return (<div key={s.slug} className={`mrow ${o ? "open" : ""}`}>
