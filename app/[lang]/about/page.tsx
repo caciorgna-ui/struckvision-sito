@@ -1,15 +1,24 @@
-import Reveal from "@/components/Reveal";
-import { about, aboutImgs } from "@/lib/content";
+import Enter from "@/components/Enter";
+import Footer from "@/components/Footer";
+import Marquee from "@/components/Marquee";
+import { about } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 export default async function About({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params; const a = about[lang];
-  return (<div className="wrap page">
-    <Reveal as="h1" className="statement">{a.statement}</Reveal>
-    <Reveal className="rule" delay={0.1} />
-    <div className="two">{aboutImgs.map((src, i) => <Reveal key={i} className="bw imgbox" delay={0.15 + i * 0.1}><img src={src} alt="" /></Reveal>)}</div>
-    <div className="two txt">
-      <Reveal><div className="mono mute">{a.lStudio}</div><p>{a.studio}</p></Reveal>
-      <Reveal delay={0.1}><div className="mono mute">{a.lMethod}</div><p>{a.method}</p><div className="mono mute" style={{ marginTop: 28 }}>{a.lLoc}</div><p>{a.locations}</p></Reveal>
+  return (<>
+    <div style={{ position: "relative", width: 1440, height: 1106 }}>
+      <Enter style={{ position: "absolute", left: 24, top: 94, width: 920 }}><div style={{ fontSize: 32, lineHeight: "36px", letterSpacing: "-0.32px" }}>{a.statement}</div></Enter>
+      <Enter style={{ position: "absolute", left: 24, top: 246, width: 1392, height: 486 }}>
+        <div className="rule" style={{ left: 0, top: 0, width: 1392 }} /><div className="tick" style={{ left: 0, top: 0 }} /><div className="tick" style={{ left: 702, top: 0 }} />
+        <div className="cell" style={{ left: 0, top: 26, width: 690, height: 460 }}><div className="img" style={{ backgroundImage: "url(/img/051.jpg)" }} /></div>
+        <div className="cell" style={{ left: 702, top: 26, width: 690, height: 460 }}><div className="img" style={{ backgroundImage: "url(/img/034.jpg)" }} /></div>
+      </Enter>
+      <Enter style={{ position: "absolute", left: 0, top: 792, width: 1440, height: 164 }}>
+        <div className="abs m10 mute" style={{ left: 24, top: 0 }}>{a.lStudio}</div><div className="abs t14" style={{ left: 24, top: 18, width: 560 }}>{a.studio}</div>
+        <div className="abs m10 mute" style={{ left: 740, top: 0 }}>{a.lMethod}</div><div className="abs t14" style={{ left: 740, top: 18, width: 560 }}>{a.method}</div>
+        <div className="abs m10 mute" style={{ left: 740, top: 106 }}>{a.lLoc}</div><div className="abs t14" style={{ left: 740, top: 124, width: 560 }}>{a.locations}</div>
+      </Enter>
     </div>
-  </div>);
+    <Footer lang={lang} /><div style={{ height: 28 }} /><Marquee />
+  </>);
 }
