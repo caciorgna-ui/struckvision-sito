@@ -347,3 +347,38 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* cursore macchina da scrivere */
 .tw-cur { display: inline-block; width: .55em; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: currentColor; animation: twb .9s steps(1) infinite; }
 @keyframes twb { 50% { opacity: 0; } }
+
+/* ───────── SMARTPHONE (html.ph): pagina larga 720 px = metà desktop. Stessi blocchi del desktop;
+   quelli troppo larghi vanno uno sotto l'altro o vengono riproporzionati ───────── */
+.ph-only { display: none; }
+.ph body { width: 720px; }
+.ph .dsk { display: none !important; }
+.ph .ph-only { display: block; }
+.ph .hdr-bg { width: 720px; }
+.ph .hdr-lang { left: 591px; }
+.ph .burger { left: 656px; }
+.ph .menu { width: 720px; }
+.ph .menu .lp { display: none; }
+.ph .menu .rp { left: 0; transform: translateX(720px); }
+.ph .menu.open .rp { transform: none; }
+.ph .menu .mlogo { color: #000; }
+.ph .marquee { width: 720px; }
+.ph .home-ig { left: 682px; }
+.ph .i-wrap, .ph .i-stage { width: 720px !important; }
+.ph .i-tag { left: 24px !important; top: 500px !important; }
+/* home: video al centro */
+.ph .pg-vid { width: 720px !important; }
+.ph .pg-vid video { left: 185px !important; }
+/* progetti: lo slider mostra una card intera e l'inizio della successiva */
+.ph .pg-cards, .ph .pcards { width: 720px !important; }
+/* servizi: le righe restano identiche, riproporzionate */
+.ph .pg-srows { zoom: .62; width: 1161px; }
+.ph .srow { width: 1161px; }
+.ph .srow .ic { left: auto; right: 24px; }
+/* contatti: pannello dei pallini sopra, modulo sotto */
+.ph .pg-contact { width: 720px !important; height: 1330px !important; }
+.ph .cf-panel { left: 132px !important; }
+.ph .cf-form { top: 960px !important; zoom: .74; }
+.ph .slim-band { width: 672px !important; }
+.ph .pg-contact, .ph .pg-vid, .ph .pg-cards { overflow: hidden; }
+.ph .pg-srows { margin-top: 103px; }
