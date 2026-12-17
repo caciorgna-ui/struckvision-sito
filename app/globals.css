@@ -221,10 +221,10 @@ img { display: block; }
   .i-tag { left: var(--mx) !important; top: calc(var(--vh) / 2 + 40px) !important; }
 
   /* progetti (carosello) */
-  .mcards { display: flex; gap: var(--gut); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--mx); padding: 0 var(--mx) var(--sec); scrollbar-width: none; animation: mcin .6s cubic-bezier(.25,.46,.45,.94) .3s both; }
+  .mcards { display: flex; gap: var(--gut); overflow-x: auto; scroll-padding: 0 var(--mx); padding: 0 var(--mx) var(--sec); scrollbar-width: none; animation: mcin .6s cubic-bezier(.25,.46,.45,.94) .3s both; }
   .mcards::-webkit-scrollbar { display: none; }
   @keyframes mcin { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: none; } }
-  .mcard { flex: none; width: 78vw; max-width: 420px; scroll-snap-align: start; }
+  .mcard { flex: none; width: 78vw; max-width: 420px; }
   .mc-top { display: flex; justify-content: space-between; align-items: center; gap: var(--gut); margin: 0 0 var(--r); }
   .mc-svc { text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mc-box { width: 100%; aspect-ratio: 540 / 675; background: #333; overflow: hidden; }
@@ -389,18 +389,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
    24 px  frasi d'apertura e valori    72 px  titoli dei servizi                         */
 
 /* ───────── Ogni blocco si aggancia sotto l'header mentre scorri, così non resta tagliato tra due schermate ───────── */
-html { scroll-snap-type: y proximity; }
-.snap, .rule, .hero, .ring, .net, .pcards, .ftr, .srow:first-child, .scheda { scroll-snap-align: start; scroll-margin-top: 72px; }
-.ftr .rule, .menu .rule, .scheda .rule, .net .rule { scroll-snap-align: none; }
-.snap-0 { position: absolute; left: 0; top: 0; width: 1px; height: 1px; scroll-snap-align: start; }
+html { scroll-snap-type: none; } /* scorrimento libero, nessun aggancio */
+
+
+
 /* servizi: la riga di Events chiude sulla stessa linea del footer */
 .srow:last-child { border-bottom: none; }
 /* smartphone, home: prima schermata solo la GIF, seconda schermata lo schema centrato */
 .ph .pg-vid { height: var(--vh) !important; }
 .ph .pg-vid video { top: calc(var(--vh) / 2 - 219px) !important; }
-.ph .net-wrap { min-height: var(--vh); display: flex; align-items: center; justify-content: center; padding: 72px 0 28px; box-sizing: border-box; overflow: hidden; scroll-snap-align: start; }
+.ph .net-wrap { min-height: var(--vh); display: flex; align-items: center; justify-content: center; padding: 72px 0 28px; box-sizing: border-box; overflow: hidden; }
 .ph .net-wrap .net { scroll-snap-align: none; }
-.ph .pg-vid { scroll-snap-align: start; }
+
 /* smartphone, progetti: le card entrano una dopo l'altra da destra, come su struckvision.com
    (+200 px → 0, opacità 0 → 1, 0.7 s, 0.15 s tra una card e la successiva) */
 .ph .pcards .track { transform: none; opacity: 1; }

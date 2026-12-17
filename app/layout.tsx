@@ -14,5 +14,5 @@ if(ph)d.classList.add('ph');
 function z(){var w=window.innerWidth,s=ph?1:w/1440;document.body.style.zoom=s;d.style.setProperty('--vh',(window.innerHeight/s)+'px');d.style.setProperty('--z',s);}
 z();window.addEventListener('resize',z);})();`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (<html lang="en"><body><script dangerouslySetInnerHTML={{ __html: ZOOM }} /><div className="snap-0" />{children}<TouchHover /></body></html>);
+  return (<html lang="en"><body><script dangerouslySetInnerHTML={{ __html: ZOOM }} />{children}<TouchHover /></body></html>);
 }
