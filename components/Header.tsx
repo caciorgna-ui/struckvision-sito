@@ -23,8 +23,6 @@ export default function Header({ lang }: { lang: Lang }) {
       <div className="lp">
         <div className="ph" style={{ backgroundImage: "url(/img/032.jpg)" }} /><div className="sh" />
         <div className="abs m10 fade" style={{ left: 649, top: 24, color: "#fff" }}>© 2026</div>
-        <a className="abs m10 fade" style={{ left: 24, bottom: 31, color: "#fff" }} href="mailto:info@struckvision.com">info@struckvision.com</a>
-        <a className="abs m10 fade" style={{ left: 682, bottom: 31, color: "#fff" }} href="https://www.instagram.com/struckvision" target="_blank">IG</a>
       </div>
       <div className="rp">
         <div className="abs m10 mute fade" style={{ left: 24, top: 24 }}><div>Milano 45.4642° N, 9.1900° E</div><div style={{ marginTop: 2 }}>Civitanova Marche 43.3070° N, 13.7300° E</div></div>
