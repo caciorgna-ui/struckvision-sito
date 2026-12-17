@@ -19,7 +19,7 @@ function placeAll(names: string[]) {
     const p: P2 = [720 + 590 * Math.cos(best) - 12, 550 + 430 * Math.sin(best) - 12]; A[n] = p; B[n] = [p[0] + (k % 2 ? 14 : -14), p[1] + 12]; ang.push(best); });
   return { A, B };
 }
-const VW = 840, VH = 1560, VKX = 0.66, VKY = 1.15; // verticale: più compatto, sta in una schermata
+const VW = 840, VH = 1560, VKX = 0.56, VKY = 1.15; // verticale: più compatto, sta in una schermata
 type Box = { x: number; y: number; w: number; h: number; o: number };
 // curva cubic-bezier calcolata in JS: le posizioni si muovono a 60fps con transform, linee comprese
 function bez(css: string) {
@@ -77,16 +77,20 @@ export default function Network({ lang }: { lang: Lang }) {
   const R = (cx: number, cy: number): [number, number] => { const [X, Y] = R0(cx, cy); return [X + ox + DX, Y + oy + DY]; };
   const clampX = (l: number, w: number) => Math.max(12, Math.min(CW - w - 12, l));
   const S = (x: number, y: number, w: number, h: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + w / 2, y + h / 2); return [clampX(X - w / 2, w), Y - h / 2]; };
-  const Pp = (name: string, x: number, y: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + 12, y + 12); return [clampX(X - 12, 60 + name.length * 6.6), Y - 12]; };
+  // telefono: i progetti nella metà sinistra hanno l'etichetta specchiata (a sinistra della foto), così l'ingombro è uguale sui due lati
+  const LW = (n: string) => 36 + n.length * 6.6;
+  const mir = useMemo(() => { const m: Record<string, boolean> = {}; if (vert) PRJ_ORDER.forEach((n) => { const a = POS_A[n]; if (a) m[n] = R0(a[0] + 12, a[1] + 12)[0] + ox < CW / 2; }); return m; }, [vert, PRJ_ORDER, POS_A, ox]); // eslint-disable-line react-hooks/exhaustive-deps
+  const Pp = (name: string, x: number, y: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + 12, y + 12); const l = X - 12, w = LW(name);
+    return [mir[name] ? Math.max(12 + w, Math.min(CW - 36, l)) : Math.max(12, Math.min(CW - 36 - w, l)), Y - 12]; };
   // telefono: altezza ritagliata sui nodi, con sopra e sotto lo stesso margine che c'è ai lati
   if (vert) {
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     const box = () => { x0 = 1e9; x1 = -1e9; y0 = 1e9; y1 = -1e9; states.forEach((st) => {
       SVC_ORDER.forEach((n) => { if (!st[n]) return; const [l, t] = S(st[n][0], st[n][1], SVC_W[n], 30); add(l, t, SVC_W[n], 30); });
-      PRJ_ORDER.forEach((n) => { if (!st[n]) return; const [l, t] = Pp(n, st[n][0], st[n][1]); add(l, t, 60 + n.length * 6.6, 24); }); }); };
+      PRJ_ORDER.forEach((n) => { if (!st[n]) return; const [l, t] = Pp(n, st[n][0], st[n][1]); if (mir[n]) add(l - LW(n), t, 24 + LW(n), 24); else add(l, t, 24 + LW(n), 24); }); }); };
     const add = (l: number, t: number, w: number, h: number) => { x0 = Math.min(x0, l); x1 = Math.max(x1, l + w); y0 = Math.min(y0, t); y1 = Math.max(y1, t + h); };
     const states: Record<string, P2>[] = [{ ...IDLE_A, ...POS_A }, { ...IDLE_B, ...POS_B }]; // schema a riposo
-    box(); DX = ((CW - x1) - x0) / 2; box(); // centrato anche in orizzontale
+    box(); // il logo resta al centro: niente spostamento orizzontale
     const m = Math.max(24, Math.min(x0, CW - x1)); DY = m - y0; CH = Math.round(y1 - y0 + 2 * m);
   }
   const interact = hov || focus;
@@ -187,17 +191,17 @@ export default function Network({ lang }: { lang: Lang }) {
         onClick={() => { if (moved.current) return; if (focus === s.name && s.slug) { router.push(`/${lang}/services/${s.slug}`); return; } setDur([1000, EASE_NET]); setHov(null); setFocus(s.name); }}>
         <span style={{ opacity: s.dot ? 0 : 1, lineHeight: s.h === 34 ? "20px" : "16px" }}>{String(s.i + 1).padStart(2, "0")}&nbsp;&nbsp;{s.name}</span>
       </button>))}
-    {prj.map((q) => { const m = q.mode; const img = q.p?.net;
+    {prj.map((q) => { const m = q.mode; const img = q.p?.net; const mr = !!mir[q.name];
       const L = m === "hover" ? { ph: [-43, -43, 110, 8], nc: [73, -8], tt: 103, ty: -6, tg: 11 } : m === "focus" ? { ph: [-24, -24, 72, 5], nc: [54, 2], tt: 84, ty: 4, tg: 21 } : { ph: [0, 0, 24, 2.5], nc: [30, 2], tt: 60, ty: 4, tg: 21 };
       const tag = m === "hover" ? `${String(q.p?.services.length || 0).padStart(2, "0")} / 08` : (q.p?.services.join(" · ") || (lang === "it" ? "Servizi da definire" : "Services to be defined"));
       return (<Link key={q.name} href={`/${lang}/projects/${q.p?.slug}`} className="nd prj" ref={(e) => { els.current["p:" + q.name] = e; }} style={{ ...drg, zIndex: m === "hover" ? 6 : 4 }} onPointerDown={grab("p:" + q.name)} draggable={false}
         onClick={(e) => { e.preventDefault(); if (!moved.current) router.push(`/${lang}/projects/${q.p?.slug}`); }}
         onMouseEnter={() => enterHover("p", q.name)} onMouseLeave={leave}>
         <span className="ph" style={{ left: L.ph[0], top: L.ph[1], width: L.ph[2], height: L.ph[2], filter: `blur(${L.ph[3]}px)`, backgroundImage: img ? `url(${img})` : undefined }} />
-        <span className="nc" style={{ left: L.nc[0], top: L.nc[1] }} />
-        <span className="nm m11" style={{ left: L.nc[0] + 4, top: L.nc[1] + 2 }}>{q.p?.num}</span>
-        <span className="tt m11" style={{ left: L.tt, top: L.ty }}>{q.name}</span>
-        <span className="tg m11" style={{ left: L.tt, top: L.ty + 17, opacity: m === "idle" ? 0 : 1 }}>{tag}</span>
+        <span className="nc" style={{ left: mr ? 1 - L.nc[0] : L.nc[0], top: L.nc[1] }} />
+        <span className="nm m11" style={{ left: (mr ? 1 - L.nc[0] : L.nc[0]) + 4, top: L.nc[1] + 2 }}>{q.p?.num}</span>
+        <span className="tt m11" style={mr ? { left: "auto", right: L.tt, top: L.ty, textAlign: "right" } : { left: L.tt, top: L.ty }}>{q.name}</span>
+        <span className="tg m11" style={mr ? { left: "auto", right: L.tt, top: L.ty + 17, textAlign: "right", opacity: m === "idle" ? 0 : 1 } : { left: L.tt, top: L.ty + 17, opacity: m === "idle" ? 0 : 1 }}>{tag}</span>
       </Link>); })}
   </section>);
 }
