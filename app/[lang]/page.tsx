@@ -12,8 +12,6 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
     </div>
     <div className="net-wrap"><Network lang={lang} /></div>
     <Footer lang={lang} />
-    <a className="home-mail t14" href="mailto:info@struckvision.com">info@struckvision.com</a>
-    <a className="home-ig t14" href="https://www.instagram.com/struckvision" target="_blank">IG</a>
     <div style={{ height: 28 }} />
     <Marquee />
   </>);
