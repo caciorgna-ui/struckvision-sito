@@ -19,7 +19,7 @@ function placeAll(names: string[]) {
     const p: P2 = [720 + 590 * Math.cos(best) - 12, 550 + 430 * Math.sin(best) - 12]; A[n] = p; B[n] = [p[0] + (k % 2 ? 14 : -14), p[1] + 12]; ang.push(best); });
   return { A, B };
 }
-const VW = 840, VH = 1560, VKX = 0.72, VKY = 1.15; // verticale: più compatto, sta in una schermata
+const VW = 840, VH = 1560, VKX = 0.66, VKY = 1.15; // verticale: più compatto, sta in una schermata
 type Box = { x: number; y: number; w: number; h: number; o: number };
 // curva cubic-bezier calcolata in JS: le posizioni si muovono a 60fps con transform, linee comprese
 function bez(css: string) {
@@ -69,15 +69,26 @@ export default function Network({ lang }: { lang: Lang }) {
   }, [phase, hov, focus, dur]);
 
   // trasformazione orizzontale → verticale: stretto in larghezza, allungato in altezza, centrato
-  const CW = vert ? VW : 1440, CH = vert ? VH : 1100;
+  const CW = vert ? VW : 1440, CH0 = vert ? VH : 1100; let CH = CH0, DY = 0, DX = 0;
   // schema ruotato di 90°: ciò che su desktop è orizzontale qui si sviluppa in altezza
-  const R0 = (cx: number, cy: number): [number, number] => [CW / 2 + (cy - 550) * VKX, CH / 2 + (cx - 720) * VKY];
+  const R0 = (cx: number, cy: number): [number, number] => [CW / 2 + (cy - 550) * VKX, CH0 / 2 + (cx - 720) * VKY];
   // logo (hub) esattamente al centro dello schema verticale
-  const [ox, oy] = useMemo(() => { if (!vert) return [0, 0]; const h = HUB.idleA; const [X, Y] = R0(h[0] + h[2] / 2, h[1] + h[3] / 2); return [CW / 2 - X, CH / 2 - Y]; }, [vert, CW, CH]); // eslint-disable-line react-hooks/exhaustive-deps
-  const R = (cx: number, cy: number): [number, number] => { const [X, Y] = R0(cx, cy); return [X + ox, Y + oy]; };
+  const [ox, oy] = useMemo(() => { if (!vert) return [0, 0]; const h = HUB.idleA; const [X, Y] = R0(h[0] + h[2] / 2, h[1] + h[3] / 2); return [CW / 2 - X, CH0 / 2 - Y]; }, [vert, CW, CH0]); // eslint-disable-line react-hooks/exhaustive-deps
+  const R = (cx: number, cy: number): [number, number] => { const [X, Y] = R0(cx, cy); return [X + ox + DX, Y + oy + DY]; };
   const clampX = (l: number, w: number) => Math.max(12, Math.min(CW - w - 12, l));
   const S = (x: number, y: number, w: number, h: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + w / 2, y + h / 2); return [clampX(X - w / 2, w), Y - h / 2]; };
-  const Pp = (name: string, x: number, y: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + 12, y + 12); return [clampX(X - 12, 66 + name.length * 7.4), Y - 12]; };
+  const Pp = (name: string, x: number, y: number): [number, number] => { if (!vert) return [x, y]; const [X, Y] = R(x + 12, y + 12); return [clampX(X - 12, 60 + name.length * 6.6), Y - 12]; };
+  // telefono: altezza ritagliata sui nodi, con sopra e sotto lo stesso margine che c'è ai lati
+  if (vert) {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    const box = () => { x0 = 1e9; x1 = -1e9; y0 = 1e9; y1 = -1e9; states.forEach((st) => {
+      SVC_ORDER.forEach((n) => { if (!st[n]) return; const [l, t] = S(st[n][0], st[n][1], SVC_W[n], 30); add(l, t, SVC_W[n], 30); });
+      PRJ_ORDER.forEach((n) => { if (!st[n]) return; const [l, t] = Pp(n, st[n][0], st[n][1]); add(l, t, 60 + n.length * 6.6, 24); }); }); };
+    const add = (l: number, t: number, w: number, h: number) => { x0 = Math.min(x0, l); x1 = Math.max(x1, l + w); y0 = Math.min(y0, t); y1 = Math.max(y1, t + h); };
+    const states: Record<string, P2>[] = [{ ...IDLE_A, ...POS_A }, { ...IDLE_B, ...POS_B }]; // schema a riposo
+    box(); DX = ((CW - x1) - x0) / 2; box(); // centrato anche in orizzontale
+    const m = Math.max(24, Math.min(x0, CW - x1)); DY = m - y0; CH = Math.round(y1 - y0 + 2 * m);
+  }
   const interact = hov || focus;
   const base = phase === "idleB" && !interact ? { ...IDLE_B, ...POS_B } : { ...IDLE_A, ...POS_A };
   const hubBox0 = focus ? HUB.step2 : interact ? HUB.step2 : phase === "step0" ? HUB.step0 : phase === "step1" ? HUB.step1 : phase === "step2" ? HUB.step2 : phase === "idleB" ? HUB.idleB : HUB.idleA;
