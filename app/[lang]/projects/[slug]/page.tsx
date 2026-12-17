@@ -68,7 +68,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
       <div className="abs t14" style={{ left: 0, top: 14, width: W, textAlign: "center" }}>{x.year === "—" ? "" : x.year}</div>
       <div className="abs t14" style={{ left: 336, top: 14, width: 336, textAlign: "right" }}>{p.services.join(", ")}</div>
     </Rule>
-    <div style={{ position: "relative", height: 460, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 0, width: 1440, height: 900, zoom: 0.5 }}>
+    <div style={{ position: "relative", height: 600, overflow: "hidden" }}><div style={{ position: "absolute", left: -240, top: -60, width: 1440, height: 900, zoom: 0.75 }}>{/* anello +50% rispetto a prima, centrato */}
       <section className="ring" style={{ top: 0 }}>{ring.length > 0 && <Ring imgs={ring} />}</section></div></div>
   </div>
   <div className="dsk" style={{ position: "relative", width: 1440, height: 4307 }}>
