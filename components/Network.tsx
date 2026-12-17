@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useSite } from "./SiteData";
 import { SVC_ORDER, SVC_W, IDLE_A, IDLE_B, STEP1, HUB, FOCUS_RING, FOCUS_CENTER, FOCUS_PROJ } from "@/lib/net";
 import { T, type Lang } from "@/lib/i18n";
@@ -19,7 +19,15 @@ function placeAll(names: string[]) {
     const p: P2 = [720 + 590 * Math.cos(best) - 12, 550 + 430 * Math.sin(best) - 12]; A[n] = p; B[n] = [p[0] + (k % 2 ? 14 : -14), p[1] + 12]; ang.push(best); });
   return { A, B };
 }
-const VW = 840, VH = 1950, VKX = 0.72, VKY = 1.5; // verticale: +30% in altezza rispetto alla prima versione
+const VW = 840, VH = 1560, VKX = 0.72, VKY = 1.15; // verticale: più compatto, sta in una schermata
+type Box = { x: number; y: number; w: number; h: number; o: number };
+// curva cubic-bezier calcolata in JS: le posizioni si muovono a 60fps con transform, linee comprese
+function bez(css: string) {
+  const m = css.match(/cubic-bezier\(([^)]+)\)/); const [x1, y1, x2, y2] = m ? m[1].split(",").map(Number) : [0.42, 0, 0.58, 1];
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const X = (t: number) => ((ax * t + bx) * t + cx) * t, Y = (t: number) => ((ay * t + by) * t + cy) * t, dX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x: number) => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const d = dX(t); const e = X(t) - x; if (Math.abs(e) < 1e-5 || !d) break; t -= e / d; } return Y(Math.max(0, Math.min(1, t))); };
+}
 const EASE_STEP = "cubic-bezier(.25,.46,.45,.94)", EASE_NET = "cubic-bezier(.16,1,.3,1)", EASE_IDLE = "ease-in-out";
 
 export default function Network({ lang }: { lang: Lang }) {
@@ -29,6 +37,9 @@ export default function Network({ lang }: { lang: Lang }) {
   const [hov, setHov] = useState<{ t: "s" | "p"; k: string } | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [dur, setDur] = useState<[number, string]>([0, EASE_STEP]);
+  const els = useRef<Record<string, HTMLElement | null>>({}), lineEls = useRef<(SVGLineElement | null)[]>([]);
+  const anim = useRef<Record<string, { from: Box; to: Box; cur: Box; t0: number; d: number; e: (t: number) => number }>>({});
+  const raf = useRef(0), moved = useRef(false), dragPos = useRef<Record<string, [number, number]>>({});
   // schermo verticale (telefono/tablet): stesso schema, sviluppato in altezza
   const [vert, setVert] = useState(false);
   useEffect(() => { const f = () => setVert(Math.min(screen.width, screen.height) < 1024 && window.innerHeight > window.innerWidth); f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
@@ -102,7 +113,7 @@ export default function Network({ lang }: { lang: Lang }) {
     return { name, i, x, y, op, mode, p };
   });
   const hubC = R(hubBox0[0] + hubBox0[2] / 2, hubBox0[1] + hubBox0[3] / 2);
-  const hubBox = vert ? [hubC[0] - hubBox0[2] / 2, hubC[1] - hubBox0[3] / 2, hubBox0[2], hubBox0[3]] : hubBox0;
+  const hubBox = vert ? [hubC[0] - hubBox0[2] * 0.6, hubC[1] - hubBox0[3] * 0.6, hubBox0[2] * 1.2, hubBox0[3] * 1.2] : hubBox0; // logo +20% su telefono
   const center = (n: string) => { const s = svc.find((q) => q.name === n); if (s) return [s.x + s.w / 2, s.y + s.h / 2]; const p = prj.find((q) => q.name === n)!; return [p.x + 12, p.y + 12]; };
   const linkState = (l: { p: string; s: string }) => {
     if (phase === "step0" || phase === "step1") return [0, false];
@@ -111,6 +122,40 @@ export default function Network({ lang }: { lang: Lang }) {
     if (hov?.t === "p") return hov.k === l.p ? [1, true] : [0.04, false];
     return [0.1, false];
   };
+  // destinazioni di ogni elemento; il motore le raggiunge con la curva della fase corrente
+  const targets: Record<string, Box> = { hub: { x: hubBox[0], y: hubBox[1], w: hubBox[2], h: hubBox[3], o: focus ? 0 : 1 } };
+  svc.forEach((q) => { targets["s:" + q.name] = { x: q.x, y: q.y, w: q.w, h: q.h, o: q.op }; });
+  prj.forEach((q) => { targets["p:" + q.name] = { x: q.x, y: q.y, w: 24, h: 24, o: q.op }; });
+  const apply = () => {
+    const now = performance.now(); let busy = false; const A = anim.current;
+    for (const k in A) { const a = A[k]; const t = a.d ? Math.min(1, (now - a.t0) / a.d) : 1; if (t < 1) busy = true; const f = a.e(t);
+      const c = a.cur; c.x = a.from.x + (a.to.x - a.from.x) * f; c.y = a.from.y + (a.to.y - a.from.y) * f; c.w = a.from.w + (a.to.w - a.from.w) * f; c.h = a.from.h + (a.to.h - a.from.h) * f; c.o = a.from.o + (a.to.o - a.from.o) * f;
+      const el = els.current[k]; if (!el) continue; el.style.transform = `translate3d(${c.x}px,${c.y}px,0)`; el.style.opacity = String(c.o);
+      if (k[0] !== "p") { el.style.width = c.w + "px"; el.style.height = c.h + "px"; } }
+    links.forEach((l, i) => { const ln = lineEls.current[i], p = A["p:" + l.p]?.cur, q = A["s:" + l.s]?.cur; if (!ln || !p || !q) return;
+      ln.setAttribute("x1", String(p.x + 12)); ln.setAttribute("y1", String(p.y + 12)); ln.setAttribute("x2", String(q.x + q.w / 2)); ln.setAttribute("y2", String(q.y + q.h / 2)); });
+    raf.current = busy ? requestAnimationFrame(apply) : 0;
+  };
+  const kick = () => { if (!raf.current) raf.current = requestAnimationFrame(apply); };
+  useLayoutEffect(() => {
+    const now = performance.now(), e = bez(dur[1]); const A = anim.current;
+    for (const k in targets) { let T = targets[k]; const dp = dragPos.current[k]; if (dp && !focus) T = { ...T, x: dp[0], y: dp[1] };
+      const a = A[k]; if (!a) { A[k] = { from: { ...T }, to: { ...T }, cur: { ...T }, t0: now, d: 0, e }; continue; }
+      if (a.to.x !== T.x || a.to.y !== T.y || a.to.w !== T.w || a.to.h !== T.h || a.to.o !== T.o) { a.from = { ...a.cur }; a.to = { ...T }; a.t0 = now; a.d = dur[0]; a.e = e; } }
+    if (raf.current) cancelAnimationFrame(raf.current); raf.current = 0; apply();
+  });
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  // telefono: si trascina un nodo col dito per spostarlo; un tocco senza trascinare apre la pagina
+  const grab = (k: string) => (ev: React.PointerEvent) => {
+    if (!vert) return; const sec = ref.current!, sc = sec.getBoundingClientRect().width / CW; const a = anim.current[k]; if (!a) return;
+    const sx = ev.clientX, sy = ev.clientY, ox0 = a.cur.x, oy0 = a.cur.y; moved.current = false;
+    const mv = (e: PointerEvent) => { const dx = (e.clientX - sx) / sc, dy = (e.clientY - sy) / sc; if (!moved.current && Math.hypot(dx, dy) < 8) return; moved.current = true;
+      const nx = Math.max(0, Math.min(CW - a.cur.w, ox0 + dx)), ny = Math.max(0, Math.min(CH - a.cur.h, oy0 + dy)); dragPos.current[k] = [nx, ny];
+      a.from = { ...a.cur, x: nx, y: ny }; a.to = { ...a.to, x: nx, y: ny }; a.cur.x = nx; a.cur.y = ny; a.d = 0; kick(); };
+    const up = () => { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); setTimeout(() => { moved.current = false; }, 50); };
+    window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+  };
+  const drg = vert ? { touchAction: "none" as const } : {};
   const vars = { ["--d" as string]: `${dur[0]}ms`, ["--e" as string]: dur[1] } as React.CSSProperties;
   const enterHover = (t: "s" | "p", k: string) => { if (focus || phase.startsWith("step")) return; setDur([450, EASE_NET]); setHov({ t, k }); };
   const leave = () => { if (focus) return; setDur([450, EASE_NET]); setHov(null); };
@@ -121,20 +166,21 @@ export default function Network({ lang }: { lang: Lang }) {
       {vert ? Array.from({ length: 5 * 10 }).map((_, i) => <circle key={i} cx={24 + (i % 5) * ((CW - 48) / 4)} cy={40 + Math.floor(i / 5) * ((CH - 80) / 9)} r={2} fill="#bfbfbf" />)
         : Array.from({ length: 63 }).map((_, i) => <circle key={i} cx={24 + (i % 9) * 174} cy={40 + Math.floor(i / 9) * 170} r={2} fill="#bfbfbf" />)}
       {links.map((l, i) => { const [a, b] = [center(l.p), center(l.s)]; const [o, y] = linkState(l) as [number, boolean];
-        return <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={y ? "#ddff00" : "#000"} strokeWidth={1} strokeOpacity={o} />; })}
+        void a; void b; return <line key={i} ref={(e) => { lineEls.current[i] = e; }} stroke={y ? "#ddff00" : "#000"} strokeWidth={1} strokeOpacity={o} />; })}
     </svg>
-    <div className="hub" style={{ left: hubBox[0], top: hubBox[1], width: hubBox[2], height: hubBox[3], opacity: focus ? 0 : 1 }}><img src="/smart-logo.svg" alt="" /></div>
+    <div className="hub" ref={(e) => { els.current.hub = e; }}><img src="/smart-logo.svg" alt="" /></div>
     {focus && <button className="reset" onClick={() => { setDur([1000, EASE_NET]); setFocus(null); setHov(null); }}>{T[lang].reset}</button>}
     {svc.map((s) => (
-      <button key={s.name} className={`nd svc m11 ${s.on ? "on" : ""} ${s.dot ? "dot" : ""}`} style={{ left: s.x, top: s.y, width: s.w, height: s.h, opacity: s.op }}
+      <button key={s.name} className={`nd svc m11 ${s.on ? "on" : ""} ${s.dot ? "dot" : ""}`} ref={(e) => { els.current["s:" + s.name] = e; }} style={drg} onPointerDown={grab("s:" + s.name)}
         onMouseEnter={() => enterHover("s", s.name)} onMouseLeave={leave}
-        onClick={() => { if (focus === s.name && s.slug) { router.push(`/${lang}/services/${s.slug}`); return; } setDur([1000, EASE_NET]); setHov(null); setFocus(s.name); }}>
+        onClick={() => { if (moved.current) return; if (focus === s.name && s.slug) { router.push(`/${lang}/services/${s.slug}`); return; } setDur([1000, EASE_NET]); setHov(null); setFocus(s.name); }}>
         <span style={{ opacity: s.dot ? 0 : 1, lineHeight: s.h === 34 ? "20px" : "16px" }}>{String(s.i + 1).padStart(2, "0")}&nbsp;&nbsp;{s.name}</span>
       </button>))}
     {prj.map((q) => { const m = q.mode; const img = q.p?.net;
       const L = m === "hover" ? { ph: [-43, -43, 110, 8], nc: [73, -8], tt: 103, ty: -6, tg: 11 } : m === "focus" ? { ph: [-24, -24, 72, 5], nc: [54, 2], tt: 84, ty: 4, tg: 21 } : { ph: [0, 0, 24, 2.5], nc: [30, 2], tt: 60, ty: 4, tg: 21 };
       const tag = m === "hover" ? `${String(q.p?.services.length || 0).padStart(2, "0")} / 08` : (q.p?.services.join(" · ") || (lang === "it" ? "Servizi da definire" : "Services to be defined"));
-      return (<Link key={q.name} href={`/${lang}/projects/${q.p?.slug}`} className="nd prj" style={{ left: q.x, top: q.y, opacity: q.op, zIndex: m === "hover" ? 6 : 4 }}
+      return (<Link key={q.name} href={`/${lang}/projects/${q.p?.slug}`} className="nd prj" ref={(e) => { els.current["p:" + q.name] = e; }} style={{ ...drg, zIndex: m === "hover" ? 6 : 4 }} onPointerDown={grab("p:" + q.name)} draggable={false}
+        onClick={(e) => { e.preventDefault(); if (!moved.current) router.push(`/${lang}/projects/${q.p?.slug}`); }}
         onMouseEnter={() => enterHover("p", q.name)} onMouseLeave={leave}>
         <span className="ph" style={{ left: L.ph[0], top: L.ph[1], width: L.ph[2], height: L.ph[2], filter: `blur(${L.ph[3]}px)`, backgroundImage: img ? `url(${img})` : undefined }} />
         <span className="nc" style={{ left: L.nc[0], top: L.nc[1] }} />
