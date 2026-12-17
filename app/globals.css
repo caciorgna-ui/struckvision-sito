@@ -421,7 +421,7 @@ html { scroll-snap-type: y proximity; }
 .ph .pg-contact { height: 1000px !important; }
 .ph .cf-panel { left: 18px !important; top: 72px !important; width: 675px !important; height: 260px !important; }
 .ph .cf-form { top: 436px !important; zoom: .74; }
-.ph .menu .rp > .abs:first-child { top: 80px !important; } /* coordinate sotto il logo, non sovrapposte */
+.ph .menu .rp > .abs:first-child { display: none !important; } /* menu smartphone senza coordinate */
 /* pannello di gestione (/admin): nessuna regola del sito */
 html.studio { scroll-snap-type: none; }
 html.studio body { width: auto; zoom: 1 !important; overflow: auto; }
