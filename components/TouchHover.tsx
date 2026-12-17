@@ -4,6 +4,7 @@ import { useEffect } from "react";
 // sull'elemento più vicino al centro dello schermo mentre si scorre — uno alla volta, come col mouse.
 export default function TouchHover() {
   useEffect(() => {
+    return; // disattivato: niente legato allo scorrimento
     if (!window.matchMedia("(hover: none)").matches) return;
     document.documentElement.classList.add("touch");
     let raf = 0;

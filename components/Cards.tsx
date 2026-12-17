@@ -8,8 +8,7 @@ export { CARDS } from "@/lib/cards";
 export default function Cards({ lang }: { lang: Lang }) {
   const sc = useRef<HTMLDivElement>(null), tr = useRef<HTMLDivElement>(null);
   useEffect(() => { const t = setTimeout(() => tr.current?.classList.add("in"), 800);
-    const el = sc.current!; const w = (e: WheelEvent) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { const max = el.scrollWidth - el.clientWidth; const n = el.scrollLeft + e.deltaY; if ((n > 0 && n < max) || (el.scrollLeft > 0 && e.deltaY < 0) || (el.scrollLeft < max && e.deltaY > 0)) { el.scrollLeft = n; e.preventDefault(); } } };
-    el.addEventListener("wheel", w, { passive: false }); return () => { clearTimeout(t); el.removeEventListener("wheel", w); }; }, []);
+    return () => clearTimeout(t); }, []);
   const { projects: list } = useSite(); // solo i progetti pubblicati, nell'ordine del pannello
   return (<div className="pcards" ref={sc}><div className="track" ref={tr} style={{ width: 48 + list.length * 552 }}>
     {list.map((p, i) => { const slug = p.slug, c = p.card;
