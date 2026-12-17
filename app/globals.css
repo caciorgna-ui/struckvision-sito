@@ -398,7 +398,7 @@ html { scroll-snap-type: none; } /* scorrimento libero, nessun aggancio */
 /* smartphone, home: prima schermata solo la GIF, seconda schermata lo schema centrato */
 .ph .pg-vid { height: var(--vh) !important; }
 .ph .pg-vid video { top: calc(var(--vh) / 2 - 219px) !important; }
-.ph .net-wrap { min-height: var(--vh); display: flex; align-items: center; justify-content: center; padding: 72px 0 28px; box-sizing: border-box; overflow: hidden; }
+.ph .net-wrap { display: flex; align-items: center; justify-content: center; padding: 72px 0 0; box-sizing: border-box; overflow: hidden; }
 .ph .net-wrap .net { scroll-snap-align: none; }
 
 /* smartphone, progetti: le card entrano una dopo l'altra da destra, come su struckvision.com
