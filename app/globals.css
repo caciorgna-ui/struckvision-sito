@@ -103,7 +103,7 @@ img { display: block; }
 /* network */
 .net { position: relative; width: 1440px; height: 1100px; overflow: hidden; }
 .net svg { position: absolute; left: 0; top: 0; }
-.net .nd { position: absolute; transition: left var(--d) var(--e), top var(--d) var(--e), width var(--d) var(--e), height var(--d) var(--e), opacity var(--d) var(--e), background .45s; }
+.net .nd { position: absolute; left: 0; top: 0; will-change: transform; transition: background .45s; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .net .svc { background: var(--g1); padding: 7px 10px; white-space: nowrap; overflow: hidden; height: 30px; z-index: 3; }
 .net .svc.on { background: var(--acc); }
 .net .svc.dot { padding: 0; border-radius: 0; }
@@ -114,7 +114,7 @@ img { display: block; }
 .net .prj .tt { position: absolute; left: 60px; top: 4px; white-space: nowrap; transition: all var(--d) var(--e); }
 .net .prj .tg { position: absolute; left: 60px; top: 21px; white-space: nowrap; color: var(--mute); opacity: 0; transition: all var(--d) var(--e); }
 .net line { transition: stroke-opacity var(--d) var(--e), stroke .45s; }
-.net .hub { position: absolute; z-index: 2; transition: all var(--d) var(--e); }
+.net .hub { position: absolute; left: 0; top: 0; z-index: 2; will-change: transform; }
 .net .hub img { width: 100%; height: 100%; display: block; }
 .net .reset { position: absolute; left: 24px; top: 24px; font-weight: 500; font-size: 13px; line-height: 16px; z-index: 5; transition: opacity .4s; }
 
