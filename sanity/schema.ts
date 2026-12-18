@@ -33,6 +33,12 @@ export const project = defineType({
     img("miniatura", "Foto nello schema in home", "Facoltativa: se vuota usa la foto della card"),
     img("hero", "Foto grande in apertura", "Compare velata, sotto la griglia di pallini"),
     defineField({ name: "foto", title: "Foto del progetto (01–05)", type: "array", group: "foto", of: [defineArrayMember({ type: "image", options: { hotspot: true } })], validation: (r) => r.max(5) }),
+    defineField({ name: "video", title: "Video del progetto", type: "array", group: "foto", validation: (r) => r.max(5),
+      description: "Facoltativi. Ogni video prende il posto della foto nella cella scelta (01–05). Formato MP4, consigliato 16:9 per 01–02 e verticale per 03–05, meglio sotto i 20 MB.",
+      of: [defineArrayMember({ type: "object", name: "videoCella", fields: [
+        defineField({ name: "cella", title: "Cella", type: "number", options: { list: [1, 2, 3, 4, 5].map((n) => ({ title: `0${n}`, value: n })), layout: "radio", direction: "horizontal" }, validation: (r) => r.required() }),
+        defineField({ name: "file", title: "File video", type: "file", options: { accept: "video/mp4,video/webm,video/quicktime" }, validation: (r) => r.required() }),
+      ], preview: { select: { cella: "cella", name: "file.asset.originalFilename" }, prepare: ({ cella, name }) => ({ title: `Cella 0${cella || "?"}`, subtitle: name || "nessun file" }) } })] }),
     img("texture", "Texture (blocco citazione)"),
     defineField({ name: "anello", title: "Anello di foto (fino a 11)", type: "array", group: "foto", of: [defineArrayMember({ type: "image" })], validation: (r) => r.max(11) }),
   ].map((f) => ("group" in f ? f : { ...f, group: ["copertina", "miniatura", "hero", "texture"].includes(f.name) ? "foto" : "testi" })),

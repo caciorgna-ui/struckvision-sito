@@ -17,6 +17,10 @@ export default function VMedia({ src, blur }: { src: string; blur?: boolean }) {
     cell.addEventListener("mouseenter", en); cell.addEventListener("mouseleave", lv); cell.addEventListener("click", tap);
     return () => { io.disconnect(); v.removeEventListener("timeupdate", sync); cell.removeEventListener("mouseenter", en); cell.removeEventListener("mouseleave", lv); cell.removeEventListener("click", tap); };
   }, []);
+  // Video caricato dal pannello (indirizzo completo): niente versione hover né poster
+  if (/^https?:\/\//.test(src)) return (<div ref={ref} className={"vm" + (blur ? " vm-blur" : "")}>
+    <video className="b" src={src} muted loop playsInline preload="metadata" />
+  </div>);
   const base = `/video/impresoft/${src}`;
   return (<div ref={ref} className={"vm" + (blur ? " vm-blur" : "")}>
     <video className="b" src={`${base}.mp4`} poster={`/video/impresoft/${src.includes("/") ? src.split("/")[0] + "/p/" + src.split("/")[1] : "p/" + src}.jpg`} muted loop playsInline preload="none" />

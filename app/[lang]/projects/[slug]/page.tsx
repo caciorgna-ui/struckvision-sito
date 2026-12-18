@@ -22,7 +22,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
   const x = p[lang], t = T[lang]; const m = p.main; const ring = p.ring.filter(Boolean) as string[];
   const labels: [number, number, string, string, number][] = [[198, 50, t.client, x.client, 300], [1068, 206, t.services_, x.services, 330], [24, 674, t.year, x.year, 300], [894, 674, t.location, x.location, 300]];
   const FP = 1207;
-  const V = VIDS[p.slug]; const vc = (i: number) => V?.c[i];
+  const V = VIDS[p.slug]; const vc = (i: number) => V?.c[i] || p.vids?.[i] || undefined;  // prima i video di Impresoft, poi quelli caricati nel pannello
   if (V && ring.length === 0) ring.push(...V.ring);
   const endD = 3847;
   const heroEl = (style?: React.CSSProperties) => (<section className="hero" style={style}>

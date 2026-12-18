@@ -9,7 +9,7 @@ import { projectId, dataset, apiVersion } from "@/sanity/env";
 import type { Lang } from "./i18n";
 
 // Tutti i contenuti del sito: dal pannello Sanity (struckvision.com/admin) se ci sono, altrimenti dai dati di partenza
-export type SiteProject = Project & { card: { img: string | null; size: string; pos: string; svc: string }; net: string | null };
+export type SiteProject = Project & { card: { img: string | null; size: string; pos: string; svc: string }; net: string | null; vids?: (string | null)[] };
 export type Site = {
   projects: SiteProject[]; services: Service[];
   about: Record<Lang, Record<string, string>>; aboutImgs: string[];
@@ -33,7 +33,7 @@ const Q = `{
   "projects": *[_type=="project" && pubblicato != false] | order(coalesce(ordine, 999) asc, _createdAt asc){
     title, "slug": slug.current, servizi, cliente, anno, luogo, sottotitolo, descrizione, citazione, didascalia, testoCliente,
     "cop": copertina{ "url": asset->url, hotspot }, "mini": miniatura.asset->url, "hero": hero.asset->url,
-    "foto": foto[].asset->url, "tex": texture.asset->url, "anello": anello[].asset->url },
+    "foto": foto[].asset->url, "tex": texture.asset->url, "anello": anello[].asset->url, "video": video[]{ cella, "url": file.asset->url } },
   "services": *[_type=="service"] | order(coalesce(ordine, 999) asc){ title, "slug": slug.current, descrizione,
     "clienti": clienti[]{ "name": progetto->title, "pub": progetto->pubblicato, "img": foto.asset->url } },
   "about": *[_id=="about"][0]{ statement, studio, method, locations, "f1": foto1.asset->url, "f2": foto2.asset->url },
@@ -55,7 +55,9 @@ export const getSite = cache(async (): Promise<Site> => {
         location: p.luogo || "—", year: p.anno || "—", num, quote: t(p.citazione, l), reality: t(p.testoCliente, l), sideSub: t(p.didascalia, l) });
       const hs = p.cop?.hotspot;
       const L = LOCAL[p.slug as string];  // immagini del sito per progetti senza foto nel pannello
-      return { slug: p.slug, name: p.title, num, services, hero: im(p.hero) || L?.hero || null, main: (p.foto || []).map((u: string) => im(u)), tex: im(p.tex, 1400), ring: (p.anello || []).map((u: string) => im(u, 400)),
+      const vids: (string | null)[] = [null, null, null, null, null];  // video caricati nel pannello: uno per cella 01–05
+      for (const v of p.video || []) if (v?.url && v.cella >= 1 && v.cella <= 5) vids[v.cella - 1] = v.url;
+      return { slug: p.slug, name: p.title, vids, num, services, hero: im(p.hero) || L?.hero || null, main: (p.foto || []).map((u: string) => im(u)), tex: im(p.tex, 1400), ring: (p.anello || []).map((u: string) => im(u, 400)),
         en: txt("en"), it: txt("it"),
         card: { img: im(p.cop?.url, 1200) || L?.cop || null, size: "cover", pos: hs ? `${hs.x * 100}% ${hs.y * 100}%` : "50% 50%", svc: svcLabel(services) },
         net: im(p.mini || p.cop?.url, 160) || L?.mini || null };
