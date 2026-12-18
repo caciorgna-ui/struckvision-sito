@@ -13,7 +13,7 @@ const Cell = ({ n, x, y, w, h, src, lx, v }: { n: string; x: number; y: number; 
   <div className="cell" style={{ left: x, top: y, width: w, height: h }}>{v ? <VMedia src={v} /> : src && <div className="img" style={{ backgroundImage: `url(${src})` }} />}</div></>);
 // Impresoft: stesse posizioni delle foto, con le animazioni (16:9 nelle celle larghe, 3:4 in quelle alte)
 const VIDS: Record<string, { c: string[]; q: string; ring: string[] }> = {
-  impresoft: { c: ["w/13", "w/04", "02", "08", "06"], q: "w/16",
+  impresoft: { c: ["w/13", "w/04", "02", "08", "06"], q: "w/07",  // fondo scuro: il testo bianco si legge meglio
     ring: ["01", "03", "05", "09", "10", "12", "15", "17", "19"].map((n) => `/video/impresoft/p/${n}.jpg`).concat(["w/p/11", "w/p/14"].map((n) => `/video/impresoft/${n}.jpg`)) },
 };
 export default async function ProjectPage({ params }: { params: Promise<{ lang: Lang; slug: string }> }) {
