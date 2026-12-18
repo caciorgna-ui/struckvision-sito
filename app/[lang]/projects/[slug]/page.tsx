@@ -36,7 +36,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
   const hero = heroEl();
   const mrows = [[t.kClient, x.client], [t.kSub, x.subtitle], [t.kSvc, x.services], [t.kDesc, x.desc.toUpperCase()], [t.kLoc, x.location]];
   return (<>
-  <div className="ph-only" style={{ width: 720 }}>
+  <div className="ph-only pj" style={{ width: 720 }}>
     {/* Hero: stesso blocco del desktop, riproporzionato a metà */}
     <div style={{ position: "relative", height: 502, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: 144, zoom: 0.5 }}>{heroEl({ top: 0 })}</div></div>
     <div>
