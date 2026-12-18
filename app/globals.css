@@ -77,8 +77,10 @@ img { display: block; }
 /* projects slider */
 .pcards { position: absolute; left: 0; top: 93px; width: 1440px; height: 733px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .pcards::-webkit-scrollbar { display: none; }
-.pcards .track { position: relative; width: 7764px; height: 733px; transform: translateX(200px); opacity: 0; transition: transform .6s var(--ease), opacity .6s var(--ease); }
-.pcards .track.in { transform: none; opacity: 1; }
+.pcards .track { position: relative; width: 7764px; height: 733px; }
+/* entrata come su struckvision.com: ogni card arriva da destra (200px) con dissolvenza, una ogni 150 ms, easeOutQuart 0.7 s */
+.pcard { opacity: 0; transform: translateX(200px); transition: transform .7s cubic-bezier(.165,.84,.44,1), opacity .7s cubic-bezier(.165,.84,.44,1); transition-delay: calc(var(--i, 0) * 150ms); }
+.pcards .track.in .pcard { opacity: 1; transform: none; }
 .pcard { position: absolute; top: 0; width: 540px; height: 733px; }
 .pcard .box { position: absolute; left: 0; top: 32px; width: 540px; height: 675px; background: #000; overflow: hidden; }
 .pcard .im { position: absolute; left: 0; top: 0; width: 540px; height: 675px; background-color: #333; background-repeat: no-repeat; filter: grayscale(1); transition: all .4s var(--ease-card); }
@@ -403,9 +405,6 @@ html { scroll-snap-type: none; } /* scorrimento libero, nessun aggancio */
 
 /* smartphone, progetti: le card entrano una dopo l'altra da destra, come su struckvision.com
    (+200 px → 0, opacità 0 → 1, 0.7 s, 0.15 s tra una card e la successiva) */
-.ph .pcards .track { transform: none; opacity: 1; }
-.ph .pcard { opacity: 0; transform: translateX(200px); transition: transform .7s cubic-bezier(0,0,.2,1), opacity .7s cubic-bezier(0,0,.2,1); transition-delay: calc(min(var(--i, 0), 4) * 150ms); }
-.ph .pcards .track.in .pcard { opacity: 1; transform: none; }
 /* smartphone, servizi: righe più grandi, la prima schermata arriva fino a Social Media (5 righe tra header e barra gialla) */
 .ph .pg-srows { zoom: .8; width: 900px; margin-top: 26px; }
 .ph .srow { width: 900px; }
@@ -437,3 +436,23 @@ html.studio body { width: auto; zoom: 1 !important; overflow: auto; }
 .vm.on video.h { opacity: 1; }
 .vm-blur { inset: -40px; }
 .vm-blur video { filter: blur(24px) grayscale(1); transform: scale(1.1); }
+
+/* Smartphone: header +20% */
+.ph .hdr-bg { height: 86px; }
+.ph .hdr-logo { top: 31px; font-size: 16.8px; line-height: 24px; }
+.ph .hdr-lang { left: 560px; top: 31px; font-size: 16.8px; line-height: 24px; gap: 12px; }
+.ph .burger { left: 648px; top: 31px; width: 48px; height: 29px; }
+.ph .burger i { width: 48px; }
+.ph .burger i:first-child { top: 10px !important; } .ph .burger i:last-child { top: 18px !important; }
+.ph .menu .mlogo { top: 31px; font-size: 16.8px; line-height: 24px; }
+.ph .menu .close { left: 667px; top: 31px; transform: scale(1.2); transform-origin: 0 0; }
+/* Smartphone: voci del menu +20% */
+.ph .menu .links { zoom: 1.2; left: 20px; width: 560px; }
+.ph .menu .links .rule { width: 560px !important; }
+/* Smartphone: claim del loader, la prima parte a sinistra e la seconda a destra */
+.ph .i-tag { left: 24px !important; width: 672px; }
+.ph .i-tag .g1 { display: block; }
+.ph .i-tag .g2 { display: block; text-align: right; margin-top: 4px; }
+/* Smartphone: nelle pagine progetto i testi in Neue Montreal -20% */
+.ph .pj .t13, .ph .pj .t13m { font-size: 11.2px; line-height: 14.4px; }
+.ph .pj .t14 { font-size: 11.2px; line-height: 16px; }
