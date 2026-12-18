@@ -46,7 +46,7 @@ export default function Intro() {
       <div className="abs i-coords" style={{ left: 121, top: 438, fontFamily: "Suisse Mono, monospace", fontSize: 10, lineHeight: "12.5px", color: "#fff", opacity: coOn ? 1 : 0, transform: `translateY(${coOn ? 0 : -10}px)`, transition: tr, whiteSpace: "pre" }}>
         <div>{a.txt}{cur1 && <span className="tw-cur" />}</div><div style={{ marginTop: 3 }}>{b.txt}{cur2 && <span className="tw-cur" />}</div></div>
       <div className="abs i-tag" style={{ left: 1150, top: 440, color: "#ddff00", whiteSpace: "pre", opacity: end ? 0 : 1, transform: `translateY(${end ? -10 : 0}px)`, transition: tr }}>
-        {g1.txt}{g1.done ? " " : ""}{g2.txt}{curG && <span className="tw-cur" />}
+        <span className="g1">{g1.txt}{g1.done ? " " : ""}{curG && !g1.done && <span className="tw-cur" />}</span><span className="g2">{g2.txt}{curG && g1.done && <span className="tw-cur" />}</span>
       </div>
     </div>
   </div>);

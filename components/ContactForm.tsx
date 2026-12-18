@@ -58,7 +58,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     </div>
     <div ref={panel} className="abs cf-panel" style={{ left: 960, top: 72, width: 456, height: 608, border: "1px solid var(--ln)", overflow: "hidden" }}>
       <div className="abs m10 g9" style={{ left: 12, top: 12 }}>{sent ? 10 : done} / 10</div>
-      {Array.from({ length: 22 }).map((_, i) => { const s = i < 10 ? 12 : [9, 10, 11, 13, 14, 15][i % 6]; return <span key={i} className="fdot" style={{ width: s, height: s }} />; })}
+      {Array.from({ length: 22 }).map((_, i) => { const s = 9; /* tutti come il più piccolo */ return <span key={i} className="fdot" style={{ width: s, height: s }} />; })}
     </div>
   </div>);
 }
@@ -89,7 +89,7 @@ export function MContactForm({ lang }: { lang: Lang }) {
   return (<div className="m-wrap m-top m-page">
     <div ref={panel} className="m-fpanel">
       <div className="abs m10 g9" style={{ left: 10, top: 10 }}>{sent ? 10 : done} / 10</div>
-      {Array.from({ length: 22 }).map((_, i) => { const s = i < 10 ? 10 : [7, 8, 9, 11, 12][i % 5]; return <span key={i} className="fdot" style={{ width: s, height: s }} />; })}
+      {Array.from({ length: 22 }).map((_, i) => { const s = 7; /* tutti come il più piccolo */ return <span key={i} className="fdot" style={{ width: s, height: s }} />; })}
     </div>
     <div className="mform">
       <div className="m10 g9">{sent ? SENT[lang] : f.Kicker}</div>
