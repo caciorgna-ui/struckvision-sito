@@ -14,5 +14,8 @@ export default function Ring({ imgs }: { imgs: string[] }) {
       raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
   }, []);
-  return (<div ref={ref}>{SLOTS.map(([, , w, h], i) => <div key={i} className="ft" style={{ left: 0, top: 0, width: w, height: h, backgroundImage: imgs[i % imgs.length] ? `url(${imgs[i % imgs.length]})` : undefined }} />)}</div>);
+  // un elemento dell'anello può essere anche un video (.mp4): parte da solo, muto e in loop
+  return (<div ref={ref}>{SLOTS.map(([, , w, h], i) => { const u = imgs[i % imgs.length]; const v = u?.endsWith(".mp4");
+    return <div key={i} className="ft" style={{ left: 0, top: 0, width: w, height: h, backgroundImage: u && !v ? `url(${u})` : undefined, overflow: "hidden" }}>
+      {v && <video src={u} muted loop autoPlay playsInline preload="auto" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />}</div>; })}</div>);
 }
