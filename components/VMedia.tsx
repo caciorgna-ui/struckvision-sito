@@ -7,7 +7,7 @@ export default function VMedia({ src, blur }: { src: string; blur?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const box = ref.current!, v = box.querySelector<HTMLVideoElement>("video.b")!, h = box.querySelector<HTMLVideoElement>("video.h");
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { rootMargin: "200px" });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { rootMargin: /^https?:\/\//.test(src) ? "900px" : "200px" });  // i video del pannello partono già prima di entrare nello schermo
     io.observe(v);
     const sync = () => { if (h?.src && Math.abs(h.currentTime - v.currentTime) > 0.1) h.currentTime = v.currentTime; };
     v.addEventListener("timeupdate", sync);
@@ -19,7 +19,7 @@ export default function VMedia({ src, blur }: { src: string; blur?: boolean }) {
   }, []);
   // Video caricato dal pannello (indirizzo completo): niente versione hover né poster
   if (/^https?:\/\//.test(src)) return (<div ref={ref} className={"vm" + (blur ? " vm-blur" : "")}>
-    <video className="b" src={src} muted loop playsInline preload="metadata" />
+    <video className="b" src={src} muted loop playsInline autoPlay preload="auto" />
   </div>);
   const base = `/video/impresoft/${src}`;
   return (<div ref={ref} className={"vm" + (blur ? " vm-blur" : "")}>
