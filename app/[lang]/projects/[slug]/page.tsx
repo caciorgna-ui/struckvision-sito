@@ -5,7 +5,7 @@ import { Rule, Cell as PCell, W, FW } from "@/components/Ph";
 import { projects } from "@/lib/content";
 import { getSite, findProject } from "@/lib/site";
 import Tavola from "@/components/Tavola";
-import { tavola } from "@/lib/tavola";
+import { board } from "@/lib/tavola";
 import { LANGS, T, type Lang } from "@/lib/i18n";
 export function generateStaticParams() { return LANGS.flatMap((lang) => projects.map((p) => ({ lang, slug: p.slug }))); }
 const COLS = [24, 198, 372, 546, 720, 894, 1068, 1242, 1410], ROWS = [32, 188, 344, 500, 656, 812];
@@ -18,7 +18,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
   const labels: [number, number, string, string, number][] = [[198, 50, t.client, x.client, 300], [1068, 206, t.services_, x.services, 330], [24, 674, t.year, x.year, 300], [894, 674, t.location, x.location, 300]];
   const FP = 1207;
   // Impresoft: al posto di foto e anello, una tavola di lavoro con le animazioni
-  const tv = p.slug === "impresoft"; const tvD = tavola(1392, 5, 32, [0, 96, 32, 160, 64], 48), tvM = tavola(672, 3, 20, [0, 64, 24], 0);
+  const tv = p.slug === "impresoft"; const tvD = board(false), tvM = board(true);
   const endD = tv ? FP + tvD.height + 120 : 3847;
   const heroEl = (style?: React.CSSProperties) => (<section className="hero" style={style}>
         {p.hero && <div className="foto" style={{ backgroundImage: `url(${p.hero})` }} />}
@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
         <div className="abs m10" style={{ left: 24, top: 222 + Math.max(0, Math.ceil(x.desc.length / 95) - 2) * 13 }}>{t.kLoc}</div>
         <div className="abs m10" style={{ left: 114, top: 222 + Math.max(0, Math.ceil(x.desc.length / 95) - 2) * 13 }}>{x.location}</div>
       </div>
-      {tv ? <div style={{ padding: "24px 24px 48px" }}><Tavola spots={tvM.spots} height={tvM.height} width={672} /></div> : <>
+      {tv ? <div style={{ paddingTop: 24, paddingBottom: 48 }}><Tavola b={tvM} width={720} /></div> : <>
       {/* Foto: composizione su 4 colonne (0 · 171 · 342 · 513), con vuoti e sfalsamenti come nel desktop */}
       <div style={{ paddingTop: 24 }}>
         <Rule h={26 + 390}><PCell n="01" w={FW} h={390} src={m[0]} /></Rule>
@@ -97,7 +97,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
         <div className="abs m10" style={{ left: 114, top: 222 + Math.max(0, Math.ceil(x.desc.length / 95) - 2) * 13 }}>{x.location}</div>
       </div>
     </div>
-    {tv ? <div className="abs" style={{ left: 24, top: FP }}><div className="rule" style={{ left: 0, top: 0, width: 1392 }} /><Tavola spots={tvD.spots} height={tvD.height} width={1392} /></div> : <>
+    {tv ? <div className="abs" style={{ left: 0, top: FP }}><Tavola b={tvD} width={1440} /></div> : <>
     {/* Foto progetto */}
     <div className="abs" style={{ left: 0, top: FP, width: 1440, height: 1501 }}>
       <div className="rule" style={{ left: 24, top: 0, width: 1392 }} /><div className="tick" style={{ left: 720, top: 0 }} />
