@@ -12,6 +12,7 @@ const Cell = ({ n, x, y, w, h, src, lx, v }: { n: string; x: number; y: number; 
   <div className="abs t13m" style={{ left: lx, top: y - 20 }}>{n}</div>
   <div className="cell" style={{ left: x, top: y, width: w, height: h }}>{v ? <VMedia src={v} /> : src && <div className="img" style={{ backgroundImage: `url(${src})` }} />}</div></>);
 // Impresoft: stesse posizioni delle foto, con le animazioni (16:9 nelle celle larghe, 3:4 in quelle alte)
+// Regola: nelle parti sfocate (foto in apertura e blocco citazione) solo immagini ferme, mai video
 const VIDS: Record<string, { c: string[]; q: string; ring: string[] }> = {
   impresoft: { c: ["r/01", "r/02", "r/03", "r/04", "r/05"],  // racconto: più animazioni per cella, da schizzo a contorno a immagine piena
     q: "w/07",  // fondo scuro: il testo bianco si legge meglio
@@ -58,7 +59,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
         <Rule ticks={[0, 168]} h={26 + 291 + 40}><PCell n="02" x={168} w={496} h={291} src={m[1] || m[0]} v={vc(1)} /></Rule>
         <Rule h={8 + 352 + 120}>
           <div className="abs" style={{ left: 4, top: 8, width: FW, height: 348, background: "#333", overflow: "hidden" }}>
-            {V && <VMedia src={V.q} blur />}
+            {V && <div className="abs" style={{ inset: -40, backgroundImage: `url(/video/impresoft/${V.q.split("/")[0]}/p/${V.q.split("/")[1]}.jpg)`, backgroundSize: "cover", backgroundPosition: "50% 50%", filter: "blur(24px) grayscale(1)" }} />}
             {!V && p.tex && <div className="abs" style={{ left: -40, top: -40, width: W + 80, height: 432, backgroundImage: `url(${p.tex})`, backgroundSize: "150%", backgroundPosition: "50% 50%", filter: "blur(24px) grayscale(1)" }} />}
             <div className="abs" style={{ inset: 0, background: "rgba(0,0,0,.42)" }} />
             <div className="abs t14" style={{ left: 40, top: 160, width: W - 80, textAlign: "center", color: "#fff", whiteSpace: "pre-line" }}>{x.quote}</div>
@@ -106,7 +107,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
       <Cell n="02" lx={724} x={724} y={26} w={688} h={406} src={m[1] || m[0]} v={vc(1)} />
       <div className="rule" style={{ left: 24, top: 440, width: 1392 }} /><div className="tick" style={{ left: 1068, top: 440 }} />
       <div className="abs" style={{ left: 28, top: 448, width: 1036, height: 544, background: "#333", overflow: "hidden" }}>
-        {V && <VMedia src={V.q} blur />}
+        {V && <div className="abs" style={{ inset: -40, backgroundImage: `url(/video/impresoft/${V.q.split("/")[0]}/p/${V.q.split("/")[1]}.jpg)`, backgroundSize: "cover", backgroundPosition: "50% 50%", filter: "blur(24px) grayscale(1)" }} />}
         {!V && p.tex && <div className="abs" style={{ left: -40, top: -40, width: 1118, height: 624, backgroundImage: `url(${p.tex})`, backgroundSize: "150%", backgroundPosition: "50% 50%", filter: "blur(24px) grayscale(1)" }} />}
         <div className="abs" style={{ inset: 0, background: "rgba(0,0,0,.42)" }} />
         <div className="abs t14" style={{ left: 60, top: 262, width: 918, textAlign: "center", color: "#fff", whiteSpace: "pre-line" }}>{x.quote}</div>
