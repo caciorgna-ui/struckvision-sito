@@ -4,6 +4,8 @@ import Footer from "@/components/Footer";
 import { Rule, Cell as PCell, W, FW } from "@/components/Ph";
 import { projects } from "@/lib/content";
 import { getSite, findProject } from "@/lib/site";
+import Tavola from "@/components/Tavola";
+import { tavola } from "@/lib/tavola";
 import { LANGS, T, type Lang } from "@/lib/i18n";
 export function generateStaticParams() { return LANGS.flatMap((lang) => projects.map((p) => ({ lang, slug: p.slug }))); }
 const COLS = [24, 198, 372, 546, 720, 894, 1068, 1242, 1410], ROWS = [32, 188, 344, 500, 656, 812];
@@ -15,6 +17,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
   const x = p[lang], t = T[lang]; const m = p.main; const ring = p.ring.filter(Boolean) as string[];
   const labels: [number, number, string, string, number][] = [[198, 50, t.client, x.client, 300], [1068, 206, t.services_, x.services, 330], [24, 674, t.year, x.year, 300], [894, 674, t.location, x.location, 300]];
   const FP = 1207;
+  // Impresoft: al posto di foto e anello, una tavola di lavoro con le animazioni
+  const tv = p.slug === "impresoft"; const tvD = tavola(1392, 5, 32, [0, 96, 32, 160, 64], 48), tvM = tavola(672, 3, 20, [0, 64, 24], 0);
+  const endD = tv ? FP + tvD.height + 120 : 3847;
   const heroEl = (style?: React.CSSProperties) => (<section className="hero" style={style}>
         {p.hero && <div className="foto" style={{ backgroundImage: `url(${p.hero})` }} />}
         <div className="diff">
@@ -42,6 +47,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
         <div className="abs m10" style={{ left: 24, top: 222 + Math.max(0, Math.ceil(x.desc.length / 95) - 2) * 13 }}>{t.kLoc}</div>
         <div className="abs m10" style={{ left: 114, top: 222 + Math.max(0, Math.ceil(x.desc.length / 95) - 2) * 13 }}>{x.location}</div>
       </div>
+      {tv ? <div style={{ padding: "24px 24px 48px" }}><Tavola spots={tvM.spots} height={tvM.height} width={672} /></div> : <>
       {/* Foto: composizione su 4 colonne (0 · 171 · 342 · 513), con vuoti e sfalsamenti come nel desktop */}
       <div style={{ paddingTop: 24 }}>
         <Rule h={26 + 390}><PCell n="01" w={FW} h={390} src={m[0]} /></Rule>
@@ -61,7 +67,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
           <div className="abs t14 mute" style={{ left: 4, top: 24, width: 156 }}>{x.reality}</div>
           <PCell n="05" x={168} w={328} h={449} src={m[4] || m[0]} /></Rule>
       </div>
+      </>}
     </div>
+    {!tv && <>
     {/* Anello di foto: stesso blocco del desktop, riproporzionato */}
     <Rule h={40} mb={0}>
       <div className="abs t14 up" style={{ left: 0, top: 14 }}>{x.client}</div>
@@ -70,12 +78,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
     </Rule>
     <div style={{ position: "relative", height: 600, overflow: "hidden" }}><div style={{ position: "absolute", left: -240, top: -60, width: 1440, height: 900, zoom: 0.75 }}>{/* anello +50% rispetto a prima, centrato */}
       <section className="ring" style={{ top: 0 }}>{ring.length > 0 && <Ring imgs={ring} />}</section></div></div>
+    </>}
   </div>
-  <div className="dsk" style={{ position: "relative", width: 1440, height: 4307 }}>
+  <div className="dsk" style={{ position: "relative", width: 1440, height: endD + 460 }}>
     {/* Hero: foto a colori velata + griglia di pallini e testi in sottrazione (Differenza) */}
     {hero}
     {/* Scheda progetto: sotto la foto, poi resta fissa in alto */}
-    <div className="abs" style={{ left: 0, top: 932, width: 1440, height: 1895 }}>
+    <div className="abs" style={{ left: 0, top: 932, width: 1440, height: tv ? endD - 932 - 120 : 1895 }}>
       <div className="scheda" style={{ marginTop: 0 }}>
         {[[24, 70, t.n, x.num], [114, 140, t.title, x.client], [584, 120, t.service, (x.services.split(",")[0] || "—").trim()], [884, 90, t.yr, x.year]].map(([lx, w, k, v]) => (<div key={k as string}>
           <div className="chip" style={{ left: lx as number, top: 80, width: w as number, height: 16 }} /><div className="abs m10" style={{ left: (lx as number) + 4, top: 83 }}>{k}</div>
@@ -88,6 +97,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
         <div className="abs m10" style={{ left: 114, top: 222 + Math.max(0, Math.ceil(x.desc.length / 95) - 2) * 13 }}>{x.location}</div>
       </div>
     </div>
+    {tv ? <div className="abs" style={{ left: 24, top: FP }}><div className="rule" style={{ left: 0, top: 0, width: 1392 }} /><Tavola spots={tvD.spots} height={tvD.height} width={1392} /></div> : <>
     {/* Foto progetto */}
     <div className="abs" style={{ left: 0, top: FP, width: 1440, height: 1501 }}>
       <div className="rule" style={{ left: 24, top: 0, width: 1392 }} /><div className="tick" style={{ left: 720, top: 0 }} />
@@ -117,7 +127,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
       {ring.length > 0 && <Ring imgs={ring} />}
     </section>
     <div className="rule" style={{ left: 24, top: 2827, width: 1392, zIndex: 2 }} />
-    <div className="abs" style={{ left: 0, top: 3847 }}><Footer lang={lang} /></div>
+    </>}
+    <div className="abs" style={{ left: 0, top: endD }}><Footer lang={lang} /></div>
   </div>
   <div className="ph-only"><Footer lang={lang} /></div></>);
 }
