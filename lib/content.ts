@@ -5,7 +5,7 @@ export type Project = { slug: string; name: string; num: string; services: strin
 export type Service = { slug: string; num: string; title: string; desc: Record<Lang, string>; clients: { name: string; img: string | null }[] };
 const C = raw as any;
 // Progetti sospesi (senza foto): restano nei dati ma non compaiono nel sito. Per ripubblicarli, toglierli da questa lista.
-export const HIDDEN_PROJECTS = ["impresoft", "fiorin-fiorello-x-sease"];
+export const HIDDEN_PROJECTS = ["fiorin-fiorello-x-sease"];
 const pad = (n: number) => String(n).padStart(2, "0");
 export const projects: Project[] = (C.projects as Project[]).filter((p) => !HIDDEN_PROJECTS.includes(p.slug))
   .map((p, i) => ({ ...p, num: pad(i + 1), en: { ...p.en, num: pad(i + 1) }, it: { ...p.it, num: pad(i + 1) } }));

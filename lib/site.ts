@@ -39,6 +39,7 @@ const Q = `{
   "about": *[_id=="about"][0]{ statement, studio, method, locations, "f1": foto1.asset->url, "f2": foto2.asset->url },
   "community": *[_id=="community"][0]{ p1, p2, p3, "f": foto.asset->url }
 }`;
+const LOCAL: Record<string, { hero: string; cop: string; mini: string }> = { impresoft: { hero: "/img/impresoft/hero.jpg", cop: "/img/impresoft/cover.jpg", mini: "/img/impresoft/mini.jpg" } };
 const im = (u: string | null | undefined, w = 1800) => (u ? `${u}?w=${w}&auto=format&q=80` : null);
 type BI = { it?: string; en?: string } | null | undefined;
 const t = (b: BI, l: Lang) => (b?.[l] || b?.it || "");
@@ -53,10 +54,11 @@ export const getSite = cache(async (): Promise<Site> => {
       const txt = (l: Lang) => ({ desc: t(p.descrizione, l), client: p.cliente || p.title.toUpperCase(), subtitle: t(p.sottotitolo, l), services: services.join(", ").toUpperCase(),
         location: p.luogo || "—", year: p.anno || "—", num, quote: t(p.citazione, l), reality: t(p.testoCliente, l), sideSub: t(p.didascalia, l) });
       const hs = p.cop?.hotspot;
-      return { slug: p.slug, name: p.title, num, services, hero: im(p.hero), main: (p.foto || []).map((u: string) => im(u)), tex: im(p.tex, 1400), ring: (p.anello || []).map((u: string) => im(u, 400)),
+      const L = LOCAL[p.slug as string];  // immagini del sito per progetti senza foto nel pannello
+      return { slug: p.slug, name: p.title, num, services, hero: im(p.hero) || L?.hero || null, main: (p.foto || []).map((u: string) => im(u)), tex: im(p.tex, 1400), ring: (p.anello || []).map((u: string) => im(u, 400)),
         en: txt("en"), it: txt("it"),
-        card: { img: im(p.cop?.url, 1200), size: "cover", pos: hs ? `${hs.x * 100}% ${hs.y * 100}%` : "50% 50%", svc: svcLabel(services) },
-        net: im(p.mini || p.cop?.url, 160) };
+        card: { img: im(p.cop?.url, 1200) || L?.cop || null, size: "cover", pos: hs ? `${hs.x * 100}% ${hs.y * 100}%` : "50% 50%", svc: svcLabel(services) },
+        net: im(p.mini || p.cop?.url, 160) || L?.mini || null };
     });
     const services: Service[] = d.services?.length ? d.services.map((s: any, i: number) => ({ slug: s.slug, num: pad(i + 1), title: s.title, desc: { it: t(s.descrizione, "it"), en: t(s.descrizione, "en") },
       clients: (s.clienti || []).filter((c: any) => c.name && c.pub !== false).map((c: any) => ({ name: c.name, img: im(c.img, 900) })) })) : base.services;
