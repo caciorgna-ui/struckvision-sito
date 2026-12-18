@@ -19,7 +19,7 @@ export default function VMedia({ src, blur }: { src: string; blur?: boolean }) {
   }, []);
   const base = `/video/impresoft/${src}`;
   return (<div ref={ref} className={"vm" + (blur ? " vm-blur" : "")}>
-    <video className="b" src={`${base}.mp4`} poster={`/video/impresoft/${src.includes("/") ? "w/p/" + src.split("/")[1] : "p/" + src}.jpg`} muted loop playsInline preload="none" />
+    <video className="b" src={`${base}.mp4`} poster={`/video/impresoft/${src.includes("/") ? src.split("/")[0] + "/p/" + src.split("/")[1] : "p/" + src}.jpg`} muted loop playsInline preload="none" />
     {!blur && <video className="h" data-src={`${base}_hover.mp4`} muted loop playsInline preload="none" />}
   </div>);
 }
