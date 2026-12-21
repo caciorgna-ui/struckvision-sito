@@ -45,7 +45,7 @@ export default function Footer({ lang }: { lang: Lang }) {
       const k = (r.width / C.offsetWidth) * d; // px del layout → px del canvas (zoom del body × densità)
       ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, C.width, C.height);
       ctx.font = font(size); ctx.fillStyle = "#000"; ctx.textBaseline = "alphabetic";
-      const ch = C.offsetHeight, base = ch - 9 - (big * 0.2 - 9 + 4) * q; // linea di base: come nella barra, poi sale col crescere
+      const ch = C.offsetHeight, base = ch - Math.max(9, 0.22 * size + 8 * q); // linea di base: come nella barra, poi sale quanto serve a non tagliare le lettere
       const lw = C.offsetWidth; let x = 16 - phase * pw;
       while (x < lw) { ctx.fillText(PHRASE, x, base); x += pw; }
     };

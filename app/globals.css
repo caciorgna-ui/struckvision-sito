@@ -523,7 +523,7 @@ html.cc, html.cc * { cursor: none !important; }
 .ftr2 .f-bot { position: absolute; left: 24px; width: 1392px; bottom: 270px; height: 32px; }
 .ftr2 .f-rule { position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: rgba(0,0,0,.25); }
 .ftr2 .f-copy { position: absolute; left: 0; top: 18px; }
-.ftr2 .f-clock { position: absolute; left: 1325px; top: 16px; }
+.ftr2 .f-clock { position: absolute; left: 1325px; top: 16px; white-space: nowrap; }
 .ftr2 .f-big { position: absolute; left: 0; bottom: 0; width: 1440px; height: 260px; pointer-events: none; }
 .ph .ftr2, .ph .ftr2-in { width: 720px; }
 .ph .ftr2 .f-logo { top: 120px; }
