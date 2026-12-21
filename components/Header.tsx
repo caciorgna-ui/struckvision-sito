@@ -30,14 +30,14 @@ export default function Header({ lang }: { lang: Lang }) {
           {items.map(([k, l], i) => (<div key={k}>
             <div className="chip" style={{ left: 0, top: 4 + i * 44, width: 24, height: 16 }} />
             <div className="abs m10" style={{ left: 4, top: 7 + i * 44 }}>{String(i + 1).padStart(2, "0")}</div>
-            <Link href={`/${lang}/${k}`} className="t16m" style={{ top: i * 44 }}>{l}</Link>
+            <Link href={`/${lang}/${k}`} className="t16m" style={{ top: i * 44 }} onClick={() => setOpen(false)}>{l}</Link>
             <div className="rule" style={{ left: 0, top: 34 + i * 44, width: 672 }} />
           </div>))}
         </div>
         <div className="abs m10 fade" style={{ left: 24, bottom: 31 }}>{lang.toUpperCase()}</div>
         <button className="close" aria-label="Close" onClick={() => setOpen(false)}><svg width="24" height="24" viewBox="0 0 24 24"><path d="M1 1L23 23M23 1L1 23" stroke="#000" strokeWidth="1" /></svg></button>
       </div>
-      <Link href={`/${lang}`} className="mlogo t16m">Struck Vision</Link>
+      <Link href={`/${lang}`} className="mlogo t16m" onClick={() => setOpen(false)}>Struck Vision</Link>
     </div>
   </>);
 }
