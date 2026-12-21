@@ -72,7 +72,7 @@ export default function HomeStage({ lang }: { lang: Lang }) {
       <div id="h-net" className="h-g net-wrap" ref={g}>
         <Network lang={lang} />
         <svg className="h-arrows" width={1440} height={80} aria-hidden>
-          {COLS.map((cx) => <g key={cx} transform={`translate(${cx} 40)`}><g className="h-arw"><path d="M0 -9V8M-5 3L0 8L5 3" /></g></g>)}
+          {COLS.map((cx) => <g key={cx} transform={`translate(${cx} 40)`}><g className="h-arw"><path d="M0 -5V5M-3 2L0 5L3 2" /></g></g>)}
         </svg>
       </div>
     </div>

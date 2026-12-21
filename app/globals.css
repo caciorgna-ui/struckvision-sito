@@ -61,8 +61,8 @@ html.ftr-full .hdr-bg { opacity: 0; } /* sul footer verde a tutto schermo niente
 .h-g .net circle.r0 { opacity: calc(1 - var(--arw, 0)); }
 .h-arrows { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .h-arw { transform-box: fill-box; transform-origin: center; opacity: var(--arw, 0); transform: scale(calc(.3 + .7 * var(--arw, 0))); animation: h-bob 1.6s ease-in-out infinite; }
-.h-arw path { fill: none; stroke: #8c8c8c; stroke-width: 1.2; }
-@keyframes h-bob { 50% { translate: 0 4px; } }
+.h-arw path { fill: none; stroke: #8c8c8c; stroke-width: 1; }
+@keyframes h-bob { 50% { translate: 0 3px; } }
 .home-mail { position: fixed; left: 24px; top: calc(var(--vh) - 60px); z-index: 30; }
 .home-ig { position: fixed; left: 1402px; top: calc(var(--vh) - 60px); z-index: 30; }
 
