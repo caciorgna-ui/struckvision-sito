@@ -6,7 +6,7 @@ export default function Footer({ lang }: { lang: Lang }) {
   const idx: [string, string][] = [["about", t.about], ["services", t.services], ["projects", t.projects], ["community", t.community]];
   return (<>
   {/* smartphone: stesso footer del desktop (stessa disposizione), impaginato su 960 e riproporzionato a 720 */}
-  <div className="ph-only" style={{ width: 720, height: 345, overflow: "hidden" }}><footer className="ftr" style={{ width: 960, zoom: 0.75 }}>
+  <div className="ph-only" style={{ width: 720, height: 306.375, overflow: "hidden" }}><footer className="ftr" style={{ width: 960, zoom: 0.75 }}>
     <img src="/smart-logo.svg" alt="Struck Vision" className="abs" style={{ left: 24, top: 40, width: 78, height: 52 }} />
     <div className="abs t16m" style={{ left: 24, top: 116 }}>Struck Vision</div>
     <div className="abs t14 mute" style={{ left: 24, top: 142, width: 240 }}>Some people like it, others feel struck!</div>

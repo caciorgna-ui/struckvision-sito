@@ -35,7 +35,7 @@ export default async function ServicePage({ params }: { params: Promise<{ lang: 
     <div style={{ position: "relative", width: 720, height: 190, marginTop: 48, marginBottom: 72, overflow: "hidden" }}><SlimForm lang={lang} service={s.title} /></div>
     <Footer lang={lang} />
   </div>
-  <div className="dsk" style={{ position: "relative", width: 1440, height: footY + 460 }}>
+  <div className="dsk" style={{ position: "relative", width: 1440, height: footY + 408.5 }}>
     <div className="abs" style={{ left: 120, top: 100 }}><Dots name={s.title} /></div>
     <Enter style={{ position: "absolute", left: 740, top: 200 }}>
       <div className="m10 g9">{T[lang].serviceK} {s.num}</div>
