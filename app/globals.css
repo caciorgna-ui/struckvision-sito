@@ -38,7 +38,16 @@ img { display: block; }
 .hdr-lang { position: fixed; left: 1311px; top: 26px; z-index: 51; display: flex; gap: 10px; }
 .hdr-lang a { color: #999; } .hdr-lang a.on { color: #000; }
 .burger { position: fixed; left: 1376px; top: 24px; width: 40px; height: 24px; z-index: 51; }
-.burger i { position: absolute; left: 0; width: 40px; height: 1px; background: #000; }
+.burger i { position: absolute; left: 0; width: 40px; height: 1px; background: #000;
+  /* chiusura (X -> due linee): prima si raddrizzano, poi si separano */
+  transition: rotate .22s var(--ease), scale .22s var(--ease), translate .22s var(--ease) .2s; }
+/* burger -> X: le due linee si incontrano al centro e poi ruotano; il burger resta sopra il menu e lo chiude */
+.burger { --bx: 3.5px; }
+.burger.on { z-index: 101; }
+.burger.on i { scale: .78 1; transition: translate .22s var(--ease), rotate .26s var(--ease) .2s, scale .26s var(--ease) .2s; }
+.burger.on i:first-child { translate: 0 var(--bx); rotate: 45deg; }
+.burger.on i:last-child { translate: 0 calc(-1 * var(--bx)); rotate: -45deg; }
+.menu .close { display: none; }
 /* home: animazione centrata nello spazio visibile (sotto l'header), più piccola per restare nitida;
    il blocco è alto quanto lo schermo meno 92px, così la prima fila di pallini del grafico (40px sotto il suo inizio) si intravede 24px sopra la barra gialla */
 .home-vid { position: relative; width: 1440px; height: calc(var(--vh) - 92px); }
@@ -449,6 +458,7 @@ html.studio body { width: auto; zoom: 1 !important; overflow: auto; }
 .ph .burger { left: 648px; top: 31px; width: 48px; height: 29px; }
 .ph .burger i { width: 48px; }
 .ph .burger i:first-child { top: 10px !important; } .ph .burger i:last-child { top: 18px !important; }
+.ph .burger { --bx: 4px; }
 .ph .menu .mlogo { top: 31px; font-size: 16.8px; line-height: 24px; }
 .ph .menu .close { left: 667px; top: 31px; transform: scale(1.2); transform-origin: 0 0; }
 /* Smartphone: voci del menu +20% */

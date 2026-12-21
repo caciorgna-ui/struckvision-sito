@@ -18,7 +18,7 @@ export default function Header({ lang }: { lang: Lang }) {
     <div className="hdr-bg" />
     <Link href={`/${lang}`} className="hdr-logo t16m">{logo}</Link>
     <nav className="hdr-lang t14"><Link href={other("it")} className={lang === "it" ? "on" : ""}>IT</Link><Link href={other("en")} className={lang === "en" ? "on" : ""}>EN</Link></nav>
-    <button className="burger" aria-label="Menu" onClick={() => setOpen(true)}><i style={{ top: 8 }} /><i style={{ top: 15 }} /></button>
+    <button className={`burger ${open ? "on" : ""}`} aria-label={open ? "Close" : "Menu"} aria-expanded={open} onClick={() => setOpen(!open)}><i style={{ top: 8 }} /><i style={{ top: 15 }} /></button>
     <div className={`menu ${open ? "open" : ""}`}>
       <div className="lp">
         <div className="ph" style={{ backgroundImage: "url(/img/032.jpg)" }} /><div className="sh" />
