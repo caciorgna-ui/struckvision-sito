@@ -51,7 +51,8 @@ export default function HomeStage({ lang }: { lang: Lang }) {
       // centratura del soggetto + uscita verso l'alto
       const c0 = CEN[i], c1 = CEN[Math.min(ANIM_FRAMES - 1, i + 1)], cx = c0[0] + (c1[0] - c0[0]) * w, cy = c0[1] + (c1[1] - c0[1]) * w;
       const side = CW.offsetWidth;
-      CW.style.transform = `translate(${-cx * side}px, ${-cy * side - et * VH * 0.45}px)`;
+      CW.style.transform = `translate(0px, ${-cy * side - et * VH * 0.45}px)`; // solo verticale: niente spostamenti a destra e sinistra
+      void cx;
       CW.style.opacity = String(1 - clamp(t * 1.6));
       if (ph) { G.style.transform = ""; G.style.removeProperty("--arw"); return; }
       // grafico: da "sbirciata" in basso a dimensione piena → al centro, rimpicciolito per starci tutto → di nuovo più grande in uscita
