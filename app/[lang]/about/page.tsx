@@ -1,7 +1,6 @@
 import Enter from "@/components/Enter";
 import { Rule, Cell, FW } from "@/components/Ph";
 import Footer from "@/components/Footer";
-import Marquee from "@/components/Marquee";
 import { getSite } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
 export default async function About({ params }: { params: Promise<{ lang: Lang }> }) {
@@ -32,6 +31,6 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
         <div className="abs m10 mute" style={{ left: 740, top: 106 }}>{a.lLoc}</div><div className="abs t14" style={{ left: 740, top: 124, width: 560 }}>{a.locations}</div>
       </Enter>
     </div>
-    <Footer lang={lang} /><div style={{ height: 28 }} /><Marquee />
+    <Footer lang={lang} />
   </>);
 }

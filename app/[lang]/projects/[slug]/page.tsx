@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
     <div style={{ position: "relative", height: 600, overflow: "hidden" }}><div style={{ position: "absolute", left: -240, top: -60, width: 1440, height: 900, zoom: 0.75 }}>{/* anello +50% rispetto a prima, centrato */}
       <section className="ring" style={{ top: 0 }}>{ring.length > 0 && <Ring imgs={ring} />}</section></div></div>
   </div>
-  <div className="dsk" style={{ position: "relative", width: 1440, height: endD + 408.5 }}>
+  <div className="dsk" style={{ position: "relative", width: 1440, height: `calc(${endD}px + var(--vh))` }}>
     {/* Hero: foto a colori velata + griglia di pallini e testi in sottrazione (Differenza) */}
     {hero}
     {/* Scheda progetto: sotto la foto, poi resta fissa in alto */}

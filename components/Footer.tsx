@@ -1,47 +1,87 @@
+"use client";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { T, type Lang } from "@/lib/i18n";
 import Clock from "./Clock";
+
+// Footer verde fluo a tutto schermo (reference: casamomo.at), uguale su tutte le pagine.
+// - La barra verde in basso con la scritta che scorre c'è su ogni pagina.
+// - Arrivando in fondo il footer si scopre dal basso (resta fermo e viene rivelato), così la barra sembra allargarsi
+//   fino a riempire lo schermo; la scritta della barra cresce fino a diventare la scritta grande in fondo al footer.
+// - Barra e scritta grande sono la stessa scritta: scorrono in sincronia e rallentano man mano che la scritta cresce.
+const PHRASE = "Some people like it, others feel struck!   •   ";
+
 export default function Footer({ lang }: { lang: Lang }) {
   const t = T[lang];
   const idx: [string, string][] = [["about", t.about], ["services", t.services], ["projects", t.projects], ["community", t.community]];
+  const box = useRef<HTMLElement>(null), bar = useRef<HTMLDivElement>(null), barTx = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const B = box.current!, BR = bar.current!, BT = barTx.current!, C = cv.current!, ctx = C.getContext("2d")!, H = document.documentElement;
+    let raf = 0, last = performance.now(), phase = 0, ready = false, big = 220;
+    const font = (px: number) => `400 ${px}px "Neue Montreal", Helvetica, Arial, sans-serif`;
+    document.fonts?.ready.then(() => { ready = true; });
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      const vh = window.innerHeight;
+      const top = B.getBoundingClientRect().top;
+      const q = Math.max(0, Math.min(1, (vh - top) / vh)); // quanto footer è scoperto (0–1)
+      big = H.classList.contains("ph") ? 132 : 220;
+      const size = 14 + (big - 14) * q; // dimensione attuale della scritta, in px del layout
+      // larghezza di una frase alla dimensione attuale (in px del layout)
+      ctx.font = font(size); const pw = ready ? ctx.measureText(PHRASE).width : size * 22;
+      phase = (phase + dt * (230 + (60 - 230) * q) / Math.max(1, pw)) % 1; // velocità in px/s: 230 nella barra (come prima), 60 a scritta piena
+      // barra: visibile finché il footer non comincia a scoprirsi
+      BR.style.opacity = q > 0.004 ? "0" : "1";
+      const bw = BT.firstElementChild ? (BT.firstElementChild as HTMLElement).offsetWidth : 0;
+      BT.style.transform = `translate3d(${-phase * bw}px,0,0)`;
+      H.classList.toggle("ftr-full", q > 0.9);
+      if (q <= 0) return;
+      // scritta grande su canvas (niente livelli giganti da ridisegnare)
+      const r = C.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+      const w = Math.round(r.width * d), h = Math.round(r.height * d);
+      if (C.width !== w || C.height !== h) { C.width = w; C.height = h; }
+      const k = (r.width / C.offsetWidth) * d; // px del layout → px del canvas (zoom del body × densità)
+      ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, C.width, C.height);
+      ctx.font = font(size); ctx.fillStyle = "#000"; ctx.textBaseline = "alphabetic";
+      const ch = C.offsetHeight, base = ch - 9 - (big * 0.2 - 9 + 4) * q; // linea di base: come nella barra, poi sale col crescere
+      const lw = C.offsetWidth; let x = 16 - phase * pw;
+      while (x < lw) { ctx.fillText(PHRASE, x, base); x += pw; }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); H.classList.remove("ftr-full"); };
+  }, []);
+
   return (<>
-  {/* smartphone: stesso footer del desktop (stessa disposizione), impaginato su 960 e riproporzionato a 720 */}
-  <div className="ph-only" style={{ width: 720, height: 306.375, overflow: "hidden" }}><footer className="ftr" style={{ width: 960, zoom: 0.75 }}>
-    <img src="/smart-logo.svg" alt="Struck Vision" className="abs" style={{ left: 24, top: 40, width: 78, height: 52 }} />
-    <div className="abs t16m" style={{ left: 24, top: 116 }}>Struck Vision</div>
-    <div className="abs t14 mute" style={{ left: 24, top: 142, width: 240 }}>Some people like it, others feel struck!</div>
-    <div className="abs m10 mute" style={{ left: 320, top: 40 }}>{t.index}</div>
-    {idx.map(([k, l], i) => <Link key={k} href={`/${lang}/${k}`} className="idx" style={{ left: 320, top: 64 + i * 26 }}><span className="m10">{String(i + 1).padStart(2, "0")}</span><span className="t14">{l}</span></Link>)}
-    <div className="abs m10 mute" style={{ left: 540, top: 40 }}>{t.studios}</div>
-    <div className="abs t14" style={{ left: 540, top: 64 }}>Milano</div>
-    <div className="abs m10 mute" style={{ left: 540, top: 86 }}>45.4642° N, 9.1900° E</div>
-    <div className="abs t14" style={{ left: 540, top: 114 }}>Civitanova Marche</div>
-    <div className="abs m10 mute" style={{ left: 540, top: 136 }}>43.3070° N, 13.7300° E</div>
-    <Link href={`/${lang}/contact`} className="abs m10 mute" style={{ left: 766, top: 40 }}>{t.contact}</Link>
-    <a className="abs t14" style={{ left: 766, top: 64 }} href="mailto:info@struckvision.com">info@struckvision.com</a>
-    <a className="abs t14" style={{ left: 766, top: 90 }} href="https://www.instagram.com/struckvision" target="_blank">Instagram ↗</a>
-    <Link className="abs t14" style={{ left: 766, top: 116, fontWeight: 500 }} href={`/${lang}/contact`}>{t.work}</Link>
-    <div className="rule" style={{ left: 24, top: 360, width: 912 }} />
-    <div className="abs m10" style={{ left: 24, top: 378 }}>© 2026 Struck Vision</div>
-    <Clock left={866} top={376} />
-  </footer></div>
-  <footer className="ftr dsk">
-    <img src="/smart-logo.svg" alt="Struck Vision" className="abs" style={{ left: 24, top: 40, width: 78, height: 52 }} />
-    <div className="abs t16m" style={{ left: 24, top: 116 }}>Struck Vision</div>
-    <div className="abs t14 mute" style={{ left: 24, top: 142 }}>Some people like it, others feel struck!</div>
-    <div className="abs m10 mute" style={{ left: 480, top: 40 }}>{t.index}</div>
-    {idx.map(([k, l], i) => <Link key={k} href={`/${lang}/${k}`} className="idx" style={{ left: 480, top: 64 + i * 26 }}><span className="m10">{String(i + 1).padStart(2, "0")}</span><span className="t14">{l}</span></Link>)}
-    <div className="abs m10 mute" style={{ left: 840, top: 40 }}>{t.studios}</div>
-    <div className="abs t14" style={{ left: 840, top: 64 }}>Milano</div>
-    <div className="abs m10 mute" style={{ left: 840, top: 86 }}>45.4642° N, 9.1900° E</div>
-    <div className="abs t14" style={{ left: 840, top: 114 }}>Civitanova Marche</div>
-    <div className="abs m10 mute" style={{ left: 840, top: 136 }}>43.3070° N, 13.7300° E</div>
-    <Link href={`/${lang}/contact`} className="abs m10 mute" style={{ left: 1160, top: 40 }}>{t.contact}</Link>
-    <a className="abs t14" style={{ left: 1160, top: 64 }} href="mailto:info@struckvision.com">info@struckvision.com</a>
-    <a className="abs t14" style={{ left: 1160, top: 90 }} href="https://www.instagram.com/struckvision" target="_blank">Instagram ↗</a>
-    <Link className="abs t14" style={{ left: 1160, top: 116, fontWeight: 500 }} href={`/${lang}/contact`}>{t.work}</Link>
-    <div className="rule" style={{ left: 24, top: 360, width: 1392 }} />
-    <div className="abs m10" style={{ left: 24, top: 378 }}>© 2026 Struck Vision</div>
-    <Clock />
-  </footer></>);
+    <footer className="ftr2" ref={box}>
+      <div className="ftr2-in">
+        <img src="/smart-logo.svg" alt="Struck Vision" className="f-logo" />
+        <div className="f-name t16m">Struck Vision</div>
+        <div className="f-claim t14">Some people like it, others feel struck!</div>
+        <div className="f-col f-c1">
+          <div className="m10 f-k">{t.index}</div>
+          {idx.map(([k, l], i) => <Link key={k} href={`/${lang}/${k}`} className="f-idx"><span className="m10">{String(i + 1).padStart(2, "0")}</span><span className="t14">{l}</span></Link>)}
+        </div>
+        <div className="f-col f-c2">
+          <div className="m10 f-k">{t.studios}</div>
+          <div className="t14">Milano</div><div className="m10 f-k2">45.4642° N, 9.1900° E</div>
+          <div className="t14" style={{ marginTop: 8 }}>Civitanova Marche</div><div className="m10 f-k2">43.3070° N, 13.7300° E</div>
+        </div>
+        <div className="f-col f-c3">
+          <Link href={`/${lang}/contact`} className="m10 f-k">{t.contact}</Link>
+          <a className="t14" href="mailto:info@struckvision.com">info@struckvision.com</a>
+          <a className="t14" href="https://www.instagram.com/struckvision" target="_blank">Instagram ↗</a>
+          <Link className="t14" style={{ fontWeight: 500 }} href={`/${lang}/contact`}>{t.work}</Link>
+        </div>
+        <div className="f-bot">
+          <div className="f-rule" />
+          <div className="m10 f-copy">© 2026 Struck Vision</div>
+          <div className="f-clock"><Clock left={0} top={0} /></div>
+        </div>
+        <canvas className="f-big" ref={cv} aria-hidden />
+      </div>
+    </footer>
+    <div className="marquee t14" ref={bar} aria-hidden><div ref={barTx} style={{ whiteSpace: "pre", animation: "none" }}>{Array.from({ length: 12 }, (_, i) => <span key={i}>{PHRASE}</span>)}</div></div>
+  </>);
 }

@@ -11,7 +11,7 @@ export async function generateViewport(): Promise<Viewport> {
 }
 const ZOOM = `(function(){var d=document.documentElement;if(location.pathname.indexOf('/admin')===0){d.classList.add('studio');return;}var m=document.querySelector('meta[name=viewport]'),ph=!!(m&&/width=720/.test(m.getAttribute('content')||''));
 if(ph)d.classList.add('ph');
-function z(){var w=window.innerWidth,s=ph?1:w/1440;document.body.style.zoom=s;d.style.setProperty('--vh',(window.innerHeight/s)+'px');d.style.setProperty('--z',s);}
+function z(){var w=window.innerWidth,s=ph?1:w/1440;document.body.style.zoom=s;d.style.setProperty('--vh',(window.innerHeight/s)+'px');d.style.setProperty('--z',s);d.style.setProperty('--nz',Math.min(1,(window.innerHeight/s-104)/1100));}
 z();window.addEventListener('resize',z);})();`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (<html lang="en"><body><script dangerouslySetInnerHTML={{ __html: ZOOM }} />{children}<TouchHover /></body></html>);

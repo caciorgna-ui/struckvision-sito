@@ -33,7 +33,8 @@ img { display: block; }
 .cell:hover > .img { filter: grayscale(0); }
 
 /* header */
-.hdr-bg { position: fixed; left: 0; top: 0; width: 1440px; height: 72px; background: rgba(255,255,255,.86); z-index: 50; }
+.hdr-bg { position: fixed; left: 0; top: 0; width: 1440px; height: 72px; background: rgba(255,255,255,.86); z-index: 50; transition: opacity .3s; }
+html.ftr-full .hdr-bg { opacity: 0; } /* sul footer verde a tutto schermo niente fascia bianca */
 .hdr-logo { position: fixed; left: 24px; top: 18px; z-index: 51; } /* Figma 02 Home: logo a y 18 */
 .hdr-lang { position: fixed; left: 1311px; top: 26px; z-index: 51; display: flex; gap: 10px; }
 .hdr-lang a { color: #999; } .hdr-lang a.on { color: #000; }
@@ -50,8 +51,13 @@ img { display: block; }
 .menu .close { display: none; }
 /* home: animazione centrata nello spazio visibile (sotto l'header), più piccola per restare nitida;
    il blocco è alto quanto lo schermo meno 92px, così la prima fila di pallini del grafico (40px sotto il suo inizio) si intravede 24px sopra la barra gialla */
-.home-vid { position: relative; width: 1440px; height: calc(var(--vh) - 92px); }
-.home-vid video { position: absolute; left: 50%; top: calc(72px + (100% - 72px) / 2); transform: translate(-50%, -50%); width: auto; height: min(350px, calc(var(--vh) - 92px - 72px - 96px)); aspect-ratio: 700 / 876; object-fit: contain; }
+/* home: animazione a frame guidata dallo scroll (components/HomeAnim.tsx) */
+.h-anim { position: relative; width: 1440px; height: calc(var(--vh) * 2); }
+.h-anim-st { position: sticky; top: 0; height: var(--vh); display: flex; align-items: center; justify-content: center; }
+.h-anim canvas { display: block; width: min(440px, calc(var(--vh) - 220px)); aspect-ratio: 1; }
+/* home: grafico a tutto schermo, rimpicciolito quanto serve perché si veda tutto (--nz dallo script di layout) */
+.h-net { position: relative; width: 1440px; height: var(--vh); display: flex; align-items: center; justify-content: center; padding: 64px 0 40px; box-sizing: border-box; overflow: hidden; }
+html:not(.ph) .h-net > .net { zoom: var(--nz, 1); flex: none; }
 .home-mail { position: fixed; left: 24px; top: calc(var(--vh) - 60px); z-index: 30; }
 .home-ig { position: fixed; left: 1402px; top: calc(var(--vh) - 60px); z-index: 30; }
 
@@ -413,7 +419,8 @@ html { scroll-snap-type: none; } /* scorrimento libero, nessun aggancio */
 /* smartphone, home: prima schermata solo la GIF, seconda schermata lo schema centrato */
 .ph .pg-vid { height: var(--vh) !important; }
 .ph .pg-vid video { top: calc(var(--vh) / 2 - 219px) !important; }
-.ph .home-vid video { transform: none; width: 350px; height: 438px; } /* smartphone: misure e posizione di prima */
+.ph .h-anim { width: 720px; } .ph .h-anim canvas { width: 520px; }
+.ph .h-net { width: 720px; height: auto; min-height: var(--vh); }
 .ph .net-wrap { display: flex; align-items: center; justify-content: center; padding: 72px 0 0; box-sizing: border-box; overflow: hidden; }
 .ph .net-wrap .net { scroll-snap-align: none; }
 
@@ -497,3 +504,32 @@ html.cc, html.cc * { cursor: none !important; }
 .cc-f.hv .cc-fo { width: 24px; height: 14px; border-width: .5px; }
 .cc-fo i { position: absolute; left: 50%; top: 50%; width: 1px; height: 1px; background: #fff; border-radius: 50%; translate: -50% -50%; transition: width .3s var(--cE), height .3s var(--cE); }
 .cc-f.hv .cc-fo i { width: 4px; height: 4px; }
+
+/* Footer verde fluo a tutto schermo (components/Footer.tsx). Il contenuto è fisso e viene scoperto dal basso
+   (clip-path sul footer): la barra verde sembra allargarsi fino a riempire lo schermo. */
+.ftr2 { position: relative; width: 1440px; height: var(--vh); clip-path: inset(0); }
+.ftr2-in { position: fixed; left: 0; top: 0; width: 1440px; height: var(--vh); background: var(--acc); color: #000; z-index: 29; --dot: #000; overflow: hidden; }
+.ftr2 .f-logo { position: absolute; left: 24px; top: 104px; width: 78px; height: 52px; }
+.ftr2 .f-name { position: absolute; left: 24px; top: 180px; }
+.ftr2 .f-claim { position: absolute; left: 24px; top: 206px; }
+.ftr2 .f-col { position: absolute; top: 104px; display: flex; flex-direction: column; }
+.ftr2 .f-c1 { left: 480px; } .ftr2 .f-c2 { left: 840px; } .ftr2 .f-c3 { left: 1160px; }
+.ftr2 .f-k { color: rgba(0,0,0,.5); margin-bottom: 12px; }
+.ftr2 .f-k2 { color: rgba(0,0,0,.5); margin-top: 2px; }
+.ftr2 .f-idx { display: flex; gap: 10px; height: 26px; }
+.ftr2 .f-idx .m10 { margin-top: 4px; color: rgba(0,0,0,.5); }
+.ftr2 .f-c3 a.t14 { height: 26px; }
+.ftr2 a:hover { opacity: .55; }
+.ftr2 .f-bot { position: absolute; left: 24px; width: 1392px; bottom: 270px; height: 32px; }
+.ftr2 .f-rule { position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: rgba(0,0,0,.25); }
+.ftr2 .f-copy { position: absolute; left: 0; top: 18px; }
+.ftr2 .f-clock { position: absolute; left: 1325px; top: 16px; }
+.ftr2 .f-big { position: absolute; left: 0; bottom: 0; width: 1440px; height: 260px; pointer-events: none; }
+.ph .ftr2, .ph .ftr2-in { width: 720px; }
+.ph .ftr2 .f-logo { top: 120px; }
+.ph .ftr2 .f-name { top: 196px; } .ph .ftr2 .f-claim { top: 222px; }
+.ph .ftr2 .f-col { top: 300px; } .ph .ftr2 .f-c1 { left: 24px; } .ph .ftr2 .f-c2 { left: 380px; }
+.ph .ftr2 .f-c3 { left: 24px; top: 470px; }
+.ph .ftr2 .f-bot { width: 672px; bottom: 180px; }
+.ph .ftr2 .f-clock { left: 605px; }
+.ph .ftr2 .f-big { width: 720px; height: 170px; }

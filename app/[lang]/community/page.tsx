@@ -1,7 +1,6 @@
 import Enter from "@/components/Enter";
 import { Rule, Cell, FW } from "@/components/Ph";
 import Footer from "@/components/Footer";
-import Marquee from "@/components/Marquee";
 import { getSite } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
 export default async function Community({ params }: { params: Promise<{ lang: Lang }> }) {
@@ -26,6 +25,6 @@ export default async function Community({ params }: { params: Promise<{ lang: La
         <div className="abs" style={{ left: 702, top: 129, width: 560, fontSize: 14, lineHeight: "18px" }}>{c.p3}</div>
       </Enter>
     </div>
-    <Footer lang={lang} /><div style={{ height: 28 }} /><Marquee />
+    <Footer lang={lang} />
   </>);
 }
