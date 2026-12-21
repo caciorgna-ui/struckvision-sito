@@ -471,3 +471,29 @@ html.studio body { width: auto; zoom: 1 !important; overflow: auto; }
 /* Smartphone: nelle pagine progetto i testi in Neue Montreal -20% */
 .ph .pj .t13, .ph .pj .t13m { font-size: 11.2px; line-height: 14.4px; }
 .ph .pj .t14 { font-size: 11.2px; line-height: 16px; }
+
+/* Cursore custom (come il vecchio sito): vedi components/Cursor.tsx. --cE = power2.out, --cB = back.out(1.7) */
+html.cc, html.cc * { cursor: none !important; }
+.cc-host { --cE: cubic-bezier(.25,.46,.45,.94); --cB: cubic-bezier(.175,.885,.32,1.275); }
+.cc-x, .cc-f { position: fixed; left: 0; top: 0; pointer-events: none; mix-blend-mode: difference; opacity: 0; transition: opacity .2s var(--cE); will-change: transform; }
+.cc-x { z-index: 9999; } .cc-f { z-index: 9998; }
+.cc-x.in, .cc-f.in { opacity: 1; }
+.cc-x.out, .cc-f.out, .cc-x.hide, .cc-f.hide { opacity: 0; }
+.cc-xi { position: relative; width: 16px; height: 16px; rotate: 0deg; scale: 1; transition: rotate .4s var(--cE), scale .4s var(--cE); }
+.cc-x.hv .cc-xi { rotate: 180deg; scale: 1.5; transition: rotate .6s var(--cE), scale .6s var(--cE); }
+.cc-x.hv.clk .cc-xi { scale: 1; }
+.cc-x.up .cc-xi { transition: rotate .6s var(--cE), scale .2s var(--cB); }
+.cc-x.dn .cc-xi { scale: .8; transition: rotate .6s var(--cE), scale .1s var(--cE); }
+.cc-xi i { position: absolute; background: #fff; transition: scale .3s var(--cE); }
+.cc-xi .h { left: 0; top: 50%; width: 100%; height: 1px; translate: 0 -50%; }
+.cc-xi .v { top: 0; left: 50%; height: 100%; width: 1px; translate: -50% 0; }
+.cc-xi .c { left: 50%; top: 50%; width: 1px; height: 1px; border-radius: 50%; translate: -50% -50%; transition: none; }
+.cc-x.hv .cc-xi .h, .cc-x.hv .cc-xi .v { scale: .5; }
+.cc-fi { scale: 1; transition: scale .3s var(--cE); }
+.cc-f.hv .cc-fi { scale: 1.5; }
+.cc-f.up .cc-fi { transition: scale .2s var(--cE); }
+.cc-f.dn .cc-fi { scale: .7; transition: scale .1s var(--cE); }
+.cc-fo { position: relative; box-sizing: border-box; width: 2px; height: 2px; border: 1px solid #fff; background: #fff; border-radius: 50%; transition: width .3s var(--cE), height .3s var(--cE), border-width .3s var(--cE); }
+.cc-f.hv .cc-fo { width: 24px; height: 14px; border-width: .5px; }
+.cc-fo i { position: absolute; left: 50%; top: 50%; width: 1px; height: 1px; background: #fff; border-radius: 50%; translate: -50% -50%; transition: width .3s var(--cE), height .3s var(--cE); }
+.cc-f.hv .cc-fo i { width: 4px; height: 4px; }
