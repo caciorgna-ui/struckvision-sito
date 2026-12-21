@@ -39,6 +39,10 @@ img { display: block; }
 .hdr-lang a { color: #999; } .hdr-lang a.on { color: #000; }
 .burger { position: fixed; left: 1376px; top: 24px; width: 40px; height: 24px; z-index: 51; }
 .burger i { position: absolute; left: 0; width: 40px; height: 1px; background: #000; }
+/* home: animazione centrata nello spazio visibile (sotto l'header), più piccola per restare nitida;
+   il blocco è alto quanto lo schermo meno 92px, così la prima fila di pallini del grafico (40px sotto il suo inizio) si intravede 24px sopra la barra gialla */
+.home-vid { position: relative; width: 1440px; height: calc(var(--vh) - 92px); }
+.home-vid video { position: absolute; left: 50%; top: calc(72px + (100% - 72px) / 2); transform: translate(-50%, -50%); width: auto; height: min(350px, calc(var(--vh) - 92px - 72px - 96px)); aspect-ratio: 700 / 876; object-fit: contain; }
 .home-mail { position: fixed; left: 24px; top: calc(var(--vh) - 60px); z-index: 30; }
 .home-ig { position: fixed; left: 1402px; top: calc(var(--vh) - 60px); z-index: 30; }
 
@@ -400,6 +404,7 @@ html { scroll-snap-type: none; } /* scorrimento libero, nessun aggancio */
 /* smartphone, home: prima schermata solo la GIF, seconda schermata lo schema centrato */
 .ph .pg-vid { height: var(--vh) !important; }
 .ph .pg-vid video { top: calc(var(--vh) / 2 - 219px) !important; }
+.ph .home-vid video { transform: none; width: 350px; height: 438px; } /* smartphone: misure e posizione di prima */
 .ph .net-wrap { display: flex; align-items: center; justify-content: center; padding: 72px 0 0; box-sizing: border-box; overflow: hidden; }
 .ph .net-wrap .net { scroll-snap-align: none; }
 
