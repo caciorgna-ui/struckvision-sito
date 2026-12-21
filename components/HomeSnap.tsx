@@ -6,6 +6,8 @@ import { useEffect } from "react";
 // 2) A personaggio completo, un nuovo gesto porta al grafico (al centro dello schermo); un altro al footer verde.
 // 3) Tornando su dal grafico si ritrova il personaggio completo, e scrollando ancora su l'animazione torna al logo.
 // Col dito: nell'animazione il trascinamento la muove; altrove uno swipe = una sezione.
+// velocità dell'animazione rispetto allo scroll (0.5 = metà: servono il doppio di scatti/trascinamento)
+const SLOW = 0.5;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function HomeSnap() {
@@ -57,7 +59,7 @@ export default function HomeSnap() {
       if (busy || a < 1) return;
       const E = animEnd(), y = scrubbing ? target : window.scrollY, dir = Math.sign(dy);
       // dentro l'animazione: la rotella la muove direttamente
-      if ((dir > 0 && y < E - 1) || (dir < 0 && y > 0 && y <= E + 1)) { scrub(dy); return; }
+      if ((dir > 0 && y < E - 1) || (dir < 0 && y > 0 && y <= E + 1)) { scrub(dy * SLOW); return; }
       // altrove (o a personaggio completo): un nuovo gesto = una sezione
       if (!(quiet || kick)) return;
       go(dir);
@@ -69,7 +71,7 @@ export default function HomeSnap() {
       const s = stops();
       if (Math.abs(d) === 9) return to(d > 0 ? s[3] : 0, 1400);
       const E = s[1], y = scrubbing ? target : window.scrollY;
-      if ((e.key === "ArrowDown" && y < E - 1) || (e.key === "ArrowUp" && y > 0 && y <= E + 1)) return scrub(d * E / 8); // frecce: l'animazione a piccoli passi
+      if ((e.key === "ArrowDown" && y < E - 1) || (e.key === "ArrowUp" && y > 0 && y <= E + 1)) return scrub(d * E / 8 * SLOW); // frecce: l'animazione a piccoli passi
       go(d);
     };
     // dito
@@ -81,7 +83,7 @@ export default function HomeSnap() {
     };
     const tMove = (e: TouchEvent) => {
       if (!tOn) return; e.preventDefault();
-      const y = e.touches[0].clientY, dy = (ty - y) * 1.4; ty = y;
+      const y = e.touches[0].clientY, dy = (ty - y) * 1.4 * SLOW; ty = y;
       if (busy || Math.abs(dy) < 0.5) return;
       const E = animEnd(), cy = scrubbing ? target : window.scrollY, dir = Math.sign(dy);
       if ((dir > 0 && cy < E - 1) || (dir < 0 && cy > 0 && cy <= E + 1)) { tScrub = true; scrub(dy); }
