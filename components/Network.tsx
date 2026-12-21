@@ -31,7 +31,8 @@ function bez(css: string) {
 const EASE_STEP = "cubic-bezier(.25,.46,.45,.94)", EASE_NET = "cubic-bezier(.16,1,.3,1)", EASE_IDLE = "ease-in-out";
 
 // kx: allarga in orizzontale le distanze tra i nodi (schema "ovale"), senza deformare i nodi; solo su schermo orizzontale
-export default function Network({ lang, kx: kx0 = 1 }: { lang: Lang; kx?: number }) {
+// ek: ingrandisce ogni elemento attorno al proprio centro (le linee e la disposizione non cambiano)
+export default function Network({ lang, kx: kx0 = 1, ek: ek0 = 1 }: { lang: Lang; kx?: number; ek?: number }) {
   const router = useRouter();
   const ref = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("step0");
@@ -152,11 +153,12 @@ export default function Network({ lang, kx: kx0 = 1 }: { lang: Lang; kx?: number
   const kx = vert ? 1 : kx0, sx = (cx: number, w: number) => 720 + (cx + w / 2 - 720) * kx - w / 2; // stretch attorno al centro
   svc.forEach((q) => { targets["s:" + q.name] = { x: sx(q.x, q.w), y: q.y, w: q.w, h: q.h, o: q.op }; });
   prj.forEach((q) => { targets["p:" + q.name] = { x: sx(q.x, 24), y: q.y, w: 24, h: 24, o: q.op }; });
+  const ekS = !vert && ek0 !== 1 ? ` scale(${ek0})` : "";
   const apply = () => {
     const now = performance.now(); let busy = false; const A = anim.current;
     for (const k in A) { const a = A[k]; const t = a.d ? Math.min(1, (now - a.t0) / a.d) : 1; if (t < 1) busy = true; const f = a.e(t);
       const c = a.cur; c.x = a.from.x + (a.to.x - a.from.x) * f; c.y = a.from.y + (a.to.y - a.from.y) * f; c.w = a.from.w + (a.to.w - a.from.w) * f; c.h = a.from.h + (a.to.h - a.from.h) * f; c.o = a.from.o + (a.to.o - a.from.o) * f;
-      const el = els.current[k]; if (!el) continue; el.style.transform = `translate3d(${c.x}px,${c.y}px,0)`; el.style.opacity = String(c.o);
+      const el = els.current[k]; if (!el) continue; el.style.transform = `translate3d(${c.x}px,${c.y}px,0)${ekS}`; el.style.opacity = String(c.o);
       if (k[0] !== "p") { el.style.width = c.w + "px"; el.style.height = c.h + "px"; } }
     links.forEach((l, i) => { const ln = lineEls.current[i], p = A["p:" + l.p]?.cur, q = A["s:" + l.s]?.cur; if (!ln || !p || !q) return;
       ln.setAttribute("x1", String(p.x + 12)); ln.setAttribute("y1", String(p.y + 12)); ln.setAttribute("x2", String(q.x + q.w / 2)); ln.setAttribute("y2", String(q.y + q.h / 2)); });

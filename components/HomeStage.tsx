@@ -12,7 +12,8 @@ export const ANIM_FRAMES = 52;
 // centro del disegno in ogni frame (frazione del lato, rispetto al centro), già smussato
 const CEN = [[-0.008, -0.124], [-0.008, -0.123], [-0.008, -0.123], [-0.008, -0.124], [-0.008, -0.124], [-0.008, -0.122], [-0.008, -0.121], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.009, -0.122], [-0.009, -0.122], [-0.009, -0.122], [-0.009, -0.122], [-0.009, -0.122], [-0.008, -0.122], [-0.009, -0.122], [-0.009, -0.122], [-0.011, -0.122], [-0.011, -0.122], [-0.012, -0.122], [-0.013, -0.121], [-0.013, -0.12], [-0.011, -0.118], [-0.009, -0.115], [-0.004, -0.11], [0.002, -0.103], [0.012, -0.093], [0.023, -0.08], [0.037, -0.066], [0.05, -0.053], [0.062, -0.041], [0.071, -0.03], [0.078, -0.019], [0.079, -0.011], [0.076, -0.005], [0.069, 0.001], [0.06, 0.007], [0.051, 0.015], [0.044, 0.021], [0.037, 0.027], [0.032, 0.031], [0.028, 0.034], [0.026, 0.036], [0.024, 0.037], [0.023, 0.037], [0.022, 0.037]];
 // ingombro reale dei nodi nello schema 1440×1100 (misurato sul sito, compresi i nodi aperti): y 114–1006, x fino a 662 px dal centro
-const CONTENT_H = 892 + 32, CONTENT_CY = 560, CONTENT_R = 662;
+const CONTENT_H = 892 + 70, CONTENT_CY = 560, CONTENT_R = 700; // margini già pensati per gli elementi ingranditi (EK)
+const EK = 1.25; // dimensione dei singoli elementi dello schema da computer
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -77,7 +78,7 @@ export default function HomeStage({ lang }: { lang: Lang }) {
       <div className="h-cvw"><div className="h-cv" ref={cvw}><canvas ref={cv} aria-label="Struck Vision" /></div></div>
       <div className="h-scroll t16m" ref={sc}>Scroll ↓</div>
       <div id="h-net" className="h-g" ref={g}>
-        <Network lang={lang} kx={kx} />
+        <Network lang={lang} kx={kx} ek={EK} />
       </div>
     </div>
   </div>);
