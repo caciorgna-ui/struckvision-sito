@@ -51,13 +51,18 @@ html.ftr-full .hdr-bg { opacity: 0; } /* sul footer verde a tutto schermo niente
 .menu .close { display: none; }
 /* home: animazione centrata nello spazio visibile (sotto l'header), più piccola per restare nitida;
    il blocco è alto quanto lo schermo meno 92px, così la prima fila di pallini del grafico (40px sotto il suo inizio) si intravede 24px sopra la barra gialla */
-/* home: animazione a frame guidata dallo scroll (components/HomeAnim.tsx) */
-.h-anim { position: relative; width: 1440px; height: calc(var(--vh) * 2); }
-.h-anim-st { position: sticky; top: 0; height: var(--vh); display: flex; align-items: center; justify-content: center; }
-.h-anim canvas { display: block; width: min(440px, calc(var(--vh) - 220px)); aspect-ratio: 1; }
-/* home: grafico a tutto schermo, rimpicciolito quanto serve perché si veda tutto (--nz dallo script di layout) */
-.h-net { position: relative; width: 1440px; height: var(--vh); display: flex; align-items: center; justify-content: center; padding: 64px 0 40px; box-sizing: border-box; overflow: hidden; }
-html:not(.ph) .h-net > .net { zoom: var(--nz, 1); flex: none; }
+/* home: scena alta 3 schermate con animazione e grafico (components/HomeStage.tsx) */
+.h-stage { position: relative; width: 1440px; height: calc(var(--vh) * 3); }
+.h-st { position: sticky; top: 0; width: 1440px; height: var(--vh); overflow: hidden; }
+.h-cv { position: absolute; left: 50%; top: 50%; width: min(360px, calc(var(--vh) - 320px)); aspect-ratio: 1; margin: calc(min(360px, calc(var(--vh) - 320px)) / -2) 0 0 calc(min(360px, calc(var(--vh) - 320px)) / -2); will-change: transform; }
+.h-cvw { position: absolute; inset: 0; }
+.h-cv canvas { display: block; width: 100%; height: 100%; mix-blend-mode: multiply; } /* il bianco dei frame diventa trasparente: il grafico che sale resta visibile */
+.h-g { position: absolute; left: 0; top: 0; width: 1440px; height: 1100px; transform-origin: 720px 0; will-change: transform; }
+.h-g .net circle.r0 { opacity: calc(1 - var(--arw, 0)); }
+.h-arrows { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.h-arw { transform-box: fill-box; transform-origin: center; opacity: var(--arw, 0); transform: scale(calc(.3 + .7 * var(--arw, 0))); animation: h-bob 1.6s ease-in-out infinite; }
+.h-arw path { fill: none; stroke: #8c8c8c; stroke-width: 1.2; }
+@keyframes h-bob { 50% { translate: 0 4px; } }
 .home-mail { position: fixed; left: 24px; top: calc(var(--vh) - 60px); z-index: 30; }
 .home-ig { position: fixed; left: 1402px; top: calc(var(--vh) - 60px); z-index: 30; }
 
@@ -419,8 +424,12 @@ html { scroll-snap-type: none; } /* scorrimento libero, nessun aggancio */
 /* smartphone, home: prima schermata solo la GIF, seconda schermata lo schema centrato */
 .ph .pg-vid { height: var(--vh) !important; }
 .ph .pg-vid video { top: calc(var(--vh) / 2 - 219px) !important; }
-.ph .h-anim { width: 720px; } .ph .h-anim canvas { width: 520px; }
-.ph .h-net { width: 720px; height: auto; min-height: var(--vh); }
+.ph .h-stage { width: 720px; height: auto; } /* telefono: niente scena, animazione ferma al centro per una schermata e grafico sotto */
+.ph .h-st { position: relative; width: 720px; height: auto; overflow: visible; }
+.ph .h-cvw { position: relative; height: calc(var(--vh) * 2); }
+.ph .h-cv { position: sticky; left: auto; top: calc(var(--vh) / 2 - 240px); width: 480px; margin: 0 auto; }
+.ph .h-g { position: relative; width: 720px; height: auto; transform: none !important; min-height: var(--vh); }
+.ph .h-arrows { display: none; }
 .ph .net-wrap { display: flex; align-items: center; justify-content: center; padding: 72px 0 0; box-sizing: border-box; overflow: hidden; }
 .ph .net-wrap .net { scroll-snap-align: none; }
 

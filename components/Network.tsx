@@ -179,7 +179,7 @@ export default function Network({ lang }: { lang: Lang }) {
   return (<section className="net" ref={ref} style={{ ...vars, ...(vert ? { width: CW, height: CH, zoom: (document.documentElement.classList.contains("ph") ? 720 : 1440) / CW } : {}) }} onClick={bgReset}>
     <svg width={CW} height={CH}>
       {vert ? Array.from({ length: 5 * 10 }).map((_, i) => <circle key={i} cx={24 + (i % 5) * ((CW - 48) / 4)} cy={40 + Math.floor(i / 5) * ((CH - 80) / 9)} r={2} fill="#bfbfbf" />)
-        : Array.from({ length: 63 }).map((_, i) => <circle key={i} cx={24 + (i % 9) * 174} cy={40 + Math.floor(i / 9) * 170} r={2} fill="#bfbfbf" />)}
+        : Array.from({ length: 63 }).map((_, i) => <circle key={i} className={i < 9 ? "r0" : undefined} cx={24 + (i % 9) * 174} cy={40 + Math.floor(i / 9) * 170} r={2} fill="#bfbfbf" />)}
       {links.map((l, i) => { const [a, b] = [center(l.p), center(l.s)]; const [o, y] = linkState(l) as [number, boolean];
         void a; void b; return <line key={i} ref={(e) => { lineEls.current[i] = e; }} stroke={y ? "#ddff00" : "#000"} strokeWidth={1} strokeOpacity={o} />; })}
     </svg>

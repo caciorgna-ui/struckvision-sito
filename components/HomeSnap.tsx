@@ -12,10 +12,10 @@ export default function HomeSnap() {
   useEffect(() => {
     const H = document.documentElement;
     if (H.classList.contains("ph") || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const top = (sel: string) => { const e = document.querySelector(sel); return e ? Math.round(e.getBoundingClientRect().top + window.scrollY) : 0; };
-    // E = fine dell'animazione (personaggio completo): metà del blocco animazione
-    const animEnd = () => { const e = document.querySelector("#h-anim") as HTMLElement | null; return e ? Math.round(e.getBoundingClientRect().height / 2) : 0; };
-    const stops = () => { const max = H.scrollHeight - window.innerHeight; return [0, animEnd(), Math.min(max, top("#h-net")), max]; };
+    // la scena è alta 3 schermate: 1 = personaggio completo (fine animazione), 2 = grafico intero al centro
+    const sh = () => { const e = document.querySelector("#h-stage") as HTMLElement | null; return e ? e.getBoundingClientRect().height / 3 : window.innerHeight; };
+    const animEnd = () => Math.round(sh());
+    const stops = () => { const max = H.scrollHeight - window.innerHeight; return [0, animEnd(), Math.min(max, Math.round(sh() * 2)), max]; };
 
     let busy = false, raf = 0, lastWheel = 0, prevAbs = 0;
     // scrub: lo scroll insegue dolcemente il punto indicato dalla rotella
