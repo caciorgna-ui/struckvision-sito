@@ -21,7 +21,7 @@ export default function Header({ lang }: { lang: Lang }) {
     <button className={`burger ${open ? "on" : ""}`} aria-label={open ? "Close" : "Menu"} aria-expanded={open} onClick={() => setOpen(!open)}><i style={{ top: 8 }} /><i style={{ top: 15 }} /></button>
     <div className={`menu ${open ? "open" : ""}`}>
       <div className="lp">
-        <div className="ph" style={{ backgroundImage: "url(/img/032.jpg)" }} /><div className="sh" />
+        <div className="ph" style={{ backgroundImage: "url(/img/menu.jpg)" }} /><div className="sh" />
         <div className="abs m10 fade" style={{ left: 649, top: 24, color: "#fff" }}>© 2026</div>
       </div>
       <div className="rp">
