@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 // Cursore custom del vecchio sito (struckvision.com), stesso disegno e stesso comportamento:
-// - mirino a croce 16 px che segue il mouse quasi subito (0,15 s) + pallino che lo segue più lento (0,4 s), in negativo sullo sfondo;
+// - mirino a croce 16 px che segue il mouse quasi subito + pallino che lo segue appena dietro, in negativo sullo sfondo;
 // - su link/pulsanti/campi: il mirino ruota di 180° e si ingrandisce, le linee si accorciano, il pallino diventa un ovale;
 // - al clic si rimpicciolisce e torna con un piccolo rimbalzo; sparisce quando il mouse esce dalla finestra;
 // - [data-hide-cursor] lo nasconde; su schermi touch non c'è.
@@ -26,13 +26,15 @@ export default function Cursor() {
     x.current = X; f.current = F;
     const m = { x: innerWidth / 2, y: innerHeight / 2 }, a = { ...m }, b = { ...m };
     let raf = 0, last = performance.now(), seen = false;
-    const step = (v: { x: number; y: number }, d: number, dt: number) => {
-      const t = Math.min(dt / d, 1), k = 1 - (1 - t) * (1 - t); // power1.out ripartito a ogni frame, come gsap
+    // inseguimento esponenziale con le costanti misurate sul vecchio sito (gsap.to ripartito a ogni frame):
+    // mirino ~42 ms, pallino ~110 ms (metà strada in ~90 ms, quasi arrivato in ~200 ms)
+    const step = (v: { x: number; y: number }, tau: number, dt: number) => {
+      const k = 1 - Math.exp(-dt / tau);
       v.x += (m.x - v.x) * k; v.y += (m.y - v.y) * k;
     };
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.1); last = now;
-      step(a, 0.15, dt); step(b, 0.4, dt);
+      step(a, 0.042, dt); step(b, 0.11, dt);
       X.style.transform = `translate3d(${a.x}px,${a.y}px,0) translate(-50%,-50%)`;
       F.style.transform = `translate3d(${b.x}px,${b.y}px,0) translate(-50%,-50%)`;
       raf = requestAnimationFrame(tick);
