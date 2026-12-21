@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Network from "./Network";
 import type { Lang } from "@/lib/i18n";
 
@@ -11,10 +11,13 @@ import type { Lang } from "@/lib/i18n";
 export const ANIM_FRAMES = 52;
 // centro del disegno in ogni frame (frazione del lato, rispetto al centro), già smussato
 const CEN = [[-0.008, -0.124], [-0.008, -0.123], [-0.008, -0.123], [-0.008, -0.124], [-0.008, -0.124], [-0.008, -0.122], [-0.008, -0.121], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.008, -0.122], [-0.009, -0.122], [-0.009, -0.122], [-0.009, -0.122], [-0.009, -0.122], [-0.009, -0.122], [-0.008, -0.122], [-0.009, -0.122], [-0.009, -0.122], [-0.011, -0.122], [-0.011, -0.122], [-0.012, -0.122], [-0.013, -0.121], [-0.013, -0.12], [-0.011, -0.118], [-0.009, -0.115], [-0.004, -0.11], [0.002, -0.103], [0.012, -0.093], [0.023, -0.08], [0.037, -0.066], [0.05, -0.053], [0.062, -0.041], [0.071, -0.03], [0.078, -0.019], [0.079, -0.011], [0.076, -0.005], [0.069, 0.001], [0.06, 0.007], [0.051, 0.015], [0.044, 0.021], [0.037, 0.027], [0.032, 0.031], [0.028, 0.034], [0.026, 0.036], [0.024, 0.037], [0.023, 0.037], [0.022, 0.037]];
+// ingombro reale dei nodi nello schema 1440×1100 (misurato sul sito, compresi i nodi aperti): y 114–1006, x fino a 662 px dal centro
+const CONTENT_H = 892 + 32, CONTENT_CY = 560, CONTENT_R = 662;
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function HomeStage({ lang }: { lang: Lang }) {
+  const [kx, setKx] = useState(1), kxRef = useRef(1);
   const stage = useRef<HTMLDivElement>(null), sc = useRef<HTMLDivElement>(null), cvw = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), g = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const ST = stage.current!, SC = sc.current!, CW = cvw.current!, C = cv.current!, G = g.current!, ctx = C.getContext("2d")!, H = document.documentElement;
@@ -52,10 +55,13 @@ export default function HomeStage({ lang }: { lang: Lang }) {
       CW.style.opacity = String(1 - clamp(t * 1.6));
       // grafico: entra dal basso a dimensione piena → al centro, rimpicciolito per starci tutto → di nuovo più grande in uscita
       const gw = G.offsetWidth || 1440, gh = G.offsetHeight || 1100, top = ph ? 96 : 64, bot = 40;
-      const S0 = Math.min(1, (VH - top - bot) / gh);   // scala per vederlo tutto
+      // da computer si adatta ai soli nodi (non a tutto il riquadro dei pallini): più grande; sul telefono a tutto lo schema
+      const nh = ph ? gh : CONTENT_H, cc = ph ? gh / 2 : CONTENT_CY;
+      const S0 = Math.min(ph ? 1 : 1.1, (VH - top - bot) / nh); // scala per vederlo tutto
       const cyFit = top + (VH - top - bot) / 2;           // centro dello spazio tra header e barra
-      let S = 1 + (S0 - 1) * et, Y = VH + (cyFit - gh * S0 / 2 - VH) * et;
-      if (x > 0) { S = S0 + (Math.min(1, S0 * 1.35) - S0) * ex; Y = cyFit - gh * S / 2; }
+      if (!ph) { const k = Math.max(1, Math.min(1.3, 680 / (CONTENT_R * S0))); if (Math.abs(k - kxRef.current) > 0.01) { kxRef.current = k; setKx(k); } }
+      let S = 1 + (S0 - 1) * et, Y = VH + (cyFit - cc * S0 - VH) * et;
+      if (x > 0) { S = S0 + (Math.min(1.25, S0 * 1.35) - S0) * ex; Y = cyFit - cc * S; }
       G.style.transformOrigin = `${gw / 2}px 0`;
       G.style.transform = `translate3d(0, ${Y}px, 0) scale(${S})`;
       // il grafico si apre quando arriva al centro e si richiude quando esce (in entrambe le direzioni)
@@ -71,7 +77,7 @@ export default function HomeStage({ lang }: { lang: Lang }) {
       <div className="h-cvw"><div className="h-cv" ref={cvw}><canvas ref={cv} aria-label="Struck Vision" /></div></div>
       <div className="h-scroll t16m" ref={sc}>Scroll ↓</div>
       <div id="h-net" className="h-g" ref={g}>
-        <Network lang={lang} />
+        <Network lang={lang} kx={kx} />
       </div>
     </div>
   </div>);

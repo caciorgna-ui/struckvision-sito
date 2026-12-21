@@ -58,6 +58,7 @@ html.ftr-full .hdr-bg { opacity: 0; } /* sul footer verde a tutto schermo niente
 .h-cvw { position: absolute; inset: 0; }
 .h-cv canvas { display: block; width: 100%; height: 100%; mix-blend-mode: multiply; } /* il bianco dei frame diventa trasparente: il grafico che sale resta visibile */
 .h-g { position: absolute; left: 0; top: 0; width: 1440px; transform-origin: 720px 0; will-change: transform; }
+html:not(.ph) .h-g .net { overflow: visible; } /* schema allargato: nodi e pallini possono uscire dal riquadro 1440 */
 .home-mail { position: fixed; left: 24px; top: calc(var(--vh) - 60px); z-index: 30; }
 .home-ig { position: fixed; left: 1402px; top: calc(var(--vh) - 60px); z-index: 30; }
 

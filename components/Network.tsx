@@ -30,7 +30,8 @@ function bez(css: string) {
 }
 const EASE_STEP = "cubic-bezier(.25,.46,.45,.94)", EASE_NET = "cubic-bezier(.16,1,.3,1)", EASE_IDLE = "ease-in-out";
 
-export default function Network({ lang }: { lang: Lang }) {
+// kx: allarga in orizzontale le distanze tra i nodi (schema "ovale"), senza deformare i nodi; solo su schermo orizzontale
+export default function Network({ lang, kx: kx0 = 1 }: { lang: Lang; kx?: number }) {
   const router = useRouter();
   const ref = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("step0");
@@ -148,8 +149,9 @@ export default function Network({ lang }: { lang: Lang }) {
   };
   // destinazioni di ogni elemento; il motore le raggiunge con la curva della fase corrente
   const targets: Record<string, Box> = { hub: { x: hubBox[0], y: hubBox[1], w: hubBox[2], h: hubBox[3], o: focus ? 0 : 1 } };
-  svc.forEach((q) => { targets["s:" + q.name] = { x: q.x, y: q.y, w: q.w, h: q.h, o: q.op }; });
-  prj.forEach((q) => { targets["p:" + q.name] = { x: q.x, y: q.y, w: 24, h: 24, o: q.op }; });
+  const kx = vert ? 1 : kx0, sx = (cx: number, w: number) => 720 + (cx + w / 2 - 720) * kx - w / 2; // stretch attorno al centro
+  svc.forEach((q) => { targets["s:" + q.name] = { x: sx(q.x, q.w), y: q.y, w: q.w, h: q.h, o: q.op }; });
+  prj.forEach((q) => { targets["p:" + q.name] = { x: sx(q.x, 24), y: q.y, w: 24, h: 24, o: q.op }; });
   const apply = () => {
     const now = performance.now(); let busy = false; const A = anim.current;
     for (const k in A) { const a = A[k]; const t = a.d ? Math.min(1, (now - a.t0) / a.d) : 1; if (t < 1) busy = true; const f = a.e(t);
@@ -188,7 +190,7 @@ export default function Network({ lang }: { lang: Lang }) {
   return (<section className="net" ref={ref} style={{ ...vars, ...(vert ? { width: CW, height: CH, zoom: (document.documentElement.classList.contains("ph") ? 720 : 1440) / CW } : {}) }} onClick={bgReset}>
     <svg width={CW} height={CH}>
       {vert ? Array.from({ length: 5 * 10 }).map((_, i) => <circle key={i} cx={24 + (i % 5) * ((CW - 48) / 4)} cy={40 + Math.floor(i / 5) * ((CH - 80) / 9)} r={2} fill="#bfbfbf" />)
-        : Array.from({ length: 63 }).map((_, i) => <circle key={i} className={i < 9 ? "r0" : undefined} cx={24 + (i % 9) * 174} cy={40 + Math.floor(i / 9) * 170} r={2} fill="#bfbfbf" />)}
+        : Array.from({ length: 63 }).map((_, i) => <circle key={i} className={i < 9 ? "r0" : undefined} cx={720 + (24 + (i % 9) * 174 - 720) * (vert ? 1 : kx0)} cy={40 + Math.floor(i / 9) * 170} r={2} fill="#bfbfbf" />)}
       {links.map((l, i) => { const [a, b] = [center(l.p), center(l.s)]; const [o, y] = linkState(l) as [number, boolean];
         void a; void b; return <line key={i} ref={(e) => { lineEls.current[i] = e; }} stroke={y ? "#ddff00" : "#000"} strokeWidth={1} strokeOpacity={o} />; })}
     </svg>
