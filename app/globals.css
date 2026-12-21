@@ -57,12 +57,7 @@ html.ftr-full .hdr-bg { opacity: 0; } /* sul footer verde a tutto schermo niente
 .h-cv { --cs: min(288px, calc((var(--vh) - 320px) * .8)); position: absolute; left: 50%; top: 50%; width: var(--cs); aspect-ratio: 1; margin: calc(var(--cs) / -2) 0 0 calc(var(--cs) / -2); will-change: transform; }
 .h-cvw { position: absolute; inset: 0; }
 .h-cv canvas { display: block; width: 100%; height: 100%; mix-blend-mode: multiply; } /* il bianco dei frame diventa trasparente: il grafico che sale resta visibile */
-.h-g { position: absolute; left: 0; top: 0; width: 1440px; height: 1100px; transform-origin: 720px 0; will-change: transform; }
-.h-g .net circle.r0 { opacity: calc(1 - var(--arw, 0)); }
-.h-arrows { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-.h-arw { transform-box: fill-box; transform-origin: center; opacity: var(--arw, 0); transform: scale(calc(.3 + .7 * var(--arw, 0))); animation: h-bob 1.6s ease-in-out infinite; }
-.h-arw path { fill: none; stroke: #8c8c8c; stroke-width: 1; }
-@keyframes h-bob { 50% { translate: 0 3px; } }
+.h-g { position: absolute; left: 0; top: 0; width: 1440px; transform-origin: 720px 0; will-change: transform; }
 .home-mail { position: fixed; left: 24px; top: calc(var(--vh) - 60px); z-index: 30; }
 .home-ig { position: fixed; left: 1402px; top: calc(var(--vh) - 60px); z-index: 30; }
 
@@ -424,12 +419,8 @@ html { scroll-snap-type: none; } /* scorrimento libero, nessun aggancio */
 /* smartphone, home: prima schermata solo la GIF, seconda schermata lo schema centrato */
 .ph .pg-vid { height: var(--vh) !important; }
 .ph .pg-vid video { top: calc(var(--vh) / 2 - 219px) !important; }
-.ph .h-stage { width: 720px; height: auto; } /* telefono: niente scena, animazione ferma al centro per una schermata e grafico sotto */
-.ph .h-st { position: relative; width: 720px; height: auto; overflow: visible; }
-.ph .h-cvw { position: relative; height: calc(var(--vh) * 2); }
-.ph .h-cv { position: sticky; left: auto; top: calc(var(--vh) / 2 - 192px); width: 384px; margin: 0 auto; }
-.ph .h-g { position: relative; width: 720px; height: auto; transform: none !important; min-height: var(--vh); }
-.ph .h-arrows { display: none; }
+.ph .h-stage, .ph .h-st, .ph .h-g { width: 720px; } /* telefono: stessa scena, impaginata a 720 */
+.ph .h-cv { --cs: 384px; }
 .ph .net-wrap { display: flex; align-items: center; justify-content: center; padding: 72px 0 0; box-sizing: border-box; overflow: hidden; }
 .ph .net-wrap .net { scroll-snap-align: none; }
 
@@ -542,3 +533,4 @@ html.cc, html.cc * { cursor: none !important; }
 .ph .ftr2 .f-bot { width: 672px; bottom: 180px; }
 .ph .ftr2 .f-clock { left: 605px; }
 .ph .ftr2 .f-big { width: 720px; height: 170px; }
+html.snap, html.snap body { overscroll-behavior: none; }

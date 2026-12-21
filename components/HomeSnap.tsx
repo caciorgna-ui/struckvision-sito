@@ -1,17 +1,17 @@
 "use client";
 import { useEffect } from "react";
 
-// Scroll controllato della home (solo da computer, con mouse o trackpad).
+// Scroll controllato della home: computer (rotella/trackpad/tastiera), tablet e telefono (dito).
 // 1) Prima schermata: la rotella/trackpad muove l'animazione avanti e indietro, al ritmo di chi scrolla (ci si può "giocare").
 // 2) A personaggio completo, un nuovo gesto porta al grafico (al centro dello schermo); un altro al footer verde.
 // 3) Tornando su dal grafico si ritrova il personaggio completo, e scrollando ancora su l'animazione torna al logo.
-// Sul telefono e sui tablet lo scroll resta libero (l'animazione segue comunque lo scroll).
+// Col dito: nell'animazione il trascinamento la muove; altrove uno swipe = una sezione.
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function HomeSnap() {
   useEffect(() => {
     const H = document.documentElement;
-    if (H.classList.contains("ph") || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    H.classList.add("snap"); // niente rimbalzo/ricarica tirando la pagina
     // la scena è alta 3 schermate: 1 = personaggio completo (fine animazione), 2 = grafico intero al centro
     const sh = () => { const e = document.querySelector("#h-stage") as HTMLElement | null; return e ? e.getBoundingClientRect().height / 3 : window.innerHeight; };
     const animEnd = () => Math.round(sh());
@@ -72,8 +72,34 @@ export default function HomeSnap() {
       if ((e.key === "ArrowDown" && y < E - 1) || (e.key === "ArrowUp" && y > 0 && y <= E + 1)) return scrub(d * E / 8); // frecce: l'animazione a piccoli passi
       go(d);
     };
+    // dito
+    let ty = 0, ty0 = 0, tOn = false, tScrub = false;
+    const tStart = (e: TouchEvent) => {
+      const t = e.target as Element;
+      tOn = e.touches.length === 1 && !menuOpen() && !t.closest(".net .nd"); // trascinare i punti del grafico resta possibile
+      if (!tOn) return; ty = ty0 = e.touches[0].clientY; tScrub = false;
+    };
+    const tMove = (e: TouchEvent) => {
+      if (!tOn) return; e.preventDefault();
+      const y = e.touches[0].clientY, dy = (ty - y) * 1.4; ty = y;
+      if (busy || Math.abs(dy) < 0.5) return;
+      const E = animEnd(), cy = scrubbing ? target : window.scrollY, dir = Math.sign(dy);
+      if ((dir > 0 && cy < E - 1) || (dir < 0 && cy > 0 && cy <= E + 1)) { tScrub = true; scrub(dy); }
+    };
+    const tEnd = () => {
+      if (!tOn) return; tOn = false;
+      const d = ty0 - ty;
+      if (!busy && !tScrub && Math.abs(d) > 40) go(Math.sign(d));
+    };
     window.addEventListener("wheel", wheel, { passive: false }); window.addEventListener("keydown", key);
-    return () => { cancelAnimationFrame(raf); cancelAnimationFrame(sraf); window.removeEventListener("wheel", wheel); window.removeEventListener("keydown", key); };
+    document.addEventListener("touchstart", tStart, { passive: true }); document.addEventListener("touchmove", tMove, { passive: false });
+    document.addEventListener("touchend", tEnd); document.addEventListener("touchcancel", tEnd);
+    return () => {
+      cancelAnimationFrame(raf); cancelAnimationFrame(sraf); H.classList.remove("snap");
+      window.removeEventListener("wheel", wheel); window.removeEventListener("keydown", key);
+      document.removeEventListener("touchstart", tStart); document.removeEventListener("touchmove", tMove);
+      document.removeEventListener("touchend", tEnd); document.removeEventListener("touchcancel", tEnd);
+    };
   }, []);
   return null;
 }
