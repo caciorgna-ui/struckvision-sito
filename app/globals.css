@@ -534,3 +534,6 @@ html.cc, html.cc * { cursor: none !important; }
 .ph .ftr2 .f-clock { left: 605px; }
 .ph .ftr2 .f-big { width: 720px; height: 170px; }
 html.snap, html.snap body { overscroll-behavior: none; }
+html.snap { scrollbar-width: none; } html.snap::-webkit-scrollbar { display: none; } /* home: niente barra di scorrimento */
+.h-scroll { position: absolute; left: 0; width: 100%; bottom: 64px; text-align: center; z-index: 2; pointer-events: none; }
+.ph .h-scroll { font-size: 16.8px; line-height: 24px; bottom: 80px; } /* come "Struck Vision" nell'header del telefono */

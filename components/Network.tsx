@@ -50,17 +50,26 @@ export default function Network({ lang }: { lang: Lang }) {
   const links = useMemo(() => PRJ_ORDER.flatMap((pn) => (pdata[pn]?.services || []).filter((s) => SVC_ORDER.includes(s)).map((s) => ({ p: pn, s }))), [pdata, PRJ_ORDER]);
   const linked = (pn: string, s: string) => links.some((l) => l.p === pn && l.s === s);
 
-  // sequenza di entrata (Step 0 → 1 → 2 → Idle) e loop Idle A ↔ Idle B
+  // sequenza di apertura (Step 0 → 1 → 2 → Idle, veloce) e chiusura (→ Step 0).
+  // In home la scena manda "sv-net" (true = apri, false = chiudi) ogni volta che il grafico entra o esce scrollando;
+  // senza la scena si apre una volta quando diventa visibile.
   useEffect(() => {
-    const el = ref.current!; let timers: ReturnType<typeof setTimeout>[] = []; let started = false;
+    const el = ref.current!; let timers: ReturnType<typeof setTimeout>[] = []; let started = false, driven = false;
     const at = (ms: number, f: () => void) => timers.push(setTimeout(f, ms));
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const open = () => {
+      clear();
+      at(120, () => { setDur([500, EASE_STEP]); setPhase("step1"); });
+      at(120 + 500 + 100, () => { setDur([550, EASE_STEP]); setPhase("step2"); });
+      at(120 + 500 + 100 + 550 + 100, () => { setDur([500, EASE_STEP]); setPhase("idleA"); });
+    };
+    const close = () => { clear(); setFocus(null); setHov(null); setDur([450, EASE_STEP]); setPhase("step0"); };
+    const ev = (e: Event) => { driven = true; if ((e as CustomEvent<boolean>).detail) open(); else close(); };
+    window.addEventListener("sv-net", ev);
     const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting || started) return; started = true;
-      at(600, () => { setDur([900, EASE_STEP]); setPhase("step1"); });
-      at(600 + 900 + 300, () => { setDur([1000, EASE_STEP]); setPhase("step2"); });
-      at(600 + 900 + 300 + 1000 + 300, () => { setDur([900, EASE_STEP]); setPhase("idleA"); });
+      if (driven || !e.isIntersecting || started) return; started = true; open();
     }, { threshold: 0.25 });
-    io.observe(el); return () => { io.disconnect(); timers.forEach(clearTimeout); };
+    io.observe(el); return () => { io.disconnect(); clear(); window.removeEventListener("sv-net", ev); };
   }, []);
   useEffect(() => {
     if (hov || focus || (phase !== "idleA" && phase !== "idleB")) return;

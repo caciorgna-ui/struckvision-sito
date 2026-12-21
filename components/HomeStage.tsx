@@ -15,11 +15,12 @@ const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function HomeStage({ lang }: { lang: Lang }) {
-  const stage = useRef<HTMLDivElement>(null), cvw = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), g = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null), sc = useRef<HTMLDivElement>(null), cvw = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), g = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const ST = stage.current!, CW = cvw.current!, C = cv.current!, G = g.current!, ctx = C.getContext("2d")!, H = document.documentElement;
+    const ST = stage.current!, SC = sc.current!, CW = cvw.current!, C = cv.current!, G = g.current!, ctx = C.getContext("2d")!, H = document.documentElement;
     const imgs: (HTMLImageElement | null)[] = Array(ANIM_FRAMES).fill(null);
-    let dirty = true, alive = true, raf = 0, lastKey = "";
+    let dirty = true, alive = true, raf = 0, lastKey = "", netOpen: boolean | null = null;
+    window.dispatchEvent(new CustomEvent("sv-net", { detail: false })); // la scena comanda apertura e chiusura del grafico
     const load = (i: number) => new Promise<void>((res) => {
       const im = new Image(); im.decoding = "async"; im.src = `/anim/${String(i).padStart(2, "0")}.webp`;
       im.onload = () => { imgs[i] = im; dirty = true; res(); }; im.onerror = () => res();
@@ -57,6 +58,10 @@ export default function HomeStage({ lang }: { lang: Lang }) {
       if (x > 0) { S = S0 + (Math.min(1, S0 * 1.35) - S0) * ex; Y = cyFit - gh * S / 2; }
       G.style.transformOrigin = `${gw / 2}px 0`;
       G.style.transform = `translate3d(0, ${Y}px, 0) scale(${S})`;
+      // il grafico si apre quando arriva al centro e si richiude quando esce (in entrambe le direzioni)
+      const open = u > 1.55 && u < 2.45;
+      if (open !== netOpen) { netOpen = open; window.dispatchEvent(new CustomEvent("sv-net", { detail: open })); }
+      SC.style.opacity = String(1 - clamp(u * 10)); // "Scroll ↓" sparisce appena si comincia a scrollare
     };
     raf = requestAnimationFrame(frame);
     return () => { alive = false; cancelAnimationFrame(raf); };
@@ -64,6 +69,7 @@ export default function HomeStage({ lang }: { lang: Lang }) {
   return (<div id="h-stage" className="h-stage" ref={stage}>
     <div className="h-st">
       <div className="h-cvw"><div className="h-cv" ref={cvw}><canvas ref={cv} aria-label="Struck Vision" /></div></div>
+      <div className="h-scroll t16m" ref={sc}>Scroll ↓</div>
       <div id="h-net" className="h-g" ref={g}>
         <Network lang={lang} />
       </div>
