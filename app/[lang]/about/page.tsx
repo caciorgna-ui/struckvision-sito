@@ -1,7 +1,6 @@
 import Enter from "@/components/Enter";
 import { Rule, Cell, FW } from "@/components/Ph";
 import Footer from "@/components/Footer";
-import FooterSnap from "@/components/FooterSnap";
 import { getSite } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
 export default async function About({ params }: { params: Promise<{ lang: Lang }> }) {
@@ -34,6 +33,5 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
       </Enter>
     </div>
     <Footer lang={lang} />
-    <FooterSnap />
   </>);
 }
