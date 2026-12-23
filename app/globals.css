@@ -33,12 +33,12 @@ img { display: block; }
 .cell:hover > .img { filter: grayscale(0); }
 
 /* header */
-.hdr-bg { position: fixed; left: 0; top: 0; width: 1440px; height: 72px; background: rgba(255,255,255,.86); z-index: 50; transition: opacity .3s; }
+.hdr-bg { position: fixed; left: 0; top: 0; width: 1440px; height: 60px; background: rgba(255,255,255,.86); z-index: 50; transition: opacity .3s; }
 html.ftr-full .hdr-bg { opacity: 0; } /* sul footer verde a tutto schermo niente fascia bianca */
-.hdr-logo { position: fixed; left: 24px; top: 18px; z-index: 51; } /* Figma 02 Home: logo a y 18 */
-.hdr-lang { position: fixed; left: 1311px; top: 26px; z-index: 51; display: flex; gap: 10px; }
+.hdr-logo { position: fixed; left: 24px; top: 18px; z-index: 51; font-size: 16px; line-height: 24px; } /* Figma 02 Home: logo 16/24 a y 18, fascia alta 60 */
+.hdr-lang { position: fixed; left: 1311px; top: 20px; z-index: 51; display: flex; gap: 10px; }
 .hdr-lang a { color: #999; } .hdr-lang a.on { color: #000; }
-.burger { position: fixed; left: 1376px; top: 24px; width: 40px; height: 24px; z-index: 101; }
+.burger { position: fixed; left: 1376px; top: 18px; width: 40px; height: 24px; z-index: 101; }
 .burger i { position: absolute; left: 0; width: 40px; height: 1px; background: #000;
   /* chiusura (X -> due linee): prima si raddrizzano, poi si separano */
   transition: rotate .22s var(--ease), scale .22s var(--ease), translate .22s var(--ease) .2s; }
@@ -78,7 +78,7 @@ html:not(.ph) .h-g .net { overflow: visible; } /* schema allargato: nodi e palli
 .menu .lp .sh { position: absolute; inset: 0; background: rgba(0,0,0,.1); }
 .menu .fade { opacity: 0; transform: translateY(15px); transition: opacity .3s, transform .3s; }
 .menu.open .fade { opacity: 1; transform: none; transition: opacity .6s var(--ease) .55s, transform .6s var(--ease) .55s; }
-.menu .mlogo { position: absolute; left: 24px; top: 18px; color: #fff; z-index: 2; opacity: 0; transition: opacity .3s; }
+.menu .mlogo { position: absolute; left: 24px; top: 18px; font-size: 16px; line-height: 24px; color: #fff; z-index: 2; opacity: 0; transition: opacity .3s; }
 .menu.open .mlogo { opacity: 1; transition-delay: .3s; }
 .menu .links { position: absolute; left: 24px; bottom: 44px; width: 672px; height: 224px; }
 .menu .links a { position: absolute; left: 40px; }
@@ -536,5 +536,5 @@ html.cc, html.cc * { cursor: none !important; }
 .ph .ftr2 .f-big { width: 720px; height: 170px; }
 html.snap, html.snap body { overscroll-behavior: none; }
 html.snap { scrollbar-width: none; } html.snap::-webkit-scrollbar { display: none; } /* home: niente barra di scorrimento */
-.h-scroll { position: absolute; left: 0; width: 100%; bottom: 64px; text-align: center; z-index: 2; pointer-events: none; }
+.h-scroll { position: absolute; left: 0; width: 100%; bottom: 64px; text-align: center; z-index: 2; pointer-events: none; font-size: 16px; line-height: 24px; } /* come "Struck Vision" nell'header */
 .ph .h-scroll { font-size: 16.8px; line-height: 24px; bottom: 80px; } /* come "Struck Vision" nell'header del telefono */
