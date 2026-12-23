@@ -38,7 +38,7 @@ html.ftr-full .hdr-bg { opacity: 0; } /* sul footer verde a tutto schermo niente
 .hdr-logo { position: fixed; left: 24px; top: 18px; z-index: 51; font-size: 16px; line-height: 24px; } /* Figma 02 Home: logo 16/24 a y 18, fascia alta 61 */
 .hdr-lang { position: fixed; left: 1311px; top: 20px; z-index: 51; display: flex; gap: 10px; } /* Figma 02 Home: y 20 */
 .hdr-lang a { color: #999; } .hdr-lang a.on { color: #000; }
-.burger { position: fixed; left: 1376px; top: 19px; width: 40px; height: 24px; z-index: 101; } /* Figma 02 Home: y 19 (aperto diventa la X del menu) */
+.burger { position: fixed; left: 1376px; top: 18px; width: 40px; height: 24px; z-index: 101; } /* Figma 02 Home: y 18 (aperto diventa la X del menu) */
 .burger i { position: absolute; left: 0; width: 40px; height: 1px; background: #000;
   /* chiusura (X -> due linee): prima si raddrizzano, poi si separano */
   transition: rotate .22s var(--ease), scale .22s var(--ease), translate .22s var(--ease) .2s; }
