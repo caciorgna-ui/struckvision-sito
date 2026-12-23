@@ -388,7 +388,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ph .marquee { width: 720px; }
 .ph .home-ig { left: 682px; }
 .ph .i-wrap, .ph .i-stage { width: 720px !important; }
-.ph .i-tag { left: 24px !important; top: 500px !important; }
+.ph .i-tag { left: 24px !important; right: auto !important; top: calc(50% + 70px) !important; text-align: left !important; }
 /* home: video al centro */
 .ph .pg-vid { width: 720px !important; }
 .ph .pg-vid video { left: 185px !important; }

@@ -66,10 +66,13 @@ export default function Intro() {
   const tgOut = p2i(seg(t, TAG_OUT, 0.4));
   return (<div ref={wrap} className="i-wrap" style={{ position: "fixed", left: 0, top: 0, width: 1440, height: "var(--vh)", background: "#000", zIndex: 200 }}>
     <div className="i-stage" style={{ position: "absolute", left: 0, top: "calc(var(--vh) / 2 - 450px)", width: 1440, height: 900, opacity: grp }}>
-      <div className="abs i-logo" style={{ left: 24, top: 460, fontWeight: 500, fontSize: 14, lineHeight: "20px", color: "#ddff00", opacity: lgIn * (1 - lgOut), transform: `translateY(${20 * (1 - lgIn) - 10 * lgOut}px)` }}>Struck Vision</div>
-      <div className="abs i-coords" style={{ left: 121, top: 438, fontFamily: "Suisse Mono, monospace", fontSize: 10, lineHeight: "12.5px", color: "#fff", opacity: coIn * (1 - coOut), transform: `translateY(${10 * (1 - coIn)}px)`, whiteSpace: "pre" }}>
-        <div>{sh[0]}</div><div style={{ marginTop: 3 }}>{sh[1]}</div></div>
-      <div className="abs i-tag" style={{ left: 1150, top: 440, color: "#ddff00", whiteSpace: "pre", opacity: 1 - tgOut, transform: `translateY(${-10 * tgOut}px)` }}>
+      {/* come nel vecchio sito: logo e coordinate affiancati (16 px) e centrati tra loro; claim a destra; tutto sulla linea di metà schermo */}
+      <div className="i-grp" style={{ position: "absolute", left: 24, top: "50%", transform: "translateY(-50%)", display: "flex", alignItems: "center", gap: 16 }}>
+        <div className="i-logo" style={{ fontWeight: 500, fontSize: 14, lineHeight: "20px", color: "#ddff00", whiteSpace: "nowrap", opacity: lgIn * (1 - lgOut), transform: `translateY(${20 * (1 - lgIn) - 10 * lgOut}px)` }}>Struck Vision</div>
+        <div className="i-coords" style={{ fontFamily: "Suisse Mono, monospace", fontSize: 10, lineHeight: "12.5px", color: "#fff", opacity: coIn * (1 - coOut), transform: `translateY(${10 * (1 - coIn)}px)`, whiteSpace: "pre" }}>
+          <div>{sh[0]}</div><div style={{ marginTop: 3 }}>{sh[1]}</div></div>
+      </div>
+      <div className="i-tag" style={{ position: "absolute", right: 24, top: "50%", fontSize: 14, lineHeight: "20px", color: "#ddff00", whiteSpace: "pre", textAlign: "right", opacity: 1 - tgOut, transform: `translateY(calc(-50% - ${10 * tgOut}px))` }}>
         <span className="g1">{chars(G1, t, G1_IN)}</span> <span className="g2">{chars(G2, t, G2_IN)}</span>
       </div>
     </div>
