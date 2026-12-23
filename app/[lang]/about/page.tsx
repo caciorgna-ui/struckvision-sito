@@ -20,9 +20,8 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
     </div>
     {/* desktop: come Figma "Page / About · State=Visible" */}
     <div className="dsk" style={{ position: "relative", width: 1440, height: 1036 }}>
-      <Enter style={{ position: "absolute", left: 24, top: 94, width: 970 }}><div style={{ fontSize: 14, lineHeight: "19px" }}>{a.statement}</div></Enter>
+      <Enter style={{ position: "absolute", left: 24, top: 148, width: 970 }}><div style={{ fontSize: 14, lineHeight: "19px" }}>{a.statement}</div></Enter>
       <Enter style={{ position: "absolute", left: 24, top: 159, width: 1392, height: 475 }}>
-        <div className="rule" style={{ left: 0, top: 0, width: 1392 }} />
         <div className="cell" style={{ left: 0, top: 15, width: 690, height: 460 }}><div className="img" style={{ backgroundImage: `url(${i1})` }} /></div>
         <div className="cell" style={{ left: 702, top: 15, width: 690, height: 460 }}><div className="img" style={{ backgroundImage: `url(${i2})` }} /></div>
       </Enter>
