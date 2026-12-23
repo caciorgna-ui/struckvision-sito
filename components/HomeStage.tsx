@@ -68,7 +68,7 @@ export default function HomeStage({ lang }: { lang: Lang }) {
       // il grafico si apre quando arriva al centro e si richiude quando esce (in entrambe le direzioni)
       const open = u > 1.55 && u < 2.45;
       if (open !== netOpen) { netOpen = open; window.dispatchEvent(new CustomEvent("sv-net", { detail: open })); }
-      SC.style.opacity = String(1 - clamp(u * 10)); // "Scroll ↓" sparisce appena si comincia a scrollare
+      SC.style.opacity = String(1 - clamp((u - 1) / 0.25)); // "Scroll ↓" resta per tutta l'animazione e svanisce quando sale il grafico
     };
     raf = requestAnimationFrame(frame);
     return () => { alive = false; cancelAnimationFrame(raf); };
