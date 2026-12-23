@@ -18,14 +18,15 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
         <div className="m10 mute" style={{ marginTop: 40 }}>{a.lLoc}</div><div className="t14" style={{ marginTop: 5 }}>{a.locations}</div>
       </Enter>
     </div>
-    <div className="dsk" style={{ position: "relative", width: 1440, height: 1106 }}>
-      <Enter style={{ position: "absolute", left: 24, top: 94, width: 920 }}><div style={{ fontSize: 24, lineHeight: "28px" }}>{a.statement}</div></Enter>
-      <Enter style={{ position: "absolute", left: 24, top: 246, width: 1392, height: 486 }}>
-        <div className="rule" style={{ left: 0, top: 0, width: 1392 }} /><div className="tick" style={{ left: 0, top: 0 }} /><div className="tick" style={{ left: 695.5, top: 0 }} />
-        <div className="cell" style={{ left: 4, top: 26, width: 688, height: 460 }}><div className="img" style={{ backgroundImage: `url(${i1})` }} /></div>
-        <div className="cell" style={{ left: 700, top: 26, width: 688, height: 460 }}><div className="img" style={{ backgroundImage: `url(${i2})` }} /></div>
+    {/* desktop: come Figma "Page / About · State=Visible" */}
+    <div className="dsk" style={{ position: "relative", width: 1440, height: 1036 }}>
+      <Enter style={{ position: "absolute", left: 24, top: 94, width: 920 }}><div style={{ fontSize: 20, lineHeight: "26px" }}>{a.statement}</div></Enter>
+      <Enter style={{ position: "absolute", left: 24, top: 159, width: 1392, height: 475 }}>
+        <div className="rule" style={{ left: 0, top: 0, width: 1392 }} />
+        <div className="cell" style={{ left: 0, top: 15, width: 690, height: 460 }}><div className="img" style={{ backgroundImage: `url(${i1})` }} /></div>
+        <div className="cell" style={{ left: 702, top: 15, width: 690, height: 460 }}><div className="img" style={{ backgroundImage: `url(${i2})` }} /></div>
       </Enter>
-      <Enter style={{ position: "absolute", left: 0, top: 792, width: 1440, height: 164 }}>
+      <Enter style={{ position: "absolute", left: 0, top: 694, width: 1440, height: 164 }}>
         <div className="abs m10 mute" style={{ left: 24, top: 0 }}>{a.lStudio}</div><div className="abs t14" style={{ left: 24, top: 18, width: 560 }}>{a.studio}</div>
         <div className="abs m10 mute" style={{ left: 740, top: 0 }}>{a.lMethod}</div><div className="abs t14" style={{ left: 740, top: 18, width: 560 }}>{a.method}</div>
         <div className="abs m10 mute" style={{ left: 740, top: 106 }}>{a.lLoc}</div><div className="abs t14" style={{ left: 740, top: 124, width: 560 }}>{a.locations}</div>
