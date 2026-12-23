@@ -18,26 +18,33 @@ export default function Footer({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     const B = box.current!, BR = bar.current!, BT = barTx.current!, C = cv.current!, ctx = C.getContext("2d")!, H = document.documentElement;
-    let raf = 0, last = performance.now(), phase = 0, ready = false, big = 220;
+    let raf = 0, last = performance.now(), phase = 0, ready = false, big = 220, base0 = -1, x0 = -1;
     const font = (px: number) => `400 ${px}px "Neue Montreal", Helvetica, Arial, sans-serif`;
-    document.fonts?.ready.then(() => { ready = true; });
+    document.fonts?.ready.then(() => { ready = true; base0 = -1; }); // rimisura la barra col font giusto
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       const dt = Math.min(0.1, (now - last) / 1000); last = now;
       const vh = window.innerHeight;
-      const top = B.getBoundingClientRect().top;
-      const q = Math.max(0, Math.min(1, (vh - top) / vh)); // quanto footer è scoperto (0–1)
+      const top = B.getBoundingClientRect().top, bh = BR.getBoundingClientRect().height || 28;
+      // finché la parte scoperta del footer è più bassa della barra, resta la barra (niente fascia che si assottiglia);
+      // da lì la scritta cresce partendo esattamente da quella della barra
+      const shown = vh - top, q = Math.max(0, Math.min(1, (shown - bh) / Math.max(1, vh - bh)));
+      if (base0 < 0) { // linea di base e inizio della scritta nella barra, misurati una volta (px del layout)
+        const z = parseFloat(getComputedStyle(H).getPropertyValue("--z")) || 1, sp = BT.firstElementChild as HTMLElement | null;
+        if (sp) { const pr = document.createElement("i"); pr.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; sp.prepend(pr);
+          base0 = (BR.getBoundingClientRect().bottom - pr.getBoundingClientRect().top) / z; pr.remove(); x0 = BT.offsetLeft; }
+      }
       big = H.classList.contains("ph") ? 132 : 220;
       const size = 14 + (big - 14) * q; // dimensione attuale della scritta, in px del layout
       // larghezza di una frase alla dimensione attuale (in px del layout)
       ctx.font = font(size); const pw = ready ? ctx.measureText(PHRASE).width : size * 22;
       phase = (phase + dt * (230 + (60 - 230) * q) / Math.max(1, pw)) % 1; // velocità in px/s: 230 nella barra (come prima), 60 a scritta piena
       // barra: visibile finché il footer non comincia a scoprirsi
-      BR.style.opacity = q > 0.004 ? "0" : "1";
+      BR.style.opacity = shown < bh + 0.5 ? "1" : "0";
       const bw = BT.firstElementChild ? (BT.firstElementChild as HTMLElement).offsetWidth : 0;
       BT.style.transform = `translate3d(${-phase * bw}px,0,0)`;
       H.classList.toggle("ftr-full", q > 0.9);
-      if (q <= 0) return;
+      if (shown < bh + 0.5) return;
       // scritta grande su canvas (niente livelli giganti da ridisegnare)
       const r = C.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
       const w = Math.round(r.width * d), h = Math.round(r.height * d);
@@ -45,8 +52,8 @@ export default function Footer({ lang }: { lang: Lang }) {
       const k = (r.width / C.offsetWidth) * d; // px del layout → px del canvas (zoom del body × densità)
       ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, C.width, C.height);
       ctx.font = font(size); ctx.fillStyle = "#000"; ctx.textBaseline = "alphabetic";
-      const ch = C.offsetHeight, base = ch - Math.max(9, 0.22 * size + 8 * q); // linea di base: come nella barra, poi sale quanto serve a non tagliare le lettere
-      const lw = C.offsetWidth; let x = 16 - phase * pw;
+      const ch = C.offsetHeight, base = ch - Math.max(base0 > 0 ? base0 : 9, 0.22 * size + 8 * q); // linea di base: come nella barra, poi sale quanto serve a non tagliare le lettere
+      const lw = C.offsetWidth; let x = (x0 >= 0 ? x0 : 16) - phase * pw;
       while (x < lw) { ctx.fillText(PHRASE, x, base); x += pw; }
     };
     raf = requestAnimationFrame(tick);
