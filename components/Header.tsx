@@ -29,7 +29,7 @@ export default function Header({ lang }: { lang: Lang }) {
         <div className="links fade">
           {items.map(([k, l], i) => (<div key={k}>
             <div className="chip" style={{ left: 0, top: 4 + i * 44, width: 24, height: 16 }} />
-            <div className="abs m10" style={{ left: 4, top: 7 + i * 44 }}>{String(i + 1).padStart(2, "0")}</div>
+            <div className="abs m10" style={{ left: 0, top: 6 + i * 44, width: 24, textAlign: "center" }}>{String(i + 1).padStart(2, "0")}</div>{/* numero centrato nel rettangolino (Figma Menu) */}
             <Link href={`/${lang}/${k}`} className="t16m" style={{ top: i * 44 }} onClick={() => setOpen(false)}>{l}</Link>
             <div className="rule" style={{ left: 0, top: 34 + i * 44, width: 672 }} />
           </div>))}
