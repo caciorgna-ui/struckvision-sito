@@ -22,10 +22,10 @@ export default function Header({ lang }: { lang: Lang }) {
     <div className={`menu ${open ? "open" : ""}`}>
       <div className="lp">
         <div className="ph" style={{ backgroundImage: "url(/img/menu.jpg)" }} /><div className="sh" />
-        <div className="abs m10 fade" style={{ left: 649, top: 24, color: "#fff" }}>© 2026</div>
+        <div className="abs m10 fade" style={{ left: 649, top: 20, color: "#fff" }}>© 2026</div>
       </div>
       <div className="rp">
-        <div className="abs m10 mute fade" style={{ left: 24, top: 24 }}><div>Milano 45.4642° N, 9.1900° E</div><div style={{ marginTop: 2 }}>Civitanova Marche 43.3070° N, 13.7300° E</div></div>
+        <div className="abs m10 mute fade" style={{ left: 24, top: 19 }}><div>Milano 45.4642° N, 9.1900° E</div><div style={{ marginTop: 2.5 }}>Civitanova Marche 43.3070° N, 13.7300° E</div></div>
         <div className="links fade">
           {items.map(([k, l], i) => (<div key={k}>
             <div className="chip" style={{ left: 0, top: 4 + i * 44, width: 24, height: 16 }} />
@@ -34,7 +34,7 @@ export default function Header({ lang }: { lang: Lang }) {
             <div className="rule" style={{ left: 0, top: 34 + i * 44, width: 672 }} />
           </div>))}
         </div>
-        <div className="abs m10 fade" style={{ left: 24, bottom: 31 }}>{lang.toUpperCase()}</div>
+        <div className="abs m10 fade" style={{ left: 24, bottom: 18.5 }}>{lang.toUpperCase()}</div>
         <button className="close" aria-label="Close" onClick={() => setOpen(false)}><svg width="24" height="24" viewBox="0 0 24 24"><path d="M1 1L23 23M23 1L1 23" stroke="#000" strokeWidth="1" /></svg></button>
       </div>
       <Link href={`/${lang}`} className="mlogo t16m" onClick={() => setOpen(false)}>Struck Vision</Link>
